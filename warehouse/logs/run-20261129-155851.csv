@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261129-155837__backoffice__shipment.csv,2,warehouse,WF-ZLA10111742597626,,,,,WF29805,TLITGX0056,WF,56,2778F621-234E-48B0-AC22-F4B7A25E66EB,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
