@@ -194,6 +194,21 @@ def to_record(row: Dict[str, str]) -> Dict[str, Any]:
     return record
 
 
+# The columns that record what a source said about why a shipment is KO.
+# They accumulate: see the note in _merge_sql. ko_reason is not among them —
+# it is this workflow's own working answer, recomputed every run, and it is
+# meant to follow the latest picture rather than remember the old one.
+REASON_COLUMNS = (
+    "mon_ko_source",
+    "mon_blocking_reason",
+    "mon_external_error_message",
+    "mon_error_message",
+    "b2c_action",
+    "gxo_ko_reason",
+    "docs_reason",
+)
+
+
 def staging_schema() -> List[Any]:
     kinds = {"STRING": "STRING", "DATE": "DATE", "TIMESTAMP": "TIMESTAMP",
              "BOOL": "BOOLEAN", "INT64": "INTEGER"}
@@ -259,6 +274,23 @@ def _merge_sql(staging: str) -> str:
                 "NULLIF(T.initial_fulfillment_status, ''), "
                 "S.initial_fulfillment_status)"
             )
+            continue
+        if column in REASON_COLUMNS:
+            # Filled by whoever knows, never blanked by whoever does not.
+            #
+            # Each of these records what one source said. A run only hears
+            # from some of them: the documents API is called for a shipment
+            # in "Prepare for Shipment" and no other, gxo_ko carries a reason
+            # for GXO's own rows, the monitoring table answers for the ones it
+            # knows. A plain overwrite meant a run that did not ask erased
+            # what an earlier run had been told — docs_reason worst of all,
+            # since it is written on the one run in several that calls.
+            #
+            # So the incoming value wins when it says something, and the
+            # stored one stands when it does not. NULLIF because a row that
+            # was never filled arrives as '' rather than NULL.
+            updates.append(
+                f"{column} = COALESCE(NULLIF(S.{column}, ''), T.{column})")
             continue
         updates.append(f"{column} = S.{column}")
     # The column being set is never qualified with the target alias: BigQuery
