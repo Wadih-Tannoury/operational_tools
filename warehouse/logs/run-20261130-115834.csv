@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261130-115821__backoffice__shipment.csv,2,warehouse,SC-NPA1072684381-000,,,,,SC318788,TLITGX0017,SC,17,E55FB20F-376B-4C9F-A0B6-A0D6B8156623,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
