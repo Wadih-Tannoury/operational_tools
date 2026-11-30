@@ -1,0 +1,4 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261130-132314__backoffice__ORDERSTOCANCEL.csv,2,warehouse,CA-EUA00860426,,,,,CA55278,TLITGX0005,CA,05,30B8AB91-86F0-474A-9285-F19B010E9247,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-132314__backoffice__ORDERSTOCANCEL.csv,3,warehouse,HE-EUA00139092,,,,,HE111206,TLITGX0033,HE,33,70489F5D-E2D0-4301-9BBE-74EB0BEDA2AE,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-132314__backoffice__ORDERSTOCANCEL.csv,4,warehouse,HE-EUA00139093,,,,,HE111207,TLITGX0033,HE,33,92EBBD13-8EDE-49D3-B1B4-3154927A4CA5,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
