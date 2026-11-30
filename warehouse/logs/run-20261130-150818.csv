@@ -1,0 +1,3 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261130-141430__Wadih__shipment.csv,2,warehouse,SC-EUB01303801,,,,,SC320788,TLITGX0017,SC,17,778D875F-9DC5-4CBC-8CC6-9D6AA2E5D816,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-150803__Wadih__shipment.csv,2,warehouse,OW-EUB00054368,,,,,OW118074,TLITGX0051,OW,51,ED57D191-DD79-4B10-9EA3-B633F4D0C009,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
