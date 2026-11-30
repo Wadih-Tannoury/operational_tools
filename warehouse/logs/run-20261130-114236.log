@@ -1,0 +1,48 @@
+Run started   : 2026-11-30T11:42:36+00:00
+Run finished  : 2026-11-30T11:43:09+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 12 (12 applied, 0 skipped, 0 failed)
+              : 12 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261130-114220__Wadih__Book1---Copia.csv
+  records: 12
+
+  APPLIED (12)
+    [warehouse] row 2: shipmentOrderNumber=PA-EUA00021608 productId=-
+      -> logisticOrderNumber=PA85779 location=TLITGX0053 brand=PA/53 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=PA-EUA00021609 productId=-
+      -> logisticOrderNumber=PA85784 location=TLITGX0053 brand=PA/53 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=PA-USA00021711 productId=-
+      -> logisticOrderNumber=PA85785 location=TLITGX0053 brand=PA/53 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=OW-EUA00052754 productId=-
+      -> logisticOrderNumber=OW112945 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=WF-USA00014328 productId=-
+      -> logisticOrderNumber=WF44800 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=PA-USA00021710 productId=-
+      -> logisticOrderNumber=PA85774 location=TLITGX0053 brand=PA/53 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=OW-USA00041321 productId=-
+      -> logisticOrderNumber=OW112935 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=OW-EUA00052754 productId=-
+      -> logisticOrderNumber=OW112945 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 10: shipmentOrderNumber=WF-USB00014327 productId=-
+      -> logisticOrderNumber=WF44448 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 11: shipmentOrderNumber=WF-USA00014406 productId=-
+      -> logisticOrderNumber=WF44469 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 12: shipmentOrderNumber=WF-USA00014402 productId=-
+      -> logisticOrderNumber=WF44270 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 13: shipmentOrderNumber=WF-USA00014322 productId=-
+      -> logisticOrderNumber=WF43860 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+

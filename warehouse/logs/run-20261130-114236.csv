@@ -1,0 +1,13 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261130-114220__Wadih__Book1---Copia.csv,2,warehouse,PA-EUA00021608,,,,,PA85779,TLITGX0053,PA,53,D6A09466-8839-44CA-B674-20D7FECD3525,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,3,warehouse,PA-EUA00021609,,,,,PA85784,TLITGX0053,PA,53,0E33430C-3691-4D4A-B6B0-3C2D1A97106C,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,4,warehouse,PA-USA00021711,,,,,PA85785,TLITGX0053,PA,53,CA8DD81E-D69C-4DC5-87AD-731078910AD2,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,5,warehouse,OW-EUA00052754,,,,,OW112945,TLITGX0051,OW,51,9857F051-9222-4923-8314-9CC65283B015,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,6,warehouse,WF-USA00014328,,,,,WF44800,TLITGX0056,WF,56,FB0243E2-103C-48DC-B483-F55821D29B3C,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,7,warehouse,PA-USA00021710,,,,,PA85774,TLITGX0053,PA,53,E6B6DF90-877A-412C-9547-77A2ED98AF3F,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,8,warehouse,OW-USA00041321,,,,,OW112935,TLITGX0051,OW,51,D25DA6FA-CE9B-4249-9923-07682EB33419,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,9,warehouse,OW-EUA00052754,,,,,OW112945,TLITGX0051,OW,51,40BC60B5-0EE6-44B2-B277-C32FA8503688,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,10,warehouse,WF-USB00014327,,,,,WF44448,TLITGX0056,WF,56,7686E4CC-3042-4ECA-BA4A-CEBF2966AC96,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,11,warehouse,WF-USA00014406,,,,,WF44469,TLITGX0056,WF,56,D6BB481B-BCF8-4262-8E30-35B7CFB10336,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,12,warehouse,WF-USA00014402,,,,,WF44270,TLITGX0056,WF,56,42182CF8-1ED4-4EAE-B08D-BF2AFB547F39,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261130-114220__Wadih__Book1---Copia.csv,13,warehouse,WF-USA00014322,,,,,WF43860,TLITGX0056,WF,56,06A810C9-091C-45F9-89B5-D0CB5827CCBF,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
