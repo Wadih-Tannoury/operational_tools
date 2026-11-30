@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261130-091722__backoffice__shipment.csv,2,warehouse,BB-EUA00074601,,,,,BB91348,TLITGX0042,BB,42,92DD09AD-F708-4D16-A12F-1584943C1370,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
