@@ -1,0 +1,80 @@
+Run started   : 2026-11-30T08:39:30+00:00
+Run finished  : 2026-11-30T08:40:16+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 28 (28 applied, 0 skipped, 0 failed)
+              : 28 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261130-083904__Wadih__Book1---Copia.csv
+  records: 28
+
+  APPLIED (28)
+    [warehouse] row 2: shipmentOrderNumber=OW-FF-OW7191491621 productId=-
+      -> logisticOrderNumber=OW108742 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 2: shipmentOrderNumber=OW-FF-OW7191491621 productId=-
+      -> logisticOrderNumber=OW108918 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=OW-FF-OW7191491907 productId=-
+      -> logisticOrderNumber=OW108920 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=OW-FF-OW7191491907 productId=-
+      -> logisticOrderNumber=OW108760 location=TLITGX0051 brand=OW/51 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=WL-FF-WST191855671 productId=-
+      -> logisticOrderNumber=WL187764 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=WL-FF-WST191855671 productId=-
+      -> logisticOrderNumber=WL187315 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=WL-FF-WST191855671 productId=-
+      -> logisticOrderNumber=WL187902 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=WL-FF-WST191846953 productId=-
+      -> logisticOrderNumber=WL187762 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=WL-FF-WST191846953 productId=-
+      -> logisticOrderNumber=WL187260 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=WL-FF-WST191846953 productId=-
+      -> logisticOrderNumber=WL187900 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=MA-FF-TM8191939209 productId=-
+      -> logisticOrderNumber=MA85807 location=TLITGX0052 brand=MA/52 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=MA-FF-TM8191939209 productId=-
+      -> logisticOrderNumber=MA85903 location=TLITGX0052 brand=MA/52 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=MA-FF-TM8191939209 productId=-
+      -> logisticOrderNumber=MA85864 location=TLITGX0052 brand=MA/52 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=MA-FF-TM8191939209 productId=-
+      -> logisticOrderNumber=MA86150 location=TLITGX0052 brand=MA/52 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WL-FF-WST191839618 productId=-
+      -> logisticOrderNumber=WL187761 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WL-FF-WST191839618 productId=-
+      -> logisticOrderNumber=WL187284 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WL-FF-WST191839618 productId=-
+      -> logisticOrderNumber=WL187227 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WL-FF-WST191839618 productId=-
+      -> logisticOrderNumber=WL187899 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=WL-FF-WST191855174 productId=-
+      -> logisticOrderNumber=WL187763 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=WL-FF-WST191855174 productId=-
+      -> logisticOrderNumber=WL187310 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=WL-FF-WST191855174 productId=-
+      -> logisticOrderNumber=WL187901 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL186765 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187760 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187218 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187283 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187898 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187016 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WL-FF-WST191746582 productId=-
+      -> logisticOrderNumber=WL187089 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
