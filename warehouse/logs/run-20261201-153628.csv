@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261201-153608__backoffice__shipment.csv,2,warehouse,WF-EUA00016909,,,,,WF29316,TLITGX0056,WF,56,79F3AA4E-0E2C-40C7-B3F5-CD4485D96B81,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
