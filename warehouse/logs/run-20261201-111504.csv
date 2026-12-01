@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261201-111440__backoffice__shipment.csv,2,warehouse,LN-CTA1928284520-4,,,,,LN695007,TLITGX0009,LN,09,C0C1F40A-C26F-43C2-9DEA-0D521584C2DC,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
