@@ -1,0 +1,28 @@
+Run started   : 2026-12-01T10:38:37+00:00
+Run finished  : 2026-12-01T10:38:44+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 2 (2 applied, 0 skipped, 0 failed)
+              : 2 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261201-103823__backoffice__ORDERSTOCANCEL.csv
+  records: 2
+
+  APPLIED (2)
+    [warehouse] row 2: shipmentOrderNumber=BB-EUA00074514 productId=-
+      -> logisticOrderNumber=BB91205 location=TLITGX0042 brand=BB/42 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=BB-EUA00075104 productId=-
+      -> logisticOrderNumber=BB91888 location=TLITGX0042 brand=BB/42 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
