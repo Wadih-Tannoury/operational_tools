@@ -2404,6 +2404,82 @@ def tried_after_fix(ko_fix_date: str, last_tried: str) -> bool:
     return tried_at > fixed_at
 
 
+def is_yes(value: Any) -> bool:
+    """The truthy spellings this worker writes into its text columns."""
+    return str(value or "").strip().lower() in ("yes", "true", "1")
+
+
+def attach_gxo_retries(rows: List[Dict[str, str]], wlfs_client: Any,
+                       log: Log) -> None:
+    """
+    Settle tried_by_gxo_after_the_fix, and the action that follows from it.
+
+    True needs both halves, and they answer different questions:
+
+      * a PACKED event in prd_shipmentStatus — the warehouse physically
+        picked and packed the shipment, rather than a system somewhere
+        touching the record;
+      * a row in wh_document_api_response dated after ko_fix_date — that
+        attempt came after the KO was put right, not before it.
+
+    Either on its own proves nothing. A PACKED event can predate the KO
+    entirely, and a documents call with no pack behind it is this workflow
+    asking rather than GXO trying. The date half is already on the row as
+    last_tried_by_gxo_date, which attach_gxo_attempts reads out of
+    wh_document_api_response; only the PACKED half needs the warehouse's
+    project, which is why this pass is separate and runs once over every
+    row of the run instead of once per path.
+
+    Nothing is unsaid here. A row that cannot be read stays as it was, and
+    the merge ORs the column with what the table already holds, so a run
+    without the warehouse credentials cannot take a retry back.
+    """
+    if not rows:
+        return
+    candidates = [row for row in rows
+                  if row.get("ko_fix_date") and row.get("last_tried_by_gxo_date")
+                  and tried_after_fix(row["ko_fix_date"],
+                                      row["last_tried_by_gxo_date"])]
+    log(f"  {len(candidates)} of {len(rows)} shipment(s) have a documents call "
+        "after their fix date; checking for a PACKED event behind it.")
+    if not candidates:
+        return
+    if table_module is None or wlfs_client is None:
+        log("  No warehouse BigQuery client, so the PACKED events could not be "
+            "read; tried_by_gxo_after_the_fix keeps whatever the table holds.")
+        return
+    events = table_module.fetch_status_events(
+        wlfs_client,
+        [(normalise_shipment(row["shipment_order_number"]),
+          normalise_shipment(row["logistic_order_number"]))
+         for row in candidates],
+        log,
+    )
+    if events is None:
+        log(f"  {SHIPMENT_EVENTS} could not be read; "
+            "tried_by_gxo_after_the_fix keeps whatever the table holds.")
+        return
+    tried = 0
+    for row in candidates:
+        if not table_module.has_event(
+                events, "packed",
+                normalise_shipment(row["shipment_order_number"]),
+                normalise_shipment(row["logistic_order_number"])):
+            continue
+        row["tried_by_gxo_after_the_fix"] = "yes"
+        tried += 1
+        # The ask moves on with the fact. Only this one action is rewritten:
+        # a shipment to cancel is still to be cancelled however much of it
+        # the warehouse packed before the cancellation arrived.
+        if row.get("action_needed_from_gxo") == ACTION_PRINT:
+            row["action_needed_from_gxo"] = ACTION_PRINTED
+    log(f"  tried_by_gxo_after_the_fix: {tried} shipment(s) were packed and "
+        "had their documents called after the fix"
+        + (f"; {len(candidates) - tried} had the documents call but no PACKED "
+           "event, so they are not counted as a retry."
+           if len(candidates) - tried else "."))
+
+
 def attach_gxo_attempts(rows: List[Dict[str, str]], args: argparse.Namespace,
                         log: Log, client: Any) -> None:
     """last_tried_by_gxo_date, get_documents_error and the logistics order."""
@@ -2429,14 +2505,13 @@ def attach_gxo_attempts(rows: List[Dict[str, str]], args: argparse.Namespace,
         row["_documents_error"] = values["error"]
         if not row["logistic_order_number"] and values["logistic"]:
             row["logistic_order_number"] = values["logistic"]
-        # Once true this stays true in the table; the merge ORs it with what is
-        # already there, so a later run cannot unsay it.
-        if tried_after_fix(row["ko_fix_date"], row["last_tried_by_gxo_date"]):
-            row["tried_by_gxo_after_the_fix"] = "yes"
+    # tried_by_gxo_after_the_fix is not settled here. A documents call after
+    # the fix date is only half of it; attach_gxo_retries adds the PACKED
+    # event and writes the column once, for every path of the run.
     log(f"  {sum(1 for r in rows if r['last_tried_by_gxo_date'])} shipment(s) "
         "have a warehouse attempt on record, "
-        f"{sum(1 for r in rows if r['tried_by_gxo_after_the_fix'] == 'yes')} of them "
-        "after the fix.")
+        f"{sum(1 for r in rows if tried_after_fix(r['ko_fix_date'], r['last_tried_by_gxo_date']))} "
+        "of them after the fix.")
 
 
 def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
@@ -2679,6 +2754,10 @@ SHIPMENT_EVENTS = "tlg-wlfs-prd.til.prd_shipmentStatus"
 CANCEL_ON_KIBO = "Shipment cancelled on Kibo but still pending for GXO"
 ACTION_CANCEL = "To cancel the shipment"
 ACTION_PRINT = "To print shipping documents"
+# The same shipment one step further on: the warehouse has packed it and the
+# documents have been called for since the fix, so there is nothing left to
+# print and the only thing outstanding is the handover to the carrier.
+ACTION_PRINTED = "Shipping documents printed, ready to ship"
 # A reason of this shape names another shipment that is holding the stock.
 # Nothing can be asked of the warehouse until that one is dealt with, so these
 # are kept out of the console's working list.
@@ -2725,7 +2804,7 @@ def is_gxo(row: Dict[str, str]) -> bool:
 
 def gxo_action(provider: str, blocking_reason: str, ko_fixed: str,
                source: str = "", awaiting_cancellation: bool = False,
-               reassigned: bool = False) -> str:
+               reassigned: bool = False, tried: bool = False) -> str:
     """
     What GXO has to do about this shipment, or nothing.
 
@@ -2747,6 +2826,11 @@ def gxo_action(provider: str, blocking_reason: str, ko_fixed: str,
     release it. The replacement shipment arrives on its own row and is chased
     on its own terms.
 
+    `tried` is tried_by_gxo_after_the_fix: the warehouse packed the shipment
+    and called for its documents after the fix. The ask then stops being to
+    print and becomes to ship, so the console does not keep chasing a
+    warehouse for something it has already done.
+
     `source` is the fallback for a row whose location_provider was never
     filled — the column arrived after those rows were written, and a shipment
     that came from the GXO side of an upload is GXO's whether or not anything
@@ -2762,7 +2846,7 @@ def gxo_action(provider: str, blocking_reason: str, ko_fixed: str,
             or str(blocking_reason or "").strip() == CANCEL_ON_KIBO):
         return ACTION_CANCEL
     if str(ko_fixed or "").strip().lower() in ("yes", "true", "1"):
-        return ACTION_PRINT
+        return ACTION_PRINTED if tried else ACTION_PRINT
     return ""
 
 
@@ -2913,7 +2997,11 @@ def attach_monitoring(rows: List[Dict[str, str]], args: argparse.Namespace,
             # to cancel a shipment nobody has cancelled.
             reassigned=(normalise_shipment(row["shipment_order_number"])
                         in REASSIGNED_BY_KIBO
-                        or terminal_status(row) == REASSIGNED_STATUS))
+                        or terminal_status(row) == REASSIGNED_STATUS),
+            # What the row carries so far. attach_gxo_retries runs after this
+            # for every path and says the last word on both columns, so this
+            # only keeps the two in step for a run where it cannot.
+            tried=is_yes(row.get("tried_by_gxo_after_the_fix", "")))
         # An unreadable ledger leaves the stored action alone rather than
         # blanking it; everything else is recomputed from scratch each run.
         if action or awaiting is not None:
@@ -2921,7 +3009,10 @@ def attach_monitoring(rows: List[Dict[str, str]], args: argparse.Namespace,
 
     cancels = sum(1 for r in rows if r.get("action_needed_from_gxo") == ACTION_CANCEL)
     prints = sum(1 for r in rows if r.get("action_needed_from_gxo") == ACTION_PRINT)
-    log(f"  action_needed_from_gxo: {cancels} to cancel, {prints} to print.")
+    shipping = sum(1 for r in rows
+                   if r.get("action_needed_from_gxo") == ACTION_PRINTED)
+    log(f"  action_needed_from_gxo: {cancels} to cancel, {prints} to print, "
+        f"{shipping} printed and waiting to ship.")
     log(f"  ko_reason: {sum(1 for r in rows if r['ko_reason'])} of {len(rows)} filled, "
         f"{from_monitoring} from the monitoring table.")
     log(f"  location_provider: {sum(1 for r in rows if r['location_provider'])} of "
@@ -3132,14 +3223,10 @@ def recheck_open(args: argparse.Namespace, log: Log, client: Any,
     check_documents(rows, args, log)
     attach_gxo_attempts(rows, args, log, client)
     attach_monitoring(rows, args, log, client)
-    # Same as enrich(): a re-checked shipment may have gained a warehouse
-    # attempt since the last run, and whether it came after the fix can only
-    # be judged once both dates are in. The MERGE works this out in SQL too,
-    # but the row is written to this run's CSV before that, and the two should
-    # not disagree.
-    for row in rows:
-        if tried_after_fix(row["ko_fix_date"], row["last_tried_by_gxo_date"]):
-            row["tried_by_gxo_after_the_fix"] = "yes"
+    # tried_by_gxo_after_the_fix is left to attach_gxo_retries, which runs
+    # once over every row of the run: it needs the warehouse's PACKED events
+    # as well as these dates, and one read for the whole run beats one per
+    # path.
     # Same reason as in enrich(): the channel may have arrived only now.
     fill_oerodp(rows, log)
 
@@ -3222,8 +3309,9 @@ def enrich(rows: List[Dict[str, str]], args: argparse.Namespace, log: Log,
     The same four steps the uploaded shipments go through, in the same order:
     the documents API decides ko_fixed, the warehouse's own attempts come out
     of BigQuery, the monitoring table fills ko_reason, ko_source,
-    blocking_reason, channel and the GXO action, and only then can a retry be
-    judged to have happened after the fix.
+    blocking_reason, channel and the GXO action. Whether the warehouse
+    retried after the fix is settled later, by attach_gxo_retries, which
+    needs the warehouse's PACKED events as well as these dates.
     """
     # Kibo first: it decides which of these are worth asking the documents
     # API about at all, and it can settle one outright.
@@ -3232,9 +3320,7 @@ def enrich(rows: List[Dict[str, str]], args: argparse.Namespace, log: Log,
     check_documents(rows, args, log)
     attach_gxo_attempts(rows, args, log, client)
     attach_monitoring(rows, args, log, client)
-    for row in rows:
-        if tried_after_fix(row["ko_fix_date"], row["last_tried_by_gxo_date"]):
-            row["tried_by_gxo_after_the_fix"] = "yes"
+    # tried_by_gxo_after_the_fix: attach_gxo_retries, once per run.
     # Last, as on the upload path. These rows are created with an empty
     # channel, so the OERODP they were given has no letter; refresh_fulfillment
     # and attach_monitoring have only just supplied the channel it needs.
@@ -3899,6 +3985,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     table_outcome: Dict[str, Any] = {}
     if all_rows and client is not None and table_module is not None:
         all_rows = drop_fulfilled_newcomers(all_rows, log, client)
+    # Every path's rows are in hand, so the retry question is answered once
+    # for all of them, in one read of the warehouse's events.
+    if all_rows:
+        log("Checking which fixes the warehouse has acted on.")
+        attach_gxo_retries(all_rows, wlfs_client, log)
+        log("")
     if all_rows:
         if table_module is None:
             log("ko_operational_table.py is not beside this script; the table was not written.")

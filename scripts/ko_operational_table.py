@@ -240,16 +240,20 @@ def _merge_sql(staging: str) -> str:
             # column twice, which BigQuery rejects outright.
             continue
         if column == "tried_by_gxo_after_the_fix":
-            # FALSE until the warehouse is seen trying after the fix, and TRUE
-            # for good once it has: the attempt happened, and a later run that
-            # finds an older attempt cannot unsay it. Computed here rather than
-            # taken from the upload so it can never disagree with the two dates
-            # it is about.
+            # TRUE for good once the warehouse has been seen trying after the
+            # fix: the attempt happened, and a later run that finds nothing
+            # cannot unsay it.
+            #
+            # The verdict itself is the worker's, not this statement's. It
+            # takes two things that are not both in this table — a PACKED
+            # event in prd_shipmentStatus and a documents call after
+            # ko_fix_date — so it is settled in attach_gxo_retries and only
+            # carried here. The two dates used to decide it in SQL, which
+            # would now call a shipment retried on the documents call alone.
             updates.append(
-                "tried_by_gxo_after_the_fix = IFNULL(T.tried_by_gxo_after_the_fix, FALSE)"
-                " OR (COALESCE(T.ko_fix_date, S.ko_fix_date) IS NOT NULL"
-                " AND S.last_tried_by_gxo_date IS NOT NULL"
-                " AND S.last_tried_by_gxo_date > COALESCE(T.ko_fix_date, S.ko_fix_date))"
+                "tried_by_gxo_after_the_fix = "
+                "IFNULL(T.tried_by_gxo_after_the_fix, FALSE) "
+                "OR IFNULL(S.tried_by_gxo_after_the_fix, FALSE)"
             )
             continue
         if column == "ko_fixed":
@@ -595,6 +599,9 @@ SHIPMENT_STATUS_TABLE = f"{WLFS_PROJECT}.til.prd_shipmentStatus"
 SHIPPED_EVENT_TYPES = ("SHIPPED",)
 # Spelled both ways across the feeds, so both are asked for.
 CANCELLED_EVENT_TYPES = ("CANCELLED", "CANCELED")
+# The warehouse picked and packed the shipment. Half of the evidence that GXO
+# actually tried after the fix; the other half is a documents call on record.
+PACKED_EVENT_TYPES = ("PACKED",)
 
 # prd_shipmentStatus and gxo_ko column names, resolved case-insensitively.
 STATUS_FIELDS = {
@@ -717,10 +724,11 @@ def fetch_gxo_ko(client: Any, log: Any) -> Dict[str, str]:
 def fetch_status_events(client: Any, keys: Sequence[Tuple[str, str]],
                         log: Any) -> Optional[Dict[str, Any]]:
     """
-    The SHIPPED and CANCELLED events of these shipments, in one read.
+    The SHIPPED, CANCELLED and PACKED events of these shipments, in one read.
 
     Returns {"shipped": {(shipment, logistic), ...},
              "cancelled": {...},
+             "packed": {...},
              "paired": bool}
 
     `paired` says whether the logistics order number could be read at all. It
@@ -763,7 +771,8 @@ def fetch_status_events(client: Any, keys: Sequence[Tuple[str, str]],
             f"{where}.")
 
     numbers = sorted({shipment for shipment, _ in keys if shipment})
-    wanted = list(SHIPPED_EVENT_TYPES) + list(CANCELLED_EVENT_TYPES)
+    wanted = (list(SHIPPED_EVENT_TYPES) + list(CANCELLED_EVENT_TYPES)
+              + list(PACKED_EVENT_TYPES))
     sql = f"""
         SELECT DISTINCT
           UPPER(TRIM(CAST(`{columns['shipment']}` AS STRING))) AS shipment,
@@ -783,16 +792,21 @@ def fetch_status_events(client: Any, keys: Sequence[Tuple[str, str]],
         log(f"  The {SHIPMENT_STATUS_TABLE} read failed: {exc}")
         return None
 
-    found: Dict[str, Any] = {"shipped": set(), "cancelled": set(), "paired": paired}
+    found: Dict[str, Any] = {"shipped": set(), "cancelled": set(),
+                             "packed": set(), "paired": paired}
     for row in rows:
         pair = (str(row["shipment"]), str(row["logistic"]))
-        if str(row["event_type"]) in SHIPPED_EVENT_TYPES:
+        event = str(row["event_type"])
+        if event in SHIPPED_EVENT_TYPES:
             found["shipped"].add(pair)
+        elif event in PACKED_EVENT_TYPES:
+            found["packed"].add(pair)
         else:
             found["cancelled"].add(pair)
     log(f"  {SHIPMENT_STATUS_TABLE}: of {len(numbers)} shipment(s), "
-        f"{len({s for s, _ in found['shipped']})} have a SHIPPED event and "
-        f"{len({s for s, _ in found['cancelled']})} a CANCELLED one.")
+        f"{len({s for s, _ in found['shipped']})} have a SHIPPED event, "
+        f"{len({s for s, _ in found['cancelled']})} a CANCELLED one and "
+        f"{len({s for s, _ in found['packed']})} a PACKED one.")
     return found
 
 
