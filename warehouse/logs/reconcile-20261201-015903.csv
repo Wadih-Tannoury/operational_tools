@@ -1,0 +1,797 @@
+﻿stage,shipment_order_number,shipment_items,order_number,tenant_id,kibo_shipment_number,event_id,outcome,detail
+picked,BB-BSA2312094525-1,42888782314405x1,,33694,90402,,skipped,Kibo already has shipment 90402 as REASSIGNED; nothing was sent
+picked,BB-BSA2312251349-1,42500011308688x1,,33694,90661,,skipped,Kibo already has shipment 90661 as REASSIGNED; nothing was sent
+picked,BB-BSB2311713049-1,42196781587622x1,,33694,90507,,skipped,Kibo already has shipment 90507 as REASSIGNED; nothing was sent
+picked,BB-ZLA10104751451119,42500011841765x1,,33694,91585,,skipped,Kibo already has shipment 91585 as REASSIGNED; nothing was sent
+picked,BB-ZLA10603078657714,42196780526578x1,,33694,91502,,skipped,Kibo already has shipment 91502 as REASSIGNED; nothing was sent
+picked,CA-FF-TGC191921469,058053173059100x1,,29993,55955[READY],,cancelled,"picked 2026-11-27T14:12:42+00:00, cancelled 2026-11-30T21:07:53+00:00"
+picked,DG-EUH01690797,158057576506186x1,,29916,778299,,skipped,Kibo already has shipment 778299 as REASSIGNED; nothing was sent
+picked,DG-FF-DWH191896239,158058990943915x1,,29916,777613,,skipped,Kibo already has shipment 777613 as REASSIGNED; nothing was sent
+picked,DG-FF-DWH191913785,158056810989754x1,,29916,777784,,skipped,Kibo already has shipment 777784 as REASSIGNED; nothing was sent
+picked,DG-FF-DWH191957493,158056265180935x1,,29916,778178,,skipped,Kibo already has shipment 778178 as REASSIGNED; nothing was sent
+picked,DG-FF-DWH192030960,158054797549053x1,,29916,778931,,skipped,Kibo already has shipment 778931 as REASSIGNED; nothing was sent
+picked,DG-USA11617030,158057576437817x1,,29916,779097,,skipped,Kibo already has shipment 779097 as REASSIGNED; nothing was sent
+picked,DJ-USA00042795,118053682536147x1,,30018,153782,,skipped,Kibo already has shipment 153782 as REASSIGNED; nothing was sent
+picked,DJ-USGST0000124454,118053682089407x1,,30018,153765,,skipped,Kibo already has shipment 153765 as REASSIGNED; nothing was sent
+picked,FE-EUA00142186,484070034356882x1,,30022,194900,,skipped,Kibo already has shipment 194900 as REASSIGNED; nothing was sent
+picked,HE-FF-TH5191931129,338055403459636x1,,30021,114084,,skipped,Kibo already has shipment 114084 as REASSIGNED; nothing was sent
+picked,LA-EUA00001674,573612456971109x1,,30019,12187,,skipped,Kibo already has shipment 12187 as REASSIGNED; nothing was sent
+picked,LA-FF-IK2191035878,573612457038962x1,,30019,11717,,skipped,Kibo already has shipment 11717 as REASSIGNED; nothing was sent
+picked,LN-CTA1920037977-4,040198682614391x1,,29917,691687,,skipped,Kibo already has shipment 691687 as REASSIGNED; nothing was sent
+picked,LN-CTA1920057485-4,093666656144313x1,,29917,691609,,skipped,Kibo already has shipment 691609 as REASSIGNED; nothing was sent
+picked,LN-CTA1920079096-4,508059915558887x1,,29917,694218,,skipped,Kibo already has shipment 694218 as REASSIGNED; nothing was sent
+picked,LN-CTA1920102947-4,511200190028856x1,,29917,689392,,skipped,Kibo already has shipment 689392 as REASSIGNED; nothing was sent
+picked,LN-CTA1920103959-4,098053195613786x1,,29917,690252,,skipped,Kibo already has shipment 690252 as REASSIGNED; nothing was sent
+picked,LN-CTA1920172540-4,098053813281298x1,,29917,688912,,skipped,Kibo already has shipment 688912 as REASSIGNED; nothing was sent
+picked,LN-CTA1920173057-4,098140843882x1,,29917,690542,,skipped,Kibo already has shipment 690542 as REASSIGNED; nothing was sent
+picked,LN-CTA1920280618-4,093617075916128x1,,29917,692328,,skipped,Kibo already has shipment 692328 as REASSIGNED; nothing was sent
+picked,LN-CTA1920289381-4,508059915557125x1,,29917,693789,,skipped,Kibo already has shipment 693789 as REASSIGNED; nothing was sent
+picked,LN-CTA1920305391-4,511200189812107x1,,29917,688216,,skipped,Kibo already has shipment 688216 as REASSIGNED; nothing was sent
+picked,LN-CTA1920348118-4,174260461335615x1,,29917,691120,,skipped,Kibo already has shipment 691120 as REASSIGNED; nothing was sent
+picked,LN-CTA1920535701-4,518055266607847x1,,29917,688802,,skipped,Kibo already has shipment 688802 as REASSIGNED; nothing was sent
+picked,LN-CTA1920538917-4,098056070390581x1,,29917,690940,,skipped,Kibo already has shipment 690940 as REASSIGNED; nothing was sent
+picked,LN-CTA1920542035-4,518055266269106x1,,29917,689795,,skipped,Kibo already has shipment 689795 as REASSIGNED; nothing was sent
+picked,LN-CTA1920573220-4,098053195560271x1,,29917,690406,,skipped,Kibo already has shipment 690406 as REASSIGNED; nothing was sent
+picked,LN-CTA1920598126-4,093700943669414x1,,29917,691105,,skipped,Kibo already has shipment 691105 as REASSIGNED; nothing was sent
+picked,LN-CTA1920605282-4,040198682635518x1,,29917,688565,,skipped,Kibo already has shipment 688565 as REASSIGNED; nothing was sent
+picked,LN-CTA1920627871-4,174260461384149x1,,29917,691742,,skipped,Kibo already has shipment 691742 as REASSIGNED; nothing was sent
+picked,LN-CTA1920643015-4,508052335005016x1,,29917,690478,,skipped,Kibo already has shipment 690478 as REASSIGNED; nothing was sent
+picked,LN-CTA1920658954-4,098057626205441x1,,29917,690925,,skipped,Kibo already has shipment 690925 as REASSIGNED; nothing was sent
+picked,LN-CTA1920763276-4,098056070388878x1,,29917,690398,,skipped,Kibo already has shipment 690398 as REASSIGNED; nothing was sent
+picked,LN-CTA1920915602-4,09198269977727x1,,29917,688112,,skipped,Kibo already has shipment 688112 as REASSIGNED; nothing was sent
+picked,LN-CTA1920958205-4,09198605791550x1,,29917,691170,,skipped,Kibo already has shipment 691170 as REASSIGNED; nothing was sent
+picked,LN-CTA1920988488-4,093666656221496x1,,29917,690882,,skipped,Kibo already has shipment 690882 as REASSIGNED; nothing was sent
+picked,LN-CTA1929071604-4,174260461381360x1,,29917,683879,,skipped,Kibo already has shipment 683879 as REASSIGNED; nothing was sent
+picked,LN-CTA1929096779-4,174260399529957x1,,29917,686979,,skipped,Kibo already has shipment 686979 as REASSIGNED; nothing was sent
+picked,LN-CTA1929162133-4,174260461375369x1,,29917,680939,,skipped,Kibo already has shipment 680939 as REASSIGNED; nothing was sent
+picked,LN-CTA1929240264-4,174260461144736x1,,29917,683495,,skipped,Kibo already has shipment 683495 as REASSIGNED; nothing was sent
+picked,LN-CTA1929577818-4,174260461296459x1,,29917,682726,,skipped,Kibo already has shipment 682726 as REASSIGNED; nothing was sent
+picked,LN-CTA1929608284-4,174260461361713x1,,29917,682242,,skipped,Kibo already has shipment 682242 as REASSIGNED; nothing was sent
+picked,LN-CTB1920062177-4,174260461221062x1,,29917,691062,,skipped,Kibo already has shipment 691062 as REASSIGNED; nothing was sent
+picked,LN-CTB1920198469-4,508056645107224x1,,29917,694162,,skipped,Kibo already has shipment 694162 as REASSIGNED; nothing was sent
+picked,LN-CTB1920388303-4,094069988712417x1,,29917,694176,,skipped,Kibo already has shipment 694176 as REASSIGNED; nothing was sent
+picked,LN-CTB1920587472-4,508052672734600x1,,29917,694167,,skipped,Kibo already has shipment 694167 as REASSIGNED; nothing was sent
+picked,LN-CTB1920594986-4,097323336791538x1,,29917,687917,,skipped,Kibo already has shipment 687917 as REASSIGNED; nothing was sent
+picked,LN-CTB1920938865-4,508054323638008x1,,29917,694163,,skipped,Kibo already has shipment 694163 as REASSIGNED; nothing was sent
+picked,LN-CTB1929085801-4,511200193321862x1,,29917,687595,,skipped,Kibo already has shipment 687595 as REASSIGNED; nothing was sent
+picked,LN-EUA01697949,09199727025325x1,,29917,691725,,skipped,Kibo already has shipment 691725 as REASSIGNED; nothing was sent
+picked,LN-EUA01698106,098433968175824x1,,29917,692231,,skipped,Kibo already has shipment 692231 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191480392,098050889278849x1,,29917,689655,,skipped,Kibo already has shipment 689655 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191485398,09198605316135x1,,29917,689666,,skipped,Kibo already has shipment 689666 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191486291,09198605277443x1,,29917,689674,,skipped,Kibo already has shipment 689674 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191487377,098054492743459x1,,29917,689677,,skipped,Kibo already has shipment 689677 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191488565,098057626033709x1,,29917,689682,,skipped,Kibo already has shipment 689682 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191662397,09198960022351x1,,29917,687912,,skipped,Kibo already has shipment 687912 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191666181,09198605791598x1,,29917,687961,,skipped,Kibo already has shipment 687961 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191666672,098053819046143x1,,29917,687978,,skipped,Kibo already has shipment 687978 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191666987,098053195614202x1,,29917,687975,,skipped,Kibo already has shipment 687975 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191667625,098050994165874x1,,29917,687983,,skipped,Kibo already has shipment 687983 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191671445,098058427067146x1,,29917,688050,,skipped,Kibo already has shipment 688050 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191679397,09195149331907x1,,29917,688165,,skipped,Kibo already has shipment 688165 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191684048,095715897118862x1,,29917,688219,,skipped,Kibo already has shipment 688219 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191684813,097300000670153x1,,29917,688226,,skipped,Kibo already has shipment 688226 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191691617,09198605296697x1,,29917,688297,,skipped,Kibo already has shipment 688297 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191700125,094068818614525x1,,29917,688388,,skipped,Kibo already has shipment 688388 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191709631,09198488546063x1,,29917,688523,,skipped,Kibo already has shipment 688523 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191737026,098059525440145x1,,29917,688865,,skipped,Kibo already has shipment 688865 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191751484,098053819655307x1,,29917,689077,,skipped,Kibo already has shipment 689077 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191761284,098053195581412x1,,29917,689216,,skipped,Kibo already has shipment 689216 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191806747,09198685073935x1,,29917,689950,,skipped,Kibo already has shipment 689950 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191829157,098059791058563x1,,29917,690271,,skipped,Kibo already has shipment 690271 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191830353,09198605319419x1,,29917,690285,,skipped,Kibo already has shipment 690285 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191836737,09198605296703x1,,29917,690377,,skipped,Kibo already has shipment 690377 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191866594,09198605791598x1,,29917,690866,,skipped,Kibo already has shipment 690866 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191870743,09198685073942x1,,29917,690895,,skipped,Kibo already has shipment 690895 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191879237,09198605270383x1,,29917,691004,,skipped,Kibo already has shipment 691004 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191889351,09198605725289x1,,29917,691171,,skipped,Kibo already has shipment 691171 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191920352,098053195614318x1,,29917,691614,,skipped,Kibo already has shipment 691614 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191920886,095715897082514x1,,29917,691630,,skipped,Kibo already has shipment 691630 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191921774,093700943669186x1,,29917,691646,,skipped,Kibo already has shipment 691646 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191922943,09840328947959x1,,29917,691664,,skipped,Kibo already has shipment 691664 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191925931,098053195657148x1,,29917,691706,,skipped,Kibo already has shipment 691706 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191928321,097330037202393x1,,29917,691744,,skipped,Kibo already has shipment 691744 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191928492,09195149331907x1,,29917,691754,,skipped,Kibo already has shipment 691754 as REASSIGNED; nothing was sent
+picked,LN-FF-NTP191957593,093700943659385x1,,29917,692196,,skipped,Kibo already has shipment 692196 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191643967,584255622760634x1,,29917,687689,,skipped,Kibo already has shipment 687689 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191666162,581000000130959x1,,29917,687959,,skipped,Kibo already has shipment 687959 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191693724,58840213257125x1,,29917,688316,,skipped,Kibo already has shipment 688316 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191836858,585059107948802x1,,29917,690367,,skipped,Kibo already has shipment 690367 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191859946,585057890946388x1,,29917,690745,,skipped,Kibo already has shipment 690745 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191886688,585057890932169x1,,29917,691150,,skipped,Kibo already has shipment 691150 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191893497,585059107961221x1,,29917,691251,,skipped,Kibo already has shipment 691251 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191918398,585057890932169x1,,29917,691587,,skipped,Kibo already has shipment 691587 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191918469,585057890975166x1,,29917,691591,,skipped,Kibo already has shipment 691591 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191938406,585057890974190x1,,29917,691899,,skipped,Kibo already has shipment 691899 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191938999,585059107650897x1,,29917,691906,,skipped,Kibo already has shipment 691906 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191978229,585061107363868x1,,29917,692458,,skipped,Kibo already has shipment 692458 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N191995150,585057890963286x1,,29917,692704,,skipped,Kibo already has shipment 692704 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N192025246,58840213257149x1,,29917,693055,,skipped,Kibo already has shipment 693055 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N192042124,585059107945504x1,,29917,693273,,skipped,Kibo already has shipment 693273 as REASSIGNED; nothing was sent
+picked,LN-FF-P2N192056167,585059107948970x1,,29917,693472,,skipped,Kibo already has shipment 693472 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163065,098053819502090x1,,29917,687902,,skipped,Kibo already has shipment 687902 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163066,098053819193120x1,,29917,687905,,skipped,Kibo already has shipment 687905 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163067,098053819191041x1,,29917,687903,,skipped,Kibo already has shipment 687903 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163071,098053819784526x1,,29917,687908,,skipped,Kibo already has shipment 687908 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163077,098059525448783x1,,29917,687907,,skipped,Kibo already has shipment 687907 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163134,098059525448349x1,,29917,687918,,skipped,Kibo already has shipment 687918 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163299,098059525444877x1,,29917,687933,,skipped,Kibo already has shipment 687933 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163599,09195149443358x1,,29917,687955,,skipped,Kibo already has shipment 687955 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112163787,098053819295268x1,,29917,687962,,skipped,Kibo already has shipment 687962 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112164413,098059525294564x1,,29917,688024,,skipped,Kibo already has shipment 688024 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112164532,098053819191188x1,,29917,688040,,skipped,Kibo already has shipment 688040 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112164648,098142590566x1,,29917,688060,,skipped,Kibo already has shipment 688060 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112165302,098055770196158x1,,29917,688181,,skipped,Kibo already has shipment 688181 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112266661,098059525445515x1,,29917,688386,,skipped,Kibo already has shipment 688386 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112371849,098059525444907x1,,29917,689092,,skipped,Kibo already has shipment 689092 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112474739,098056035847631x1,,29917,689550,,skipped,Kibo already has shipment 689550 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112477222,040198682720429x1,,29917,689863,,skipped,Kibo already has shipment 689863 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112581567,098056035800100x1,,29917,690287,,skipped,Kibo already has shipment 690287 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112686156,098053819138572x1,,29917,690869,,skipped,Kibo already has shipment 690869 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112688893,098053819522661x1,,29917,691134,,skipped,Kibo already has shipment 691134 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112689417,098053819733869x1,,29917,691191,,skipped,Kibo already has shipment 691191 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112791790,098053813851378x1,,29917,691604,,skipped,Kibo already has shipment 691604 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112792230,098059525293093x1,,29917,691657,,skipped,Kibo already has shipment 691657 as REASSIGNED; nothing was sent
+picked,LN-IMAP26112792597,098059525293109x1,,29917,691689,,skipped,Kibo already has shipment 691689 as REASSIGNED; nothing was sent
+picked,LN-MTADKA2133F0EF254,09198605277832x1,,29917,691262,,skipped,Kibo already has shipment 691262 as REASSIGNED; nothing was sent
+picked,LN-MTANO4BBC29A02FE3,09198605319471x1,,29917,690282,,skipped,Kibo already has shipment 690282 as REASSIGNED; nothing was sent
+picked,LN-MTAPL1741EFD9F3DD,09198605742767x1,,29917,688537,,skipped,Kibo already has shipment 688537 as REASSIGNED; nothing was sent
+picked,LN-NAA00001767,098098675401x1,,29917,688894,,skipped,Kibo already has shipment 688894 as REASSIGNED; nothing was sent
+picked,MA-ZLA10401244648551,528055384138636x1,,33693,85873,,skipped,Kibo already has shipment 85873 as REASSIGNED; nothing was sent
+picked,OW-EUC00052781,511200189774696x1,,30016,113798,,skipped,Kibo already has shipment 113798 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191491621,"511200190039425x1, 511200190039432x1",,30016,108918,,skipped,Kibo already has shipment 108918 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191491907,511200190039425x1,,30016,108920,,skipped,Kibo already has shipment 108920 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191661982,518055266373582x1,,30016,111155,,skipped,Kibo already has shipment 111155 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191663540,518721137228724x1,,30016,111187,,skipped,Kibo already has shipment 111187 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191682308,51824411009946x1,,30016,111401,,skipped,Kibo already has shipment 111401 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191703149,511200193320599x1,,30016,111673,,skipped,Kibo already has shipment 111673 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191719367,518055266612018x1,,30016,111867,,skipped,Kibo already has shipment 111867 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191727420,518055266269069x1,,30016,111980,,skipped,Kibo already has shipment 111980 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191727420,518055266269069x1,,30016,114306,,skipped,Kibo already has shipment 114306 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191731861,518055266303510x1,,30016,112076,,skipped,Kibo already has shipment 112076 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191732464,511200189728934x1,,30016,112081,,skipped,Kibo already has shipment 112081 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191741046,511200189768633x1,,30016,112201,,skipped,Kibo already has shipment 112201 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191767799,518055266381235x1,,30016,112564,,skipped,Kibo already has shipment 112564 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191782649,511200193246257x1,,30016,112838,,skipped,Kibo already has shipment 112838 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191828228,511200193252081x1,,30016,113540,,skipped,Kibo already has shipment 113540 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191835731,511200190029174x1,,30016,114321,,skipped,Kibo already has shipment 114321 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191843964,51824411000011x1,,30016,113745,,skipped,Kibo already has shipment 113745 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191877194,511200193318756x1,,30016,114218,,skipped,Kibo already has shipment 114218 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191877562,511200190008414x1,,30016,114219,,skipped,Kibo already has shipment 114219 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191877630,518721137242935x1,,30016,114217,,skipped,Kibo already has shipment 114217 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191891768,518051594408071x1,,30016,114439,,skipped,Kibo already has shipment 114439 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191898632,511200189730708x1,,30016,114545,,skipped,Kibo already has shipment 114545 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191917773,518721137239638x1,,30016,114904,,skipped,Kibo already has shipment 114904 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191932102,518051594401089x1,,30016,115087,,skipped,Kibo already has shipment 115087 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947297,511200190009930x1,,30016,115364,,skipped,Kibo already has shipment 115364 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947639,511200193247094x1,,30016,115363,,skipped,Kibo already has shipment 115363 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947751,518055266029618x1,,30016,115365,,skipped,Kibo already has shipment 115365 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947751,518055266029618x1,,30016,117922,,skipped,Kibo already has shipment 117922 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947789,511200189712681x1,,30016,115370,,skipped,Kibo already has shipment 115370 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191947842,514894626350764x1,,30016,115362,,skipped,Kibo already has shipment 115362 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191948089,518055266385523x1,,30016,115377,,skipped,Kibo already has shipment 115377 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191948655,518051594926209x1,,30016,115378,,skipped,Kibo already has shipment 115378 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191948694,511200190009190x1,,30016,115376,,skipped,Kibo already has shipment 115376 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191948699,511200193318022x1,,30016,115381,,skipped,Kibo already has shipment 115381 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191948996,518051594926179x1,,30016,115388,,skipped,Kibo already has shipment 115388 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949104,511200193340627x1,,30016,115375,,skipped,Kibo already has shipment 115375 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949181,511200193246578x1,,30016,115391,,skipped,Kibo already has shipment 115391 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949332,518055266619574x1,,30016,115390,,skipped,Kibo already has shipment 115390 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949354,511200193390905x1,,30016,115389,,skipped,Kibo already has shipment 115389 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949432,518051594408095x1,,30016,115380,,skipped,Kibo already has shipment 115380 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191949467,511200193310521x1,,30016,115387,,skipped,Kibo already has shipment 115387 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191960451,518055266531234x1,,30016,115612,,skipped,Kibo already has shipment 115612 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7191990566,511200190028863x1,,30016,116218,,skipped,Kibo already has shipment 116218 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7192002718,511200189682434x1,,30016,116355,,skipped,Kibo already has shipment 116355 as REASSIGNED; nothing was sent
+picked,OW-FF-OW7192037597,518051594927039x1,,30016,116923,,skipped,Kibo already has shipment 116923 as REASSIGNED; nothing was sent
+picked,PA-FF-PA7192030342,"538055167758976x1, 538055167761761x1",,33693,86305,,skipped,Kibo already has shipment 86305 as REASSIGNED; nothing was sent
+picked,PA-FF-PA7192114220,"536295155365676x1, 538055167680789x1",,33693,86671,,skipped,Kibo already has shipment 86671 as REASSIGNED; nothing was sent
+picked,PJ-EUA01025827,"358059382464315x1, 358059382777668x1",,30475,157577,,skipped,Kibo already has shipment 157577 as CANCELED; nothing was sent
+picked,PL-FF-PL5191874485,498000002718529x1,,30020,394687,,skipped,Kibo already has shipment 394687 as REASSIGNED; nothing was sent
+picked,RC-EUA00016539,468051205345498x1,,29990,74134,,skipped,Kibo already has shipment 74134 as REASSIGNED; nothing was sent
+picked,SC-BSD2312123874-1,174260461279650x1,,29989,321865,,skipped,Kibo already has shipment 321865 as REASSIGNED; nothing was sent
+picked,SC-EUA01302357,"174260461219250x1, 174260461230071x1, 174260461309050x1, 174260461329386x1, 174260461394063x1, 174260461427334x1",,29989,317493[READY],,cancelled,"picked 2026-11-16T08:00:41+00:00, cancelled 2026-11-30T20:08:58+00:00"
+picked,SW-FF-SW5191498101,040199690500515x1,,29992,72341,,skipped,Kibo already has shipment 72341 as REASSIGNED; nothing was sent
+picked,SW-FF-SW5191733178,040198682749796x1,,29992,72736,,skipped,Kibo already has shipment 72736 as REASSIGNED; nothing was sent
+picked,SW-FF-SW5191733178,040198682749796x1,,29992,73070,,skipped,Kibo already has shipment 73070 as REASSIGNED; nothing was sent
+picked,SW-FF-SW5191807933,040198684799836x1,,29992,73071,,skipped,Kibo already has shipment 73071 as REASSIGNED; nothing was sent
+picked,SW-FF-SW5191973197,040198682613516x1,,29992,73358,,skipped,Kibo already has shipment 73358 as REASSIGNED; nothing was sent
+picked,SW-FF-SW5192102854,040198684799836x1,,29992,73679,,skipped,Kibo already has shipment 73679 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191649967,569010968135523x1,,32147,41609,,skipped,Kibo already has shipment 41609 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191811060,569010968145904x1,,32147,44572,,skipped,Kibo already has shipment 44572 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191855865,569010968083763x1,,32147,45217,,skipped,Kibo already has shipment 45217 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191938986,569008731022729x1,,32147,46829,,skipped,Kibo already has shipment 46829 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191939813,569010968088287x1,,32147,46848,,skipped,Kibo already has shipment 46848 as REASSIGNED; nothing was sent
+picked,WF-FF-T3W191947102,569010968104604x1,,32147,46981,,skipped,Kibo already has shipment 46981 as REASSIGNED; nothing was sent
+picked,WF-MTAPL4696453BCAAC,569010968088287x1,,32147,46911,,skipped,Kibo already has shipment 46911 as REASSIGNED; nothing was sent
+picked,WF-VPA27038365,569010352102100x1,,32147,48557,,skipped,Kibo already has shipment 48557 as REASSIGNED; nothing was sent
+picked,WF-ZLA10103749166732,569009752964845x1,,32147,44613,,skipped,Kibo already has shipment 44613 as REASSIGNED; nothing was sent
+picked,WF-ZLA10103749378568,569010968039821x1,,32147,44963,,skipped,Kibo already has shipment 44963 as REASSIGNED; nothing was sent
+picked,WF-ZLA10103750240053,569010968088164x1,,32147,46789,,skipped,Kibo already has shipment 46789 as REASSIGNED; nothing was sent
+picked,WF-ZLA10111750163464,569010352732468x1,,32147,46611,,skipped,Kibo already has shipment 46611 as REASSIGNED; nothing was sent
+picked,WF-ZLA10203212755176,569009752400329x1,,32147,41788,,skipped,Kibo already has shipment 41788 as REASSIGNED; nothing was sent
+picked,WF-ZLA10203213247054,569010968081646x1,,32147,45203,,skipped,Kibo already has shipment 45203 as REASSIGNED; nothing was sent
+picked,WF-ZLA10203213334243,569010352102001x1,,32147,45849,,skipped,Kibo already has shipment 45849 as REASSIGNED; nothing was sent
+picked,WF-ZLA10203213429623,569010968100583x1,,32147,46612,,skipped,Kibo already has shipment 46612 as REASSIGNED; nothing was sent
+picked,WF-ZLA10213213192799,569010352938228x1,,32147,44919,,skipped,Kibo already has shipment 44919 as REASSIGNED; nothing was sent
+picked,WF-ZLA10301219734509,569010968098064x1,,32147,48131,,skipped,Kibo already has shipment 48131 as REASSIGNED; nothing was sent
+picked,WF-ZLA10311219077371,569010352791908x1,,32147,44796,,skipped,Kibo already has shipment 44796 as REASSIGNED; nothing was sent
+picked,WF-ZLA10404244268148,569010352102469x1,,32147,44957,,skipped,Kibo already has shipment 44957 as REASSIGNED; nothing was sent
+picked,WF-ZLA11111071835724,569010968088744x1,,32147,46238,,skipped,Kibo already has shipment 46238 as REASSIGNED; nothing was sent
+picked,WF-ZLA11303065080866,569008133044824x1,,32147,45357,,skipped,Kibo already has shipment 45357 as REASSIGNED; nothing was sent
+picked,WF-ZLA11311065089362,"569010352102001x1, 569010352102001x1, 569010352102001x1, 569010352102001x1",,32147,45537,,skipped,Kibo already has shipment 45537 as REASSIGNED; nothing was sent
+picked,WF-ZLA11312065068877,"569010352101745x1, 569010352101745x1",,32147,45200,,skipped,Kibo already has shipment 45200 as REASSIGNED; nothing was sent
+picked,WF-ZLA11312065104628,"569010352102001x1, 569010352102001x1",,32147,45840,,skipped,Kibo already has shipment 45840 as REASSIGNED; nothing was sent
+picked,WF-ZLA11312065105549,569010352102001x1,,32147,45858,,skipped,Kibo already has shipment 45858 as REASSIGNED; nothing was sent
+picked,WF-ZLA11312065244071,569010352398046x1,,32147,47573,,skipped,Kibo already has shipment 47573 as REASSIGNED; nothing was sent
+picked,WF-ZLA11401100540397,569010352234603x1,,32147,44809,,skipped,Kibo already has shipment 44809 as REASSIGNED; nothing was sent
+picked,WL-BSB2311820384-1,125709262139248x1,,29991,187449,,skipped,Kibo already has shipment 187449 as REASSIGNED; nothing was sent
+picked,WL-CTH1929176947-4,128058990114667x1,,29991,187759,,skipped,Kibo already has shipment 187759 as REASSIGNED; nothing was sent
+picked,WL-EUA00592125,125713551011030x1,,29991,184713,,skipped,Kibo already has shipment 184713 as REASSIGNED; nothing was sent
+picked,WL-EUA00592305,128059607035887x1,,29991,183727,,skipped,Kibo already has shipment 183727 as REASSIGNED; nothing was sent
+picked,WL-EUA00592597,129781614289456x1,,29991,187766,,skipped,Kibo already has shipment 187766 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191848309,128693357650329x1,,29991,187267,,skipped,Kibo already has shipment 187267 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191875124,128053147775944x1,,29991,187401,,skipped,Kibo already has shipment 187401 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191876910,129781649802385x1,,29991,187411,,skipped,Kibo already has shipment 187411 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191876910,129781649802385x1,,29991,187424,,skipped,Kibo already has shipment 187424 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191886062,129781649802385x1,,29991,187463,,skipped,Kibo already has shipment 187463 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191925327,129781649807182x1,,29991,187618,,skipped,Kibo already has shipment 187618 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191925638,129781649806697x1,,29991,187619,,skipped,Kibo already has shipment 187619 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191980070,129781649801722x1,,29991,187843,,skipped,Kibo already has shipment 187843 as REASSIGNED; nothing was sent
+picked,WL-FF-WST191980070,129781649801722x1,,29991,188358,,skipped,Kibo already has shipment 188358 as REASSIGNED; nothing was sent
+picked,WL-FF-WST192084710,129781649803511x1,,29991,188251,,skipped,Kibo already has shipment 188251 as REASSIGNED; nothing was sent
+picked,WL-FF-WST192084710,129781649803511x1,,29991,188359,,skipped,Kibo already has shipment 188359 as REASSIGNED; nothing was sent
+confirm,OW-FF-OW7191491621,511200190011322,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,OW-FF-OW7191491907,518055266531258,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,HE-EUA00142081,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,HE-EUA00142082,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-EUB01296245,174260461408456,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-USB00007344,174260461423015,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190565511,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,PA-EUA00021608,538055167726371,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,PA-EUA00021609,538055167729983,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,PA-USA00021711,538055167729983,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014328,569010968184705,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,PA-USA00021710,538055167729983,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-USA00041321,511200193318817,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USB00014327,569010968184729,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014406,569010968154906,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014402,569010968184705,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014322,569009752803847;569010968184682,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-NPA1072684381-000,174260461241961;174260461241978,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1929491598-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1920630336-4,094260461333604,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1929798026-4,094260461262591,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920921610-4,094260461423534,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920130128-4,098057626213705,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920687653-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1920297155-4,094260461360785,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920509443-4,098059791115082;098059791152193,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920192755-4,098059915309793;098059915962172,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920409880-4,098059915417689,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920769294-4,098054496040080,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,CA-EUA00860426,058053173640414,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,HE-EUA00139092,338055403475100;338055403479061;338055403483716;338055403570980;338055403608843;338055403628285;338055403664481,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,HE-EUA00139093,338055403469079;338055403469086;338055403469130;338055403469536;338055403469543;338055403474509;338055403474516;338055403474592;338055403474608;338055403484393;338055403484409;338055403598816;338055403659487;338056259874079,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014503,569009752803847,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-USA00014609,569009752803861,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-EUA00052754,514894626351334,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920829684-4,098059915308727,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920421996-4,094260461302372,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920811865-4,098059915880773,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920019461-4,094260461423725,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-EUB00054368,518055266293569,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WL-EUA00592369,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-FF-TGA191907494,174260461390966,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-EUA01305297,174260461427143,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-EUB01303801,174260461342101,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920395626-4,090199690528656,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920218990-4,098051594843483,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920542035-4,098055266269106,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,FE-EUB00137341,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-MTAUK750201A42EDB,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SW-EUD00828053,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1920332346-4,091200193321688,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DJ-GLB1300463570352,118053682361268,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,PA-FF-PA7191772179,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLA1300463359004,118053682267454,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920192351-4,094260461405806,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-USA00034498,518051594721354,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DJ-GLB1300463750885,118053682355755,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191749743,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,RC-USA00021433,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WF-FF-T3W191792950,569010968142521,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-USA00009505,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST191362205,128032397057260,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,WL-FF-WST191585820,124251501407607;124251501413202;125063081348442;125420000777897;125600413615997;125704444093417;128718142049826;129180015980823,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191765659,518055266029618;518055266268895,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SC-USA00009527,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1920161863-4,094260461345287,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920442797-4,090196036571475,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920592748-4,098055167661351,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTB1929840462-4,094260461387997,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1920542765-4,098055167661351,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTB1929158240-4,094260461342781,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,DG-EUA01689168,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-FF-TGA190379039,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-EUF0189432590,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUA01677688,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,BB-EUA00067647,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLA1300463155071,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUB01678772,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ190215366,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST189911192,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUC01678571,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTB1929518262-4,094260461333604,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,OW-FF-OW7190536304,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-USA00054257,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-MTASEA2FFD2D9E6AA,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190469548,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-EUF0189434506,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,PA-FF-PA7190615960,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLA1300463101095,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190337587,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1929954198-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0188667541,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189538616,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00120956,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUA01675498,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0188444522,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189513539,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189635299,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLA1300463059448,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,BB-EUA00068868,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-MTBFR0D235F14C991,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SW-FF-SW5190748251,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SW-FF-SW5190748948,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190563558,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189489343,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189812068,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189566228,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ190302544,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUB0012TSTGQ2,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,PA-FF-PA7190295095,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ190452813,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-USB00035434,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00120954,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00124011,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189523133,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,CA-EUC00859181,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-EUF0188942475,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0190012649,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190288579,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190056580,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189507622,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-EUA00044066,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190209854,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ188803691,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189900239,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00127057,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189505899,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-EUF0189810822,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-MTAPLB95040693C1F,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-EUA00044918,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00128782,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WF-FF-T3W190061346,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-EUA00025115,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190609741,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-EUA01680037,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ190100785,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0188532777,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1929171346-4,091200193320599,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-EUF2177468950,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1924944305-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-USB00050519,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUA01687270,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-EUB00365195,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUA01676184,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUB01690361,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,BB-EUA00068872,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTB1929088062-4,094260461193802,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,DG-EUA01679053,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0187991190,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190324412,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,BB-EUA00073447,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-FF-NTP190205371,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST190432073,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0188365364,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SC-MTAPL8E3506568BE8,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00126452,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WF-FF-T3W190601223,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00130566,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0188750394,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189393288,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-EUF0189215344,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST189913310,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7190393889,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-USA11603346,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-USC00050519,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7190768129,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-FF-LDJ189583747,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-USA00050519,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,BB-EUA00068288,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLB1300462707383,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1926638756-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTB1929247586-4,091200190021383,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,BB-EUA00068736,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUB00126014,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189638635,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,PA-EUF0183380392,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189681836,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLA1300463059890,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,FE-EUA00120798,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLB1300462671527,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7190511533,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-USA11607626,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA88990903-4,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,OW-FF-OW7189551176,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DJ-GLB1300462608867,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-EUF0189952773,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-EUF2177325053,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-IMAP26111639216,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1920902394-4,094260461405806,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,WL-FF-WST191073207,121200000144936,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WL-FF-WST191013950,125710441275862,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,HE-FF-TH5191085896,338055403541713;338055403541720,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,HE-FF-TH5191077354,338055403458615;338055403458622,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SW-FF-SW5191515971,040197073327629,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DG-FF-DWH190951903,158057001090358,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190969915,518055266619567,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191602547,511200193340689,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190989181,514894626351587,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DJ-FF-LDJ191452246,118053682346210;118053682346234,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,CA-FF-TGC191111280,058053173728655,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-FF-T3W191434649,569010352660181;569010968125067,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191039003,514894626352096,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WL-FF-WST191068167,129781614288534;129781649800435;129781649803399;129781649804471,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DG-FF-DWH191181493,158059579705696,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WL-FF-WST191189540,125600413632697,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191609005,511200193244130,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WL-FF-WST190949014,129783836502931,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191047637,518051594699721,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191120476,514894626351884,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190927345,511200190020478,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190927322,518051594721354,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DG-FF-DWH190987028,158053286386445,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DG-FF-DWH191062899,158056262866108,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DJ-FF-LDJ190970740,118053682409694,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,DG-FF-DWH191193878,158056810157962,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191079893,511200190020355,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191086664,518051594408149,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7191108000,518721137251173,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,OW-FF-OW7190988008,518051594721354,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920435036-4,098055828332811,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929231769-4,090900112444870;093607935429202,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,SW-MTAUK95C709254B98,04196036571475,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1920212310-4,094260461287242,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,SW-EUG00828299,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,CV-EUC00084838,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,SW-EUE00828053,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,CA-EUC00859254,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LN-CTA1929090605-4,094260461293212,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,CV-USA00044668,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,DG-FF-DWH191125486,158056810409603,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,WF-MKA032805-3118708,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,LA-EUA10000004,,,,,,skipped,"the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed"
+confirm,WL-FF-WST191325611,125400959027076,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1929678113-4,094260461277946,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929340614-4,090199690527222,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,BB-MTAIT07516B3B88C5,42500011612075,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1929949125-4,098059915964503,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,WL-FF-WST191057470,128718142078277,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929226662-4,091200190038879,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929130824-4,094260461342781,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929850047-4,094260461245815,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,DG-FF-DWH191090938,158057576191962;158057576475413,,,,,skipped,no CANCELLED event in prd_shipmentStatus
+confirm,LN-CTA1929779766-4,098055167759768,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929713001-4,091200190029457,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,LN-CTA1929143761-4,098055266529743,,,,,skipped,"1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items"
+confirm,WF-ZLA10111742597626,569010352374545,,,,,confirmed,confirmed from the CANCELLED event of 2026-11-30T21:23:15+00:00
+confirm,MA-EUA00012743,528055384136786;528055384142657;528055384176133,,,,,confirmed,confirmed from the CANCELLED event of 2026-11-30T20:57:39+00:00
+confirm,WF-FF-T3W190903152,569010352371605,,,,,confirmed,confirmed from the CANCELLED event of 2026-11-30T21:00:42+00:00
+confirm,OW-FF-OW7190757871,518051594408194,,,,,confirmed,confirmed from the CANCELLED event of 2026-11-30T20:59:41+00:00
+confirm,DG-FF-DWH190823533,158059579694464,,,,,confirmed,confirmed from the CANCELLED event of 2026-11-30T20:59:41+00:00
+resend,WL-EUA00592369,,WL-EU-00592369,,,6CDA2D15-CB5B-4F86-8D2D-9B05D50E76D4,sent,"resent, attempt 4; TLITGX0012: HTTP 200; the ledger was updated"
+resend,SC-FF-TGA191907494,174260461390966,SC-FF-TGA191907494,,,580E0988-F104-443E-89E3-CC2030ED19E8,sent,"resent, attempt 4; TLITGX0017: HTTP 200; the ledger was updated"
+resend,LN-CTA1920395626-4,090199690528656,LN-CT-1920395626-4,,,645C8512-8AD0-4BAB-9C0B-4A802FE9CA27,sent,"resent, attempt 5; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1920218990-4,098051594843483,LN-CT-1920218990-4,,,12F39C47-8529-4E64-9D0D-8B774B919F42,sent,"resent, attempt 5; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1920542035-4,098055266269106,LN-CT-1920542035-4,,,34B647F1-5DD9-46C9-8090-9092EB0E3852,sent,"resent, attempt 5; TLITGX0009: HTTP 200; the ledger was updated"
+resend,FE-EUB00137341,,FE-EU-00137341,,,AB5453B1-80CC-4A1C-8283-28620C6777A2,sent,"resent, attempt 5; TLITGX0048: HTTP 200; the ledger was updated"
+resend,LN-MTAUK750201A42EDB,,LN-MT-UK750201A42EDB,,,295333BF-2E90-4C7C-973C-3F0C55A1F553,sent,"resent, attempt 5; TLITGX0009: HTTP 200; the ledger was updated"
+resend,SW-EUD00828053,,SW-EU-00828053,,,2BDF29EF-5B63-4CE6-B796-90872CD0FEDF,sent,"resent, attempt 5; TLITGX0004: HTTP 200; the ledger was updated"
+resend,LN-CTA1920332346-4,091200193321688,LN-CT-1920332346-4,,,48760458-28BE-423A-868B-27B9AFC88CFA,sent,"resent, attempt 6; TLITGX0009: HTTP 200; the ledger was updated"
+resend,DJ-GLB1300463570352,118053682361268,DJ-GL-1300463570352,,,2E8F2F54-0416-4727-8B78-D615485BB12B,sent,"resent, attempt 6; TLITGX0011: HTTP 200; the ledger was updated"
+resend,PA-FF-PA7191772179,,PA-FF-PA7191772179,,,8067A53E-7152-4FAF-A064-F38626A0F3B0,sent,"resent, attempt 6; TLITGX0053: HTTP 200; the ledger was updated"
+resend,DJ-GLA1300463359004,118053682267454,DJ-GL-1300463359004,,,E084B3DB-EEC5-46D6-AA10-F18C28003C22,sent,"resent, attempt 6; TLITGX0011: HTTP 200; the ledger was updated"
+resend,LN-CTA1920192351-4,094260461405806,LN-CT-1920192351-4,,,5698368A-371F-4EB2-82AC-E72E4DF9052D,sent,"resent, attempt 6; TLITGX0009: HTTP 200; the ledger was updated"
+resend,OW-USA00034498,518051594721354,OW-US-00034498,,,3EEBB250-D3CB-4646-A92C-F392CD61F6EC,sent,"resent, attempt 6; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DJ-GLB1300463750885,118053682355755,DJ-GL-1300463750885,,,EE1AF632-8DDA-4C28-9BDE-5382BC569703,sent,"resent, attempt 6; TLITGX0011: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7191749743,,OW-FF-OW7191749743,,,1851E446-E3D9-4CEC-8BBF-03D9BE69CAFA,sent,"resent, attempt 6; TLITGX0051: HTTP 200; the ledger was updated"
+resend,RC-USA00021433,,RC-US-00021433,,,19C80986-8137-4DED-A4A4-C78AFE43F586,sent,"resent, attempt 6; TLITGX0046: HTTP 200; the ledger was updated"
+resend,LN-CTA1920442797-4,090196036571475,LN-CT-1920442797-4,,,566CE2D2-6680-45BA-933F-702C9102CFB6,sent,"resent, attempt 7; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1920592748-4,098055167661351,LN-CT-1920592748-4,,,4B9EADD6-B9C2-4F26-9DC0-36F8F3714F6E,sent,"resent, attempt 7; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTB1929840462-4,094260461387997,LN-CT-1929840462-4,,,01FD12DA-C773-4557-812B-74A4C985667B,sent,"resent, attempt 7; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1920542765-4,098055167661351,LN-CT-1920542765-4,,,FC4F7B15-D536-4CC3-9BA3-83B2E4359DF1,sent,"resent, attempt 7; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTB1929158240-4,094260461342781,LN-CT-1929158240-4,,,8AC6783B-3274-4022-BBA3-769837880772,sent,"resent, attempt 7; TLITGX0009: HTTP 200; the ledger was updated"
+resend,SC-FF-TGA190379039,,SC-FF-TGA190379039,,,2C8003AC-8DD7-4875-A70F-F99CF4DF9B10,sent,"resent, attempt 8; TLITGX0017: HTTP 200; the ledger was updated"
+resend,WL-EUF0189432590,,WL-EUF0189432590,,,A2B62DA3-9A70-4D57-8060-1F5B930C0405,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,DG-EUA01677688,,DG-EU-01677688,,,55D83FDD-EFF5-4A9A-B7A8-1073076B502C,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,BB-EUA00067647,,BB-EU-00067647,,,7C33E846-97C7-4AA1-9913-B027B992EBDD,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,DJ-GLA1300463155071,,DJ-GL-1300463155071,,,BB036B1E-ACE2-4876-97FD-5DCFA7362E00,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DG-EUB01678772,,DG-EU-01678772,,,94FF8599-E851-4287-8D12-B1B714BCCD23,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ190215366,,DJ-FF-LDJ190215366,,,5832D6EE-762B-41DE-A3BD-8810E0957E2B,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,WL-FF-WST189911192,,WL-FF-WST189911192,,,A2033EEC-F2E6-48F0-9E58-E0816FDDFC84,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,DG-EUC01678571,,DG-EU-01678571,,,CAA5CDEA-4DA0-4F66-B2F7-F2571833F442,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,LN-CTB1929518262-4,094260461333604,LN-CT-1929518262-4,,,9E25A903-7770-4588-9310-670BFF7FCCB3,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7190536304,,OW-FF-OW7190536304,,,1751F810-45AA-48E7-A8D2-1DC7BB93BC5B,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,FE-USA00054257,,FE-US-00054257,,,8A706BAD-FFFF-4261-B49E-75AEFF7FA088,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,LN-MTASEA2FFD2D9E6AA,,LN-MT-SEA2FFD2D9E6AA,,,9861666D-1FDE-45D4-BCFD-0CEB2C07CA91,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190469548,,WL-FF-WST190469548,,,F4904087-B0BE-4BC3-800B-11E7C1730348,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,WL-EUF0189434506,,WL-EUF0189434506,,,13F52D47-11F4-4E85-B907-0D4A072E9721,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,PA-FF-PA7190615960,,PA-FF-PA7190615960,,,"BEA0EE64-19F6-4B72-95C5-3DFEF8B37C30, EDFC6270-8C8D-4C63-8E2A-32394C357EC8, E21BCAD5-5540-4C09-B7E1-B65128AFDA26, A12F171C-2926-447C-BB30-C2E1D1C54731, 1AF01236-6D23-4E71-BA57-355E50B81800, D0761BAD-DB4B-4CF6-AB00-2B484E49A9F3",sent,"resent, attempt 8; TLITGX0053: HTTP 200; TLITGX0053: HTTP 200; TLITGX0053: HTTP 200; TLITGX0053: HTTP 200; TLITGX0053: HTTP 200; TLITGX0053: HTTP 200; the ledger was updated"
+resend,DJ-GLA1300463101095,,DJ-GL-1300463101095,,,593E3261-C5EE-40FE-8064-E536FDE18198,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190337587,,WL-FF-WST190337587,,,C803F59F-0247-445A-A213-7A5B95645F70,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,LN-CTA1929954198-4,,LN-CT-1929954198-4,,,53C9FA7C-F2E5-405A-9B4A-C70F351F2B60,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,DG-EUF0188667541,,DG-EUF0188667541,,,11F470E9-8BD2-4DBE-A23D-C3422C9371AA,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189538616,,OW-FF-OW7189538616,,,25CDFA79-3D51-4870-BC8C-BF349B5725BC,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,FE-EUA00120956,,FE-EU-00120956,,,2348FCF1-A56C-4169-A1C1-9FC0E46A5C3E,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,DG-EUA01675498,,DG-EU-01675498,,,8F798601-698D-44BC-9C1A-D3D43D255DFD,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0188444522,,DG-EUF0188444522,,,C456364D-CF5D-471C-AD9D-7367DEDDDB04,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0189513539,,DG-EUF0189513539,,,87A2456E-8E09-41C2-AFC7-4981906C64B6,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0189635299,,DG-EUF0189635299,,,3FDD6A50-EF5A-4148-8701-6FDA00D2D150,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DJ-GLA1300463059448,,DJ-GL-1300463059448,,,69182817-A38F-4AA9-B29D-CC4F323B0CE5,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,BB-EUA00068868,,BB-EU-00068868,,,A3832121-2A63-4808-84D5-D81DA360B415,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,SC-MTBFR0D235F14C991,,SC-MT-FR0D235F14C991,,,B102CD65-CC4F-4635-8CC6-1B7C603C9ECE,sent,"resent, attempt 8; TLITGX0017: HTTP 200; the ledger was updated"
+resend,SW-FF-SW5190748251,,SW-FF-SW5190748251,,,C044D8BD-6512-41B8-93D7-172B05BF6AAE,sent,"resent, attempt 8; TLITGX0004: HTTP 200; the ledger was updated"
+resend,SW-FF-SW5190748948,,SW-FF-SW5190748948,,,768F0F12-B325-44DF-835B-F3B2F7BC53DE,sent,"resent, attempt 8; TLITGX0004: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190563558,,WL-FF-WST190563558,,,5B7A8081-8815-42D9-88D7-851C816C6DB6,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189489343,,OW-FF-OW7189489343,,,C758183B-6817-4305-81F3-BDE84D64C13A,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DG-EUF0189812068,,DG-EUF0189812068,,,412F4AC8-892B-4791-A7A3-3AA4374482F2,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0189566228,,DG-EUF0189566228,,,FB86CED4-E26E-4041-852F-FA2012A95C5F,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ190302544,,DJ-FF-LDJ190302544,,,2BEA2BFD-A719-43CC-B609-AF95B82FC9C0,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,FE-EUB0012TSTGQ2,,FE-EU-0012TSTGQ2,,,73BF8E34-8BC9-4485-8A40-73E5BBDB24AB,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,PA-FF-PA7190295095,,PA-FF-PA7190295095,,,535F1A0D-0E02-4016-BA88-2D3597EBA092,sent,"resent, attempt 8; TLITGX0053: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ190452813,,DJ-FF-LDJ190452813,,,DE34B840-A0C6-4BCD-97DD-B7E3796AD451,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DJ-USB00035434,,DJ-US-00035434,,,2FF5CAC8-72FE-493E-B95C-9B62CB075849,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,FE-EUA00120954,,FE-EU-00120954,,,AB477403-4F51-4479-8DAB-B3A1BFC5839B,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,FE-EUA00124011,,FE-EU-00124011,,,39B87657-5415-4FA8-B5A7-305E5F7A5EEC,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189523133,,OW-FF-OW7189523133,,,405C4556-7B8C-4046-9A56-3F4795C12946,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,CA-EUC00859181,,CA-EU-00859181,,,A36D247E-AAF9-4820-BF6C-71CF133B7386,sent,"resent, attempt 8; TLITGX0005: HTTP 200; the ledger was updated"
+resend,WL-EUF0188942475,,WL-EUF0188942475,,,7CD9F94C-0081-47BC-89D6-4BD0DF608ECD,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,DG-EUF0190012649,,DG-EUF0190012649,,,213B639C-B599-4487-A515-836D442B00DE,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190288579,,WL-FF-WST190288579,,,49E45725-5FF7-445F-B675-D5A3870D3F7E,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190056580,,WL-FF-WST190056580,,,75128563-05A5-4416-AEDC-40EAC82AC88D,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189507622,,OW-FF-OW7189507622,,,97C105D9-AB56-41A2-999C-FF5523920804,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,OW-EUA00044066,,OW-EU-00044066,,,728F37D7-0C30-494E-BAC9-89DC9BFDF7A5,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190209854,,WL-FF-WST190209854,,,3FFABF3C-0CE3-46D4-96E6-790D67F3825A,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ188803691,,DJ-FF-LDJ188803691,,,0807E977-CBD3-40A6-88F1-0971137E0978,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DG-EUF0189900239,,DG-EUF0189900239,,,B8275762-63A0-4BD1-A6F0-32ECBA74EEAA,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,FE-EUA00127057,,FE-EU-00127057,,,B76A9926-186B-494C-ACCF-E23214CB4107,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189505899,,OW-FF-OW7189505899,,,4CBC8BB4-64EE-440B-AD67-B7956783B2F6,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,WL-EUF0189810822,,WL-EUF0189810822,,,4231FEF7-9512-40C6-915D-660E49494106,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,SC-MTAPLB95040693C1F,,SC-MT-PLB95040693C1F,,,E06097D4-AE1C-4B3B-823A-6FA02462D125,sent,"resent, attempt 8; TLITGX0017: HTTP 200; the ledger was updated"
+resend,OW-EUA00044918,,OW-EU-00044918,,,C7F5791E-3B3B-4E67-81BB-3BA7D2F5014E,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,FE-EUA00128782,,FE-EU-00128782,,,E0CBC794-1112-4834-9890-EB523C8A47AA,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,WF-FF-T3W190061346,,WF-FF-T3W190061346,,,3689C164-D912-4190-A361-D885075019DB,sent,"resent, attempt 8; TLITGX0056: HTTP 200; the ledger was updated"
+resend,OW-EUA00025115,,OW-EU-00025115,,,778EB7D5-24D6-4ED2-8690-D0B0A380C847,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190609741,,WL-FF-WST190609741,,,AC04500A-DD35-4C14-A61E-1CB807AEE2F4,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,LN-EUA01680037,,LN-EU-01680037,,,A63FE6E0-E191-4956-ABE1-CB58B5430426,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ190100785,,DJ-FF-LDJ190100785,,,A0D654C6-CDBD-4956-B222-5C5FB2E5458A,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DG-EUF0188532777,,DG-EUF0188532777,,,0A7E48C6-B528-4AFF-BE9A-CCD8EF1317C8,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,LN-CTA1929171346-4,091200193320599,LN-CT-1929171346-4,,,B3908A91-0E2B-46E0-A1B7-2DBEF56B8ED8,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-EUF2177468950,,LN-EUF2177468950,,,7248721C-53D6-4B09-9336-0EAEAC499461,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1924944305-4,,LN-CT-1924944305-4,,,378BA976-0EFA-4B85-BE61-182D5794AF22,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,FE-USB00050519,,FE-US-00050519,,,DBA6B655-7D16-4905-AB39-429E87AC8BC1,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,DG-EUA01687270,,DG-EU-01687270,,,304C7D99-482B-441D-9384-D76996541E3E,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DJ-EUB00365195,,DJ-EU-00365195,,,514F5ABA-9EC3-49E3-AB44-1CF1C29A4478,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DG-EUA01676184,,DG-EU-01676184,,,B7BD7969-0B09-4ADC-8F62-305C1CB6EF30,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUB01690361,,DG-EU-01690361,,,B838E5D1-C1A5-492D-BF73-11CCC5C0ECD5,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,BB-EUA00068872,,BB-EU-00068872,,,1E8336A2-2A84-47CE-B854-28AD303F7DB7,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,LN-CTB1929088062-4,094260461193802,LN-CT-1929088062-4,,,03A61DBC-28C8-45AB-92AB-04DFFCA842B9,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,DG-EUA01679053,,DG-EU-01679053,,,C962FFD8-76A5-48AE-85EA-129D4EF55F63,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0187991190,,DG-EUF0187991190,,,BEE4830A-0CC7-41DA-B763-9E7556C57CBC,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190324412,,WL-FF-WST190324412,,,5F5F2E62-4989-48BB-9E2A-6EED1899F7C5,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,BB-EUA00073447,,BB-EU-00073447,,,B24B82C4-C087-49B2-86B1-2AC6AD9F79E6,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,LN-FF-NTP190205371,,LN-FF-NTP190205371,,,07FF1299-E15C-4F7C-B42E-92A24E215697,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,WL-FF-WST190432073,,WL-FF-WST190432073,,,ED115F6D-CE8B-4604-AF38-2EE8C3FB5A26,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,DG-EUF0188365364,,DG-EUF0188365364,,,FF0E3164-21B7-4E21-A62F-786DB3A49FEF,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,SC-MTAPL8E3506568BE8,,SC-MT-PL8E3506568BE8,,,CC7C22D8-345D-4E3D-A5EE-DB2CDE4C6F2A,sent,"resent, attempt 8; TLITGX0017: HTTP 200; the ledger was updated"
+resend,FE-EUA00126452,,FE-EU-00126452,,,B23F11EE-D133-4AC5-9C8B-54012558EB86,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,WF-FF-T3W190601223,,WF-FF-T3W190601223,,,CCC05811-6912-48AD-8BEB-4C3E8B54499C,sent,"resent, attempt 8; TLITGX0056: HTTP 200; the ledger was updated"
+resend,FE-EUA00130566,,FE-EU-00130566,,,606724F6-61FF-45FC-90AB-E0035CAFE113,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,DG-EUF0188750394,,DG-EUF0188750394,,,9AD9C385-BCD0-473D-A89B-8B3A98D035F4,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DG-EUF0189393288,,DG-EUF0189393288,,,40C17CA6-63EE-4379-9626-D974F62B99CC,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,WL-EUF0189215344,,WL-EUF0189215344,,,5B990E32-B15A-4432-8A20-C4B805641747,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,WL-FF-WST189913310,,WL-FF-WST189913310,,,53C57B40-6792-4DDE-B8DA-AEC1FD0456D6,sent,"resent, attempt 8; TLITGX0012: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7190393889,,OW-FF-OW7190393889,,,E01217B8-5956-4927-8B07-DAC0C4DF7B29,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DG-USA11603346,,DG-US-11603346,,,7437BD15-A4A1-4703-B6BB-9D84A89959DB,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,FE-USC00050519,,FE-US-00050519,,,37B47E7F-F87E-4F32-ACD9-A86A799E6669,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7190768129,,OW-FF-OW7190768129,,,D6243B8B-DF1E-4D10-9D12-16DABFE2A2C1,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DJ-FF-LDJ189583747,,DJ-FF-LDJ189583747,,,2F33C467-1F81-469C-8EBF-661F433A63E4,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,FE-USA00050519,,FE-US-00050519,,,7B2C12DF-CC51-4A9A-80AF-079CBF1EFBF4,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,BB-EUA00068288,,BB-EU-00068288,,,9BF4F0A0-2F87-4588-BE65-A86A8996F8D9,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,DJ-GLB1300462707383,,DJ-GL-1300462707383,,,28A2284D-933B-4568-9EEB-30413762BF13,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,LN-CTA1926638756-4,,LN-CT-1926638756-4,,,CB163863-365B-465A-A3E8-586285861EBD,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTB1929247586-4,091200190021383,LN-CT-1929247586-4,,,1C98FD43-D586-4169-B194-BF1B3E15E348,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,BB-EUA00068736,,BB-EU-00068736,,,FE2DA109-C33C-47BF-BBB6-A0FB71C0756C,sent,"resent, attempt 8; TLITGX0042: HTTP 200; the ledger was updated"
+resend,FE-EUB00126014,,FE-EU-00126014,,,0EC22FDE-188F-4645-8A01-C125218BF191,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,DG-EUF0189638635,,DG-EUF0189638635,,,B207F2D5-9FB1-4214-940F-424032ABF261,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,PA-EUF0183380392,,PA-EUF0183380392,,,3A1BF860-ADFC-4DFF-8A03-20C25E93D60D,sent,"resent, attempt 8; TLITGX0053: HTTP 200; the ledger was updated"
+resend,DG-EUF0189681836,,DG-EUF0189681836,,,1C287BC9-14F1-4889-BD67-F7D021A866A8,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,DJ-GLA1300463059890,,DJ-GL-1300463059890,,,AA0DA789-1C3F-47E2-8ABB-227A3878A4B3,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,FE-EUA00120798,,FE-EU-00120798,,,5CAF5493-BEF9-4E03-9E8E-F780695F1E5A,sent,"resent, attempt 8; TLITGX0048: HTTP 200; the ledger was updated"
+resend,DJ-GLB1300462671527,,DJ-GL-1300462671527,,,8EC0BCF2-A703-4EB4-A0E3-4A5ED100336C,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7190511533,,OW-FF-OW7190511533,,,70213E9C-413F-481E-95C6-3BE485998AE7,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DG-USA11607626,,DG-US-11607626,,,CBC70E40-2E23-4C42-B1AF-123AC8D7889C,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,LN-CTA88990903-4,,LN-CT-88990903-4,,,170738FB-5527-4732-A157-804F5E3CF346,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,OW-FF-OW7189551176,,OW-FF-OW7189551176,,,4CB1BBC5-6065-424D-909D-D8B828AFD399,sent,"resent, attempt 8; TLITGX0051: HTTP 200; the ledger was updated"
+resend,DJ-GLB1300462608867,,DJ-GL-1300462608867,,,F2C3263D-5073-4666-829A-4BFC21D21F46,sent,"resent, attempt 8; TLITGX0011: HTTP 200; the ledger was updated"
+resend,DG-EUF0189952773,,DG-EUF0189952773,,,051A6025-BD18-4297-8F92-193F2FE56109,sent,"resent, attempt 8; TLITGX0015: HTTP 200; the ledger was updated"
+resend,LN-EUF2177325053,,LN-EUF2177325053,,,0F0163C8-C960-48E5-81ED-AD3DCF52F9C9,sent,"resent, attempt 8; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1920435036-4,098055828332811,LN-CT-1920435036-4,,,99F748EC-49BE-426F-99E3-735778DD3559,sent,"resent, attempt 9; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929231769-4,090900112444870;093607935429202,LN-CT-1929231769-4,,,0FB6CDE5-4F09-495E-A19F-5DE68048C051,sent,"resent, attempt 9; TLITGX0009: HTTP 200; the ledger was updated"
+resend,SW-MTAUK95C709254B98,04196036571475,SW-MT-UK95C709254B98,,,C8CBF9C0-DDBA-4825-9F8B-A253C42CE9B4,sent,"resent, attempt 9; TLITGX0004: HTTP 200; the ledger was updated"
+resend,LN-CTA1920212310-4,094260461287242,LN-CT-1920212310-4,,,15C3314B-E674-4039-8D7B-810C56FA0E3F,sent,"resent, attempt 9; TLITGX0009: HTTP 200; the ledger was updated"
+resend,SW-EUG00828299,,SW-EU-00828299,,,2882804F-40D2-4941-A67F-9D5A5A34662C,sent,"resent, attempt 10; TLITGX0004: HTTP 200; the ledger was updated"
+resend,CV-EUC00084838,,CV-EU-00084838,,,C0165400-2724-4708-A2C2-51A925D28022,sent,"resent, attempt 10; TLITGX0050: HTTP 200; the ledger was updated"
+resend,SW-EUE00828053,,SW-EU-00828053,,,541AE032-5E24-4133-9D23-DEF72F8F63C9,sent,"resent, attempt 10; TLITGX0004: HTTP 200; the ledger was updated"
+resend,CA-EUC00859254,,CA-EU-00859254,,,8D9F0439-114D-4621-B572-2C5A96896221,sent,"resent, attempt 10; TLITGX0005: HTTP 200; the ledger was updated"
+resend,LN-CTA1929090605-4,094260461293212,LN-CT-1929090605-4,,,49F9055A-3B0C-41A0-892F-8180A9FAED64,sent,"resent, attempt 10; TLITGX0009: HTTP 200; the ledger was updated"
+resend,CV-USA00044668,,CV-US-00044668,,,9FBC2981-6F32-4192-84D5-96335F4923B5,sent,"resent, attempt 10; TLITGX0050: HTTP 200; the ledger was updated"
+resend,DG-FF-DWH191125486,158056810409603,DG-FF-DWH191125486,,,EE89BA13-53DD-48F2-AF68-A3607D5D36BE,sent,"resent, attempt 10; TLITGX0015: HTTP 200; the ledger was updated"
+resend,WF-MKA032805-3118708,,WF-MK-032805-3118708,,,BFBCC7AC-0C70-47A3-9FAD-810EF281216C,sent,"resent, attempt 10; TLITGX0056: HTTP 200; the ledger was updated"
+resend,LA-EUA10000004,,LA-EU-10000004,,,47ACB012-BFD9-48DF-BAF4-FA8701BB63EB,sent,"resent, attempt 10; TLITGX0057: HTTP 200; the ledger was updated"
+resend,LN-CTA1929678113-4,094260461277946,LN-CT-1929678113-4,,,8DD3AC60-A6C7-4C57-9297-DAE2BCD80075,sent,"resent, attempt 11; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929340614-4,090199690527222,LN-CT-1929340614-4,,,28686DBF-5FD7-4C70-BE9F-0CB3BDD6C727,sent,"resent, attempt 11; TLITGX0009: HTTP 200; the ledger was updated"
+resend,BB-MTAIT07516B3B88C5,42500011612075,BB-MT-IT07516B3B88C5,,,87364BF6-DEC9-43DA-964D-35ECB163BABA,sent,"resent, attempt 11; TLITGX0042: HTTP 200; the ledger was updated"
+resend,LN-CTA1929949125-4,098059915964503,LN-CT-1929949125-4,,,5790BD32-B87D-4305-A951-D4B4333432C7,sent,"resent, attempt 11; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929226662-4,091200190038879,LN-CT-1929226662-4,,,EC32144F-1296-4451-ABB7-E9A3DD520791,sent,"resent, attempt 12; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929130824-4,094260461342781,LN-CT-1929130824-4,,,A684561C-F483-4009-900A-F61567F4E3C4,sent,"resent, attempt 12; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929850047-4,094260461245815,LN-CT-1929850047-4,,,5EEC6145-96CC-4C0C-8569-CE3F57E01F24,sent,"resent, attempt 12; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929779766-4,098055167759768,LN-CT-1929779766-4,,,D08C1E7E-5582-4103-9FDD-DA2F7E3BE1FE,sent,"resent, attempt 13; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929713001-4,091200190029457,LN-CT-1929713001-4,,,668E20C4-3880-426E-A3A2-71B2113CA053,sent,"resent, attempt 13; TLITGX0009: HTTP 200; the ledger was updated"
+resend,LN-CTA1929143761-4,098055266529743,LN-CT-1929143761-4,,,95817D0A-BC6F-4E57-A7B9-3049DF9BB256,sent,"resent, attempt 13; TLITGX0009: HTTP 200; the ledger was updated"
+kibo,OW-FF-OW7191555924,518721137244137,OW-FF-OW7191555924,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SW-FF-SW5191555874,040199690623092,SW-FF-SW5191555874,29992,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191556936,511200190029433,OW-FF-OW7191556936,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191580032,158056810035567,DG-FF-DWH191580032,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191563500,511200190030514,OW-FF-OW7191563500,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191552032,158051200936615,DG-FF-DWH191552032,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191613442,518051594700656,OW-FF-OW7191613442,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191565378,158057996242879,DG-FF-DWH191565378,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191606895,511200190031535,OW-FF-OW7191606895,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191551328,511200193244130,OW-FF-OW7191551328,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-FF-T3W191542641,569009752700740,WF-FF-T3W191542641,32147,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-FF-T3W191456445,569010352504782;569010352915809,WF-FF-T3W191456445,32147,,,skipped,"none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191602976,518051594895093,OW-FF-OW7191602976,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191637776,158058990825495,DG-FF-DWH191637776,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191155650,158057576370527,DG-FF-DWH191155650,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191552514,158051200936196;158056810179407,DG-FF-DWH191552514,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191377104,158057996628802,DG-FF-DWH191377104,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191138283,158056265355340,DG-FF-DWH191138283,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,CV-MTANO75605F17D563,508059915494659,CV-MT-NO75605F17D563,30014,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-MTAPL9BDEA4FA6878,569010968114368;569010968167609,WF-MT-PL9BDEA4FA6878,32147,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-EUB00011993,569010352897303;569010352897402,WF-EU-00011993,32147,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-MTANOB800864985B3,569009752904063,WF-MT-NOB800864985B3,32147,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DJ-USD00032514,118053682409243,DJ-US-00032514,30018,,,skipped,"none of the 6 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-USA00014222,569009752803847,WF-US-00014222,32147,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-USA00014220,569009752803908,WF-US-00014220,32147,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-USA00014317,569009752803847,WF-US-00014317,32147,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-USA00014318,569009752803847,WF-US-00014318,32147,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191810956,511200193247407,OW-FF-OW7191810956,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,MA-FF-TM8191315622,528055384141537,MA-FF-TM8191315622,33693,,,skipped,"none of the 7 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191810800,511200190029167,OW-FF-OW7191810800,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191826956,511200190030514,OW-FF-OW7191826956,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191812037,518051594926179,OW-FF-OW7191812037,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191808773,518051594408194,OW-FF-OW7191808773,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191433789,128033050341719,WL-FF-WST191433789,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191839758,518055266303145,OW-FF-OW7191839758,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191736895,125415198124707,WL-FF-WST191736895,29991,,,skipped,"none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191839376,511200193246578,OW-FF-OW7191839376,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191787161,123397690009244,WL-FF-WST191787161,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-FF-T3W191817334,569010968140084,WF-FF-T3W191817334,32147,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191818293,514894626351235,OW-FF-OW7191818293,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191837490,511200193247490,OW-FF-OW7191837490,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191814578,518721137242928,OW-FF-OW7191814578,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191833938,511200193316400;51824411007287,OW-FF-OW7191833938,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,HE-FF-TH5191837251,338055403458448,HE-FF-TH5191837251,30021,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-FF-T3W191836352,569008133044923;569009752221962;569009752222204;569009752222228;569009752223188;569010968122585;569010968122707,WF-FF-T3W191836352,32147,,,skipped,"1 shipment(s) in a cancellable status, none carrying exactly 569008133044923;569009752221962;569009752222204;569009752222228;569009752223188;569010968122585;569010968122707 — 44866[BACKORDER]=569009752602020;569010352504706"
+kibo,LN-FF-NTP191839423,09198605723919,LN-FF-NTP191839423,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-NTP191826371,09198605212383,LN-FF-NTP191826371,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-NTP191837568,097626222121168,LN-FF-NTP191837568,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-NTP191846401,098053195659920,LN-FF-NTP191846401,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,PA-FF-PA7191811410,536295155306341,PA-FF-PA7191811410,33693,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,CV-FF-T9R191827555,508059915784286,CV-FF-T9R191827555,30014,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SC-FF-TGA191804421,174260461432741,SC-FF-TGA191804421,29989,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191798641,518721137244229,OW-FF-OW7191798641,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191741961,128008215141503,WL-FF-WST191741961,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,HE-FF-TH5191828829,338055403463275,HE-FF-TH5191828829,30021,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920978555-4,098057626229911,LN-CT-1920978555-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191717331,124251501416166;124251501416173,WL-FF-WST191717331,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191732171,128718142036482,WL-FF-WST191732171,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191816107,518055266029601,OW-FF-OW7191816107,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920413021-4,090900112445129,LN-CT-1920413021-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-FF-T3W191768641,569010352504768;569010352673266,WF-FF-T3W191768641,32147,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191802309,511200190029211,OW-FF-OW7191802309,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191734840,511200193327765,OW-FF-OW7191734840,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-P2N191761996,585057890991241,LN-FF-P2N191761996,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191715352,511200193246165,OW-FF-OW7191715352,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191746353,511200193332080,OW-FF-OW7191746353,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191769985,124251501416166;124251501416173,WL-FF-WST191769985,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191745564,511200193327116,OW-FF-OW7191745564,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920248555-4,098056263283362,LN-CT-1920248555-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191821892,514894626350764;518055266619352,OW-FF-OW7191821892,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191752867,128718142078277,WL-FF-WST191752867,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191769518,120850073262399,WL-FF-WST191769518,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191785640,125414780449082,WL-FF-WST191785640,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-P2N191845869,585061107364537,LN-FF-P2N191845869,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191737248,511200189730753,OW-FF-OW7191737248,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191743023,511200193243300;511200193243317;511200193246585;511200193247421;511200193247506,OW-FF-OW7191743023,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SC-FF-TGA191834201,174260461278523,SC-FF-TGA191834201,29989,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920560866-4,098053813137069,LN-CT-1920560866-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920580790-4,094068584604256,LN-CT-1920580790-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920980378-4,098054496840635,LN-CT-1920980378-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191616507,511200193238023;511200193246172;511200193247421;511200193340085,OW-FF-OW7191616507,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191603145,158054802811731,DG-FF-DWH191603145,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,PA-FF-PA7191702748,536295155308611;536295155365713,PA-FF-PA7191702748,33693,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SW-MTADE38A70C7B89CD,040199690296234,SW-MT-DE38A70C7B89CD,29992,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191697152,511200189728880,OW-FF-OW7191697152,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191508810,158059579237333,DG-FF-DWH191508810,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191484355,158056810039091,DG-FF-DWH191484355,29916,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191494020,158058990242988,DG-FF-DWH191494020,29916,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191494021,158058990966105,DG-FF-DWH191494021,29916,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191524935,511200190010141;511200193246585,OW-FF-OW7191524935,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SW-FF-SW5191188422,040198682569424,SW-FF-SW5191188422,29992,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191075597,128008215229119,WL-FF-WST191075597,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920672499-4,098139414510,LN-CT-1920672499-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191076321,128008215228181,WL-FF-WST191076321,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191520959,511200193244147,OW-FF-OW7191520959,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-P2N191480512,585059107644896,LN-FF-P2N191480512,29917,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191726903,518055266345336,OW-FF-OW7191726903,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DJ-FF-LDJ191839990,118053682458012,DJ-FF-LDJ191839990,30018,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191843827,158057155231362,DG-FF-DWH191843827,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-NTP191836931,093700943659385,LN-FF-NTP191836931,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191802730,511200193321558,OW-FF-OW7191802730,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,BB-FF-TGK191831307,42194726293751,BB-FF-TGK191831307,33694,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191646510,511200193327833,OW-FF-OW7191646510,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191660647,511200193246929,OW-FF-OW7191660647,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191647001,158054802716333,DG-FF-DWH191647001,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191378863,128720812133841;128720812138082,WL-FF-WST191378863,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191448784,121200000178160;121200000178191,WL-FF-WST191448784,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191659150,158056810179469,DG-FF-DWH191659150,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191646993,511200190024025,OW-FF-OW7191646993,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191658354,511200193247056,OW-FF-OW7191658354,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191654804,511200193324146,OW-FF-OW7191654804,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191644698,51824411009595,OW-FF-OW7191644698,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SW-MTADKA10A582F3A94,040199690226934,SW-MT-DKA10A582F3A94,29992,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-P2N191757376,585061107360638,LN-FF-P2N191757376,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191643949,511200193246561,OW-FF-OW7191643949,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SW-FF-SW5191651698,040199690413877,SW-FF-SW5191651698,29992,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920891751-4,098050889276753,LN-CT-1920891751-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920231377-4,094068584604256;094068584662447;094068584666889,LN-CT-1920231377-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191386132,158054802769131;158056810798905;158056810799988,DG-FF-DWH191386132,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,CV-MTAPL44BC256B37F1,508054323747083,CV-MT-PL44BC256B37F1,30014,,,skipped,"none of the 4 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,FE-EUA00120259,484070032317434,FE-EU-00120259,30022,,,skipped,"none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920653555-4,098053195262847,LN-CT-1920653555-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191085579,12810009646631,WL-FF-WST191085579,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920358535-4,098051209057458,LN-CT-1920358535-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191582617,511200189387735,OW-FF-OW7191582617,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,CA-FF-TGC191647910,058053173705083,CA-FF-TGC191647910,29993,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191453666,511200190030514,OW-FF-OW7191453666,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-FF-P2N191679817,585057890803612,LN-FF-P2N191679817,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SC-USA00009368,174260461257184,SC-US-00009368,29989,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191715342,511200193247193,OW-FF-OW7191715342,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191656115,511200190008391;518055266607120,OW-FF-OW7191656115,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,HE-EUB00137654,338055403580545,HE-EU-00137654,30021,,,skipped,"none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191627542,128053147781464;128059037131975,WL-FF-WST191627542,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WL-FF-WST191160455,125600413638958,WL-FF-WST191160455,29991,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,OW-FF-OW7191658665,511200193316912;511200193339973,OW-FF-OW7191658665,30016,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1920031724-4,097330037446513,LN-CT-1920031724-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SC-FF-TGA191507957,174260461324381,SC-FF-TGA191507957,29989,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,LN-CTA1929956875-4,098053195614288,LN-CT-1929956875-4,29917,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,DG-FF-DWH191117181,158056597048903;158057576989477,DG-FF-DWH191117181,29916,,,skipped,"none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,SC-USB00009597,174260461331631,SC-US-00009597,29989,,,skipped,"none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY"
+kibo,WF-ZLA10111742597626,569010352374545,WF-ZL-10111742597626,32147,29805[READY],,cancelled,1 matched by items; cancelled 29805[READY]; the ledger was updated
+kibo,MA-EUA00012743,528055384136786;528055384142657;528055384176133,MA-EU-00012743,33693,82451[READY],,cancelled,1 matched by items; cancelled 82451[READY]; the ledger was updated
+kibo,OW-FF-OW7190757871,518051594408194,OW-FF-OW7190757871,30016,101552[READY],,cancelled,1 matched by items; cancelled 101552[READY]; the ledger was updated
+kibo,DG-FF-DWH190823533,158059579694464,DG-FF-DWH190823533,29916,764194[READY],,cancelled,1 matched by items; cancelled 764194[READY]; the ledger was updated
+kibo,WF-FF-T3W190903152,569010352371605,WF-FF-T3W190903152,32147,31202[READY],,cancelled,1 matched by items; cancelled 31202[READY]; the ledger was updated
