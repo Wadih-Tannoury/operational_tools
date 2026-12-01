@@ -1,8 +1,8 @@
 {
-  "run": "20261201-145718",
-  "built_at": "2026-12-01T14:57:18Z",
-  "finished_at": "2026-12-01T15:12:57Z",
-  "file": "ko_monitoring-20261201-145718.csv",
+  "run": "20261201-160124",
+  "built_at": "2026-12-01T16:01:24Z",
+  "finished_at": "2026-12-01T16:15:51Z",
+  "file": "ko_monitoring-20261201-160124.csv",
   "columns": [
     "shipment_order_number",
     "oerodp",
@@ -42,34 +42,34 @@
     "api_call_date",
     "batch"
   ],
-  "rows": 1876,
+  "rows": 1886,
   "batches": [
     {
-      "batch": "query-20261201-145718",
+      "batch": "query-20261201-160124",
       "csv_file": "",
       "xlsx_file": "",
-      "shipments": 850,
-      "from_csv": 610,
+      "shipments": 774,
+      "from_csv": 534,
       "from_excel": 455,
       "matched_both": 215,
-      "fixed": 469,
-      "with_warehouse_attempt": 565,
-      "with_error": 792,
+      "fixed": 455,
+      "with_warehouse_attempt": 466,
+      "with_error": 718,
       "dry_run": false,
       "join": "outer",
       "truncated": false
     },
     {
-      "batch": "recheck-20261201-145718",
+      "batch": "recheck-20261201-160124",
       "csv_file": "",
       "xlsx_file": "",
-      "shipments": 1108,
+      "shipments": 1140,
       "from_csv": 0,
       "from_excel": 0,
       "matched_both": 0,
-      "fixed": 924,
-      "with_warehouse_attempt": 274,
-      "with_error": 952,
+      "fixed": 985,
+      "with_warehouse_attempt": 304,
+      "with_error": 983,
       "dry_run": false,
       "join": "table",
       "truncated": false,
@@ -79,12 +79,12 @@
   "dry_run": false,
   "zpl_check": "printable",
   "table": {
-    "written": 1876,
-    "resolved": 35,
+    "written": 1886,
+    "resolved": 89,
     "before": null,
     "after": null,
     "error": "",
-    "archived": 35,
-    "still_open": 1841
+    "archived": 89,
+    "still_open": 1797
   }
 }
