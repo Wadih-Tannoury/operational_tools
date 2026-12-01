@@ -1,0 +1,4 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261201-111023__backoffice__shipment.csv,2,warehouse,LN-CTA1920616981-4,,,,,LN694625,TLITGX0009,LN,09,DD8E6585-6508-4C87-852E-4DBC0051EAF1,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261201-111052__backoffice__shipment.csv,2,warehouse,LN-CTA1920826939-4,,,,,LN694692,TLITGX0009,LN,09,28E966F2-7230-4AEB-BAEA-E0D62C9D016D,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261201-111203__backoffice__shipment.csv,2,warehouse,LN-CTA1920406258-4,,,,,LN694827,TLITGX0009,LN,09,5E60E442-0657-4072-B40F-77A8A8C21737,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
