@@ -2543,9 +2543,14 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
       any    Kibo called it FULFILLED during this run — it has left the
              warehouse, which settles it whatever anything else says.
 
-      any    Kibo calls it CANCELED and prd_shipmentStatus has a CANCELLED
-             event for the same pair. Cancelled on both sides, so there is
-             nothing to chase; either half on its own is not enough.
+      any    prd_shipmentStatus has a CANCELLED event for the shipment
+             number and the logistics order number together, whatever Kibo
+             still has the shipment as. The warehouse has cancelled it, so
+             the goods are not moving and there is no KO left to fix. The
+             row is marked ko_fixed as well as resolved. Kibo's own status
+             used to be required alongside the event; it is not, because the
+             event is matched on the pair and is therefore this shipment's,
+             and Kibo lagging behind the warehouse is ordinary.
 
       other  the shipment is no longer in the filtered view of the monitoring
              table — the same filters the intake applies. Once that table has
@@ -2578,11 +2583,14 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
     if other_rows:
         monitoring_open = table_module.fetch_monitoring_open(client, log)
 
-    # Every shipment Kibo calls CANCELED, at any warehouse. These are asked
-    # about even when they are not GXO's: a shipment cancelled in Kibo and
-    # confirmed cancelled by the warehouse is settled on both sides, and the
-    # rule below archives it wherever it sits.
-    cancelled_rows = [row for row in rows
+    # Every open row is asked about. A CANCELLED event at the warehouse ends
+    # a shipment on its own, whatever Kibo still says about it, so the
+    # question cannot be put only to the rows Kibo has already cancelled.
+    cancelled_rows = rows
+
+    # Kept apart only for the log below: these are the ones where Kibo and the
+    # warehouse should agree, and a gap between them is worth seeing.
+    kibo_cancelled = [row for row in rows
                       if live_status(row).upper() in (CANCELLED_STATUS,
                                                       REASSIGNED_STATUS)
                       or normalise_shipment(row["shipment_order_number"])
@@ -2592,7 +2600,7 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
     # was asked to cancel and the ones Kibo has cancelled, the SHIPPED events
     # settle the rest. None means the table could not be read at all, and then
     # neither applies — not knowing is not the same as nothing having happened.
-    event_rows = gxo_all + [row for row in cancelled_rows if id(row) not in gxo_ids]
+    event_rows = rows
     events: Optional[Dict[str, Any]] = None
     if event_rows:
         events = table_module.fetch_status_events(
@@ -2605,7 +2613,7 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
     resolved: List[str] = []
     reasons = {"cancelled by GXO": 0, "shipped": 0, "fulfilled in Kibo": 0,
                "reassigned in Kibo": 0,
-               "cancelled in Kibo and at the warehouse": 0,
+               "cancelled at the warehouse": 0,
                "gone from the GXO inputs": 0, "gone from the monitoring table": 0}
 
     # Kibo called these FULFILLED earlier in this run. They were written a
@@ -2634,16 +2642,19 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
             log(f"  {waiting} shipment(s) GXO was asked to cancel have no CANCELLED "
                 "event yet; they stay open whatever the inputs say.")
 
-    # Cancelled on both sides: Kibo's shipmentStatus is CANCELED and
-    # prd_shipmentStatus carries a CANCELLED event for the same pair. Nothing
-    # is waiting on such a shipment anywhere, so it is archived instead of
-    # being counted on the dashboard.
+    # Cancelled at the warehouse: prd_shipmentStatus carries a CANCELLED
+    # event for the shipment and its logistics order number. That is the
+    # whole rule. The goods are not going anywhere, so there is no KO left to
+    # fix and nothing for the dashboard to ask of anybody, whatever Kibo
+    # still has the shipment as.
     #
-    # Both halves are required, and for different reasons. A Kibo
-    # cancellation the warehouse has not confirmed is still open work — that
-    # is the whole point of the rule above this one. A CANCELLED event for a
-    # shipment Kibo has not cancelled is somebody else's cancellation, not
-    # this one's.
+    # Kibo's own status used to be required alongside it, on the reasoning
+    # that a CANCELLED event for a shipment Kibo had not cancelled was
+    # somebody else's cancellation. It is not: the event is matched on the
+    # shipment number and the logistics order number together, so it is this
+    # shipment's, and Kibo lagging behind the warehouse is the ordinary case
+    # rather than the suspicious one. Requiring both left those rows on the
+    # dashboard waiting for a Kibo status that may never change.
     if events is not None and cancelled_rows:
         done = set(resolved)
         for row in cancelled_rows:
@@ -2661,12 +2672,17 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
                 if not row.get("ko_fix_date"):
                     row["ko_fix_date"] = iso(now_utc())
                 row["ko_fixed"] = "yes"
-                reasons["cancelled in Kibo and at the warehouse"] += 1
-        still_open = len(cancelled_rows) - reasons["cancelled in Kibo and at the warehouse"]
-        if still_open:
-            log(f"  {still_open} shipment(s) Kibo calls {CANCELLED_STATUS} or "
-                f"{REASSIGNED_STATUS} have no CANCELLED event at the warehouse "
-                "yet; they stay open, to be cancelled.")
+                reasons["cancelled at the warehouse"] += 1
+        # Only the Kibo-cancelled ones are worth a line here. Of the rest,
+        # not having a CANCELLED event is the normal state of an open KO, not
+        # something waiting to be chased.
+        waiting_on_gxo = [row for row in kibo_cancelled
+                          if normalise_shipment(row["shipment_order_number"])
+                          not in done]
+        if waiting_on_gxo:
+            log(f"  {len(waiting_on_gxo)} shipment(s) Kibo calls "
+                f"{CANCELLED_STATUS} or {REASSIGNED_STATUS} have no CANCELLED "
+                "event at the warehouse yet; they stay open, to be cancelled.")
 
     shipped_ids = set()
     if events is not None:
