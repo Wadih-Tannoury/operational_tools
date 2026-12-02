@@ -1,0 +1,68 @@
+Run started   : 2026-12-02T14:11:22+00:00
+Run finished  : 2026-12-02T14:11:36+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 4
+Records       : 4 (4 applied, 0 skipped, 0 failed)
+              : 4 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261202-141019__backoffice__shipment.csv
+  records: 1
+
+  APPLIED (1)
+    [warehouse] row 2: shipmentOrderNumber=LN-MTASE18FE7B7015D8 productId=-
+      -> logisticOrderNumber=LN692145 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
+==============================================================================
+FILE 20261202-141032__backoffice__shipment.csv
+  records: 1
+
+  APPLIED (1)
+    [warehouse] row 2: shipmentOrderNumber=SW-MTAIT9F3108DEFBB1 productId=-
+      -> logisticOrderNumber=SW73600 location=TLITGX0004 brand=SW/04 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
+==============================================================================
+FILE 20261202-141043__backoffice__shipment.csv
+  records: 1
+
+  APPLIED (1)
+    [warehouse] row 2: shipmentOrderNumber=LN-MTADE34541EA7E1F6 productId=-
+      -> logisticOrderNumber=LN694368 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
+==============================================================================
+FILE 20261202-141057__backoffice__shipment.csv
+  records: 1
+
+  APPLIED (1)
+    [warehouse] row 2: shipmentOrderNumber=BB-MTAUKAB2F5615A0F4 productId=-
+      -> logisticOrderNumber=BB92078 location=TLITGX0042 brand=BB/42 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
