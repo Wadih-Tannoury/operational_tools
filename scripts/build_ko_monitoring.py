@@ -4007,54 +4007,61 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         log("Checking which fixes the warehouse has acted on.")
         attach_gxo_retries(all_rows, wlfs_client, log)
         log("")
-    if all_rows:
-        if table_module is None:
-            log("ko_operational_table.py is not beside this script; the table was not written.")
-        else:
-            if client is None:
-                log(f"  {table_module.FQN} was not written: no BigQuery client.")
-            else:
-                table_outcome = table_module.write(
-                    client, all_rows, run_stamp, log, dry_run=args.dry_run,
-                )
-                # Resolving is its own pass: the rule depends on who holds the
-                # shipment, not on what this upload contained. A run that saw
-                # no workbook and no gxo_ko passes None, and then nothing is
-                # resolved for absence.
-                if not args.dry_run:
-                    gxo_present = None
-                    # A workbook, specifically. Now that either file can be
-                    # uploaded on its own, a run can have a batch and still
-                    # have seen nothing from GXO, and a CSV-only run is no
-                    # evidence at all that a GXO shipment has gone away.
-                    workbook_seen = any(item.get("xlsx_file") for item in summaries)
-                    if workbook_seen and not any(
-                        item.get("truncated") for item in summaries
-                    ):
-                        gxo_present = {
-                            normalise_shipment(row["shipment_order_number"])
-                            for row in all_rows
-                            if GXO in normalise_source(row.get("source", "")).upper()
-                        }
-                    # Which shipments the latest workbook and gxo_ko carry.
-                    # Only after a run that had both: otherwise "the latest
-                    # upload" would quietly become "the latest run".
-                    if gxo_present is not None:
-                        table_module.mark_latest_inputs(
-                            client, sorted(gxo_present), run_stamp, log)
-                    table_outcome["resolved"] = run_resolve(
-                        client, wlfs_client, gxo_present, log, run_stamp)
-                    # A resolved shipment leaves the operational table: it is
-                    # copied into the history table and then removed, so the
-                    # table the dashboard reads holds open shipments only.
-                    archived = table_module.archive_resolved(client, run_stamp, log)
-                    table_outcome["archived"] = archived.get("archived", 0)
-                    if archived.get("error"):
-                        table_outcome["archive_error"] = archived["error"]
-                still_open = table_module.open_count(client, log)
-                if still_open is not None:
-                    log(f"  {table_module.FQN}: {still_open} shipment(s) still open.")
-                    table_outcome["still_open"] = still_open
+    # Not gated on all_rows. Writing needs rows, but resolving does not: it
+    # reads every unresolved row in the table and decides each on its own
+    # evidence, so a run that brought nothing in is exactly the run where an
+    # already-logged shipment that has since been cancelled or shipped should
+    # still be archived. Gating the whole block on all_rows meant a quiet run
+    # left the dashboard showing work that was already over.
+    if table_module is None:
+        if all_rows:
+            log("ko_operational_table.py is not beside this script; "
+                "the table was not written.")
+    elif client is None:
+        log(f"  {table_module.FQN} was not written: no BigQuery client.")
+    else:
+        if all_rows:
+            table_outcome = table_module.write(
+                client, all_rows, run_stamp, log, dry_run=args.dry_run,
+            )
+        # Resolving is its own pass: the rule depends on who holds the
+        # shipment, not on what this upload contained. A run that saw no
+        # workbook and no gxo_ko passes None, and then nothing is resolved
+        # for absence.
+        if not args.dry_run:
+            gxo_present = None
+            # A workbook, specifically. Now that either file can be uploaded
+            # on its own, a run can have a batch and still have seen nothing
+            # from GXO, and a CSV-only run is no evidence at all that a GXO
+            # shipment has gone away.
+            workbook_seen = any(item.get("xlsx_file") for item in summaries)
+            if workbook_seen and not any(
+                item.get("truncated") for item in summaries
+            ):
+                gxo_present = {
+                    normalise_shipment(row["shipment_order_number"])
+                    for row in all_rows
+                    if GXO in normalise_source(row.get("source", "")).upper()
+                }
+            # Which shipments the latest workbook and gxo_ko carry. Only
+            # after a run that had both: otherwise "the latest upload" would
+            # quietly become "the latest run".
+            if gxo_present is not None:
+                table_module.mark_latest_inputs(
+                    client, sorted(gxo_present), run_stamp, log)
+            table_outcome["resolved"] = run_resolve(
+                client, wlfs_client, gxo_present, log, run_stamp)
+            # A resolved shipment leaves the operational table: it is copied
+            # into the history table and then removed, so the table the
+            # dashboard reads holds open shipments only.
+            archived = table_module.archive_resolved(client, run_stamp, log)
+            table_outcome["archived"] = archived.get("archived", 0)
+            if archived.get("error"):
+                table_outcome["archive_error"] = archived["error"]
+        still_open = table_module.open_count(client, log)
+        if still_open is not None:
+            log(f"  {table_module.FQN}: {still_open} shipment(s) still open.")
+            table_outcome["still_open"] = still_open
         log("")
 
     if all_rows:
