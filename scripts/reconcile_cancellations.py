@@ -72,7 +72,13 @@ event feed:
 
 A row is confirmed when one of those events carries exactly the items the ledger
 holds in shipment_items — every item of the event is in the column and every item
-of the column is in the event, not more and not less. Then:
+of the column is in the event, not more and not less.
+
+The codes are compared from their third character on. The warehouse writes a
+product code with two leading characters the ledger's copy does not carry, so
+comparing them whole would never match; dropping the pair on both sides
+compares the part the two feeds agree on. The "not more and not less" rule is
+untouched — only the spelling of each code is. Then:
 
     cancellation_confirmed_by_warehouse       = true
     cancellation_confirmed_by_warehouse_date  = that event's eventTimestamp
@@ -225,6 +231,14 @@ CANCELLED_EVENT_TYPES = ("CANCELLED", "CANCELED")
 # resent, and cannot be cancelled in Kibo, so the row is marked is_shipped and
 # no later run looks at it again.
 SHIPPED_EVENT_TYPES = ("SHIPPED",)
+
+# The warehouse and Kibo spell a product code with different leading digits,
+# so the first two characters of every code are dropped before the CANCELLED
+# event's items are compared with the row's shipment_items. Only that
+# comparison: the Kibo stage picks a shipment of the order by matching codes
+# that both come from Kibo, and widening a match there would let it cancel a
+# shipment carrying different goods.
+CONFIRM_ITEM_PREFIX_SKIPPED = 2
 
 # The statuses a shipment has to be in for Kibo to be worth cancelling. READY is
 # the shipment the warehouse was working on; BACKORDER and CUSTOMER_CARE are
@@ -1015,11 +1029,18 @@ def confirming_event(row: LedgerRow,
     subset of shipment_items is about a different shipment of the same order and
     confirms nothing. Events arrive newest first, so the first match is the most
     recent one.
+
+    The first CONFIRM_ITEM_PREFIX_SKIPPED characters of every code are dropped
+    on both sides, because the warehouse writes a code with a leading pair the
+    ledger's copy does not carry. The rule itself is unchanged — the two sets
+    still have to be equal — it is only read from the character the two feeds
+    start agreeing at.
     """
     if not row.items:
         return None
     for event in events:
-        if same_items(event.products, row.items):
+        if same_items(event.products, row.items,
+                      skip_prefix=CONFIRM_ITEM_PREFIX_SKIPPED):
             return event
     return None
 

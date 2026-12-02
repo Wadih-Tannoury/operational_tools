@@ -310,15 +310,41 @@ def parse_items(value: Any) -> List[str]:
     })
 
 
-def same_items(left: Iterable[str], right: Iterable[str]) -> bool:
+def item_key(value: Any, skip_prefix: int = 0) -> str:
+    """
+    One product code, as it is compared.
+
+    normalize_id first — upper case, no spaces, no hyphens — and then the
+    first `skip_prefix` characters are dropped, for a feed that spells the
+    code with a prefix the other one leaves off.
+
+    A code no longer than the prefix is kept whole. Dropping it would leave an
+    empty string, every such code would then equal every other, and a set
+    comparison would start confirming rows on nothing at all.
+    """
+    text = normalize_id(value)
+    if skip_prefix <= 0 or len(text) <= skip_prefix:
+        return text
+    return text[skip_prefix:]
+
+
+def same_items(left: Iterable[str], right: Iterable[str],
+               skip_prefix: int = 0) -> bool:
     """
     'the same items, not more and not less'.
 
     Identifiers are compared upper-cased and stripped of spaces and hyphens, so
     the warehouse's spelling of a code and Kibo's spelling of it still match.
+
+    `skip_prefix` drops that many leading characters from every code on both
+    sides before comparing. It widens what counts as a match, so it belongs
+    only where the two feeds are known to disagree on a prefix; callers that
+    pass nothing compare the codes whole, as before.
     """
-    return ({normalize_id(value) for value in left if normalize_id(value)}
-            == {normalize_id(value) for value in right if normalize_id(value)})
+    return ({item_key(value, skip_prefix) for value in left
+             if item_key(value, skip_prefix)}
+            == {item_key(value, skip_prefix) for value in right
+                if item_key(value, skip_prefix)})
 
 
 # ---------------------------------------------------------------------------
