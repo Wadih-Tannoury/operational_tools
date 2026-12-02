@@ -36,6 +36,29 @@ A shipment Kibo shows as neither CANCELED nor REASSIGNED is skipped and
 nothing is sent: the monitoring table and Kibo disagree, and the warehouse
 event cannot be taken back.
 
+0c. Shipped at the warehouse
+----------------------------
+Before anything else is done with the open rows, prd_shipmentStatus is asked
+which of them have a SHIPPED event:
+
+    SELECT DISTINCT shipmentOrderNumber
+    FROM `tlg-wlfs-prd`.til.prd_shipmentStatus
+    WHERE shipmentOrderNumber IN UNNEST(@numbers)
+      AND UPPER(eventType) = 'SHIPPED'
+
+Each one gets is_shipped = true, and that is the end of the row. The goods
+have left: the warehouse is not going to cancel the shipment, so there is
+nothing to confirm and nothing worth resending, and cancelling it in Kibo
+would be wrong. The three stages below read their rows after this one and
+both working sets exclude is_shipped, so a shipment found here drops out of
+all of them in the same run and no later run picks it up.
+
+Unlike a CANCELLED event, a SHIPPED one is matched on the shipment number
+alone. The items matter for a cancellation because an order's generations
+share a number and the event may be about a different one; for a shipment
+that has physically left, whichever generation it was, nothing the ledger
+wants can still happen.
+
 1. Confirm
 ----------
 Every row with cancellation_sent_to_warehouse = true and
@@ -107,6 +130,26 @@ Credentials come from environment variables (GitHub repository secrets):
     KIBO_API_CREDS        {"client_id": "...", "client_secret": "..."}
     GXO_API_KEY           the endpoint key, raw or as {"api_key": "..."}
 
+Backfill
+--------
+    python scripts/reconcile_cancellations.py --backfill
+
+A run of its own, for the rows that are already in the ledger. It reads every
+row rather than the open ones and does two writes, then stops without sending
+anything:
+
+    is_shipped       for every row whose shipment has a SHIPPED event. The
+                     stage above only ever asks about rows that are still
+                     open, so a row finished long ago, or one written before
+                     the column existed, would never be asked.
+    shipment_items   from Kibo's getShipments, for every row that has none.
+                     Those rows are stuck without it: confirm cannot match a
+                     warehouse event and the Kibo stage cannot pick a shipment
+                     of the order. A row that already has items is never
+                     rewritten — that value is what both stages match on.
+
+--dry-run shows what it would write; --limit does it in batches.
+
 Outputs:
     warehouse/logs/reconcile-<stamp>.log    human readable, one line per row
     warehouse/logs/reconcile-<stamp>.csv    the same rows, structured
@@ -129,11 +172,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cancellation_log  # noqa: E402
 from cancellation_log import (  # noqa: E402
     CANCELLATION_TABLE, CancellationLedger, LedgerEntry, LedgerRow, Schema,
-    bi_bigquery_client, clean, format_items,
+    bi_bigquery_client, clean, fetch_rows, format_items,
     resolve_reason,
-    load_schema, mark_cancelled_on_kibo_many, mark_confirmed_many, normalize_id,
+    load_schema, mark_cancelled_on_kibo_many, mark_confirmed_many,
+    mark_shipped_many, normalize_id,
     now_utc, parse_items, record_resend_many, rows_awaiting_confirmation,
-    rows_confirmed_not_cancelled, same_items,
+    rows_confirmed_not_cancelled, same_items, set_items_many,
 )
 
 # The warehouse worker owns the GXO client, the Kibo client and the brand/tenant
@@ -168,6 +212,12 @@ BQ_SCOPES = ["https://www.googleapis.com/auth/bigquery"]
 
 # Both spellings are in the data.
 CANCELLED_EVENT_TYPES = ("CANCELLED", "CANCELED")
+
+# The warehouse shipped the goods. This ends a ledger row wherever it had got
+# to: a shipment that has left cannot be cancelled at the warehouse, cannot be
+# resent, and cannot be cancelled in Kibo, so the row is marked is_shipped and
+# no later run looks at it again.
+SHIPPED_EVENT_TYPES = ("SHIPPED",)
 
 # The statuses a shipment has to be in for Kibo to be worth cancelling. READY is
 # the shipment the warehouse was working on; BACKORDER and CUSTOMER_CARE are
@@ -871,6 +921,52 @@ def fetch_cancelled_events(client: Any, numbers: Sequence[str]
     return events, ""
 
 
+def fetch_shipped_numbers(client: Any, numbers: Sequence[str]
+                          ) -> Tuple[Set[str], str]:
+    """
+    Which of these shipmentOrderNumbers have a SHIPPED event, normalised.
+
+    No items are matched here, unlike the CANCELLED events the confirm stage
+    reads. A CANCELLED event has to carry exactly the row's items because an
+    order's generations share a shipmentOrderNumber and the event could be
+    about a different one; a SHIPPED event needs no such care, because
+    whichever generation it belongs to, the goods under that number have
+    physically left the warehouse and nothing the ledger wants can still
+    happen to them.
+    """
+    if not numbers:
+        return set(), ""
+    table = f"{WLFS_PROJECT}.{WLFS_DATASET}.{SHIPMENT_STATUS_TABLE}"
+    try:
+        columns = resolve_columns(client, WLFS_PROJECT, WLFS_DATASET,
+                                  SHIPMENT_STATUS_TABLE)
+    except Exception as exc:  # noqa: BLE001
+        return set(), f"could not read the schema of {table}: {exc}"
+
+    number_col = pick_column(columns, STATUS_NUMBER_CANDIDATES, table)
+    event_col = pick_column(columns, STATUS_EVENT_TYPE_CANDIDATES, table)
+    sql = f"""
+        SELECT DISTINCT CAST(`{number_col}` AS STRING) AS shipment_order_number
+        FROM `{table}`
+        WHERE UPPER(TRIM(CAST(`{number_col}` AS STRING))) IN UNNEST(@numbers)
+          AND UPPER(TRIM(CAST(`{event_col}` AS STRING))) IN UNNEST(@types)
+    """
+    parameters = [
+        bigquery.ArrayQueryParameter(
+            "numbers", "STRING", sorted({clean(n).upper() for n in numbers if clean(n)})
+        ),
+        bigquery.ArrayQueryParameter("types", "STRING", list(SHIPPED_EVENT_TYPES)),
+    ]
+    try:
+        rows = list(client.query(
+            sql, job_config=bigquery.QueryJobConfig(query_parameters=parameters)
+        ).result())
+    except Exception as exc:  # noqa: BLE001
+        return set(), f"could not read {table}: {exc}"
+    return {normalize_id(clean(row["shipment_order_number"]))
+            for row in rows if clean(row["shipment_order_number"])}, ""
+
+
 def confirming_event(row: LedgerRow,
                      events: Sequence[CancelEvent]) -> Optional[CancelEvent]:
     """
@@ -1211,6 +1307,258 @@ def run_monitoring(bi_client: Any, schema: Schema, wlfs_client: Any,
             event_id=", ".join(filter(None, event_ids)),
             detail=detail[:400] + ("; the ledger was written" if ok
                                    else f"; the ledger was not written: {message}")))
+    return outcomes
+
+
+# ---------------------------------------------------------------------------
+# Stage 0c: shipped at the warehouse
+# ---------------------------------------------------------------------------
+
+def open_ledger_rows(bi_client: Any, schema: Schema
+                     ) -> Tuple[List[LedgerRow], List[str]]:
+    """
+    Every row a later stage of this run would touch, each one once.
+
+    The union of the two working sets — waiting for the warehouse's CANCELLED
+    event, and confirmed but still open in Kibo. Read here so the shipped
+    check can be made against exactly the rows that are about to be worked on
+    and no more: the ledger as a whole is not re-read every run, and a row
+    that is already finished has nothing to gain from the question.
+    """
+    rows: List[LedgerRow] = []
+    seen: Set[str] = set()
+    errors: List[str] = []
+    for reader in (rows_awaiting_confirmation, rows_confirmed_not_cancelled):
+        found, error = reader(bi_client, schema)
+        if error:
+            errors.append(error)
+            continue
+        for row in found:
+            key = normalize_id(row.shipment_order_number)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append(row)
+    return rows, errors
+
+
+def run_shipped(bi_client: Any, schema: Schema, wlfs_client: Any,
+                args: argparse.Namespace) -> List[Outcome]:
+    """
+    Close the rows whose shipment the warehouse has shipped.
+
+    This runs before confirm, resend and Kibo, and it is why: a shipment that
+    has left is not going to be cancelled by the warehouse, so resending the
+    cancellation achieves nothing and cancelling it in Kibo would be wrong.
+    Marking the row here takes it out of all three in the same run, because
+    both working sets are read after this and both now exclude is_shipped.
+
+    Nothing is written for a shipment with no SHIPPED event: the column goes
+    true once and stays true, and silence is not evidence of anything.
+    """
+    outcomes: List[Outcome] = []
+    if not schema.has("is_shipped"):
+        log("[shipped] the ledger has no is_shipped column; run "
+            "sql/warehouse_orders_cancellation_table.sql. Nothing is marked.")
+        return outcomes
+    rows, errors = open_ledger_rows(bi_client, schema)
+    for error in errors:
+        outcomes.append(Outcome(stage="shipped", outcome="failed", detail=error))
+    if not rows:
+        log("[shipped] no open row to check.")
+        return outcomes
+    if args.limit > 0:
+        rows = rows[: args.limit]
+
+    shipped, error = fetch_shipped_numbers(
+        wlfs_client, [row.shipment_order_number for row in rows])
+    if error:
+        outcomes.append(Outcome(stage="shipped", outcome="failed", detail=error))
+        log(f"[shipped] {error}")
+        return outcomes
+
+    hits = [row for row in rows if normalize_id(row.shipment_order_number) in shipped]
+    log(f"[shipped] {len(hits)} of {len(rows)} open row(s) have a SHIPPED event "
+        f"in {WLFS_PROJECT}.{WLFS_DATASET}.{SHIPMENT_STATUS_TABLE}.")
+    if not hits:
+        return outcomes
+    if args.dry_run:
+        for row in hits:
+            outcomes.append(Outcome(
+                stage="shipped", shipment_order_number=row.shipment_order_number,
+                shipment_items=row.raw_items, outcome="dry_run",
+                detail="has a SHIPPED event; is_shipped would be set and the row "
+                       "would be left alone from now on"))
+        return outcomes
+
+    updated, write_error = mark_shipped_many(
+        bi_client, schema, [row.shipment_order_number for row in hits])
+    if write_error:
+        # None of them were written, so the next run asks again. The stages
+        # below still see these rows this run, which is the same thing that
+        # happened before the column existed.
+        for row in hits:
+            outcomes.append(Outcome(
+                stage="shipped", shipment_order_number=row.shipment_order_number,
+                shipment_items=row.raw_items, outcome="failed",
+                detail=f"is_shipped could not be written: {write_error}"))
+        return outcomes
+    for row in hits:
+        outcomes.append(Outcome(
+            stage="shipped", shipment_order_number=row.shipment_order_number,
+            shipment_items=row.raw_items, outcome="shipped",
+            detail="the warehouse shipped it; the row is closed and will not be "
+                   "checked again"))
+    log(f"[shipped] {updated} row(s) marked is_shipped.")
+    return outcomes
+
+
+# ---------------------------------------------------------------------------
+# Backfill
+# ---------------------------------------------------------------------------
+
+def run_backfill(bi_client: Any, schema: Schema, wlfs_client: Any,
+                 kibo: Optional[KiboClient], tenant_map: Dict[str, str],
+                 args: argparse.Namespace) -> List[Outcome]:
+    """
+    Bring the rows that are already in the ledger up to date, then stop.
+
+    Two things, over the whole ledger rather than over the rows a normal run
+    would work on:
+
+      * is_shipped, for every row whose shipment has a SHIPPED event. The
+        ordinary stage only ever looks at rows that are still open, so a row
+        finished long ago, or one written before the column existed, would
+        never be asked;
+      * shipment_items, for every row whose column is empty. Those rows are
+        stuck: the confirm stage cannot match a warehouse event without items
+        and the Kibo stage cannot pick a shipment of the order without them,
+        so both skip the row for ever. The items come from Kibo's own
+        getShipments, the same source the row would have had them from had it
+        been written by the monitoring stage.
+
+    A row whose shipment_items is already filled in is never rewritten. That
+    column is what both of those stages match on, and a value that has been
+    matched against is not something to second-guess from a later reading of
+    Kibo.
+
+    Nothing else is sent, cancelled or confirmed: --backfill does these two
+    writes and returns.
+    """
+    outcomes: List[Outcome] = []
+    rows, error = fetch_rows(bi_client, schema, "TRUE")
+    if error:
+        outcomes.append(Outcome(stage="backfill", outcome="failed", detail=error))
+        log(f"[backfill] {error}")
+        return outcomes
+    if args.limit > 0:
+        rows = rows[: args.limit]
+    log(f"[backfill] {len(rows)} row(s) in {CANCELLATION_TABLE}.")
+
+    # ---- is_shipped ------------------------------------------------------
+    if not schema.has("is_shipped"):
+        outcomes.append(Outcome(
+            stage="backfill", outcome="failed",
+            detail=f"{CANCELLATION_TABLE} has no is_shipped column; run "
+                   "sql/warehouse_orders_cancellation_table.sql"))
+        log("[backfill] no is_shipped column; run "
+            "sql/warehouse_orders_cancellation_table.sql.")
+    else:
+        candidates = [row for row in rows if not row.is_shipped]
+        log(f"[backfill] {len(candidates)} row(s) are not marked is_shipped yet.")
+        shipped, read_error = fetch_shipped_numbers(
+            wlfs_client, [row.shipment_order_number for row in candidates])
+        if read_error:
+            outcomes.append(Outcome(stage="backfill", outcome="failed",
+                                    detail=read_error))
+            log(f"[backfill] {read_error}")
+        else:
+            hits = [row for row in candidates
+                    if normalize_id(row.shipment_order_number) in shipped]
+            log(f"[backfill] {len(hits)} of them have a SHIPPED event.")
+            if hits and args.dry_run:
+                for row in hits:
+                    outcomes.append(Outcome(
+                        stage="backfill",
+                        shipment_order_number=row.shipment_order_number,
+                        shipment_items=row.raw_items, outcome="dry_run",
+                        detail="is_shipped would be set"))
+            elif hits:
+                updated, write_error = mark_shipped_many(
+                    bi_client, schema,
+                    [row.shipment_order_number for row in hits])
+                if write_error:
+                    outcomes.append(Outcome(
+                        stage="backfill", outcome="failed",
+                        detail=f"is_shipped could not be written: {write_error}"))
+                    log(f"[backfill] is_shipped could not be written: {write_error}")
+                else:
+                    for row in hits:
+                        outcomes.append(Outcome(
+                            stage="backfill",
+                            shipment_order_number=row.shipment_order_number,
+                            shipment_items=row.raw_items, outcome="shipped",
+                            detail="is_shipped set from a SHIPPED event"))
+                    log(f"[backfill] {updated} row(s) marked is_shipped.")
+
+    # ---- shipment_items --------------------------------------------------
+    # Asked of Kibo one shipment at a time, because getShipments is queried by
+    # order and every row has its own. Only the rows that have no items at all
+    # are asked about, so this shrinks to nothing once it has been run.
+    missing = [row for row in rows if not row.items]
+    log(f"[backfill] {len(missing)} row(s) have no shipment_items.")
+    if not missing:
+        return outcomes
+    if kibo is None:
+        outcomes.append(Outcome(
+            stage="backfill", outcome="failed",
+            detail="no Kibo client was built; check KIBO_API_CREDS. "
+                   "shipment_items was not filled in."))
+        log("[backfill] no Kibo client; shipment_items was not filled in.")
+        return outcomes
+
+    filled: List[Tuple[str, str]] = []
+    for index, row in enumerate(missing, start=1):
+        number = row.shipment_order_number
+        if index % 25 == 0 or index == len(missing):
+            log(f"[backfill]   asked Kibo about {index} of {len(missing)}.")
+        settled, shipments, kibo_error = kibo_settlement(kibo, number, tenant_map, args)
+        if kibo_error:
+            outcomes.append(Outcome(
+                stage="backfill", shipment_order_number=number,
+                outcome="skipped", detail=kibo_error[:400]))
+            continue
+        items = cancellation_log.items_of_shipments(shipments)
+        if not items:
+            # A shipment Kibo has already moved on carries its products under
+            # reassignedItems and nowhere else. The ordinary path leaves those
+            # alone on purpose — it is reading a live shipment — but here they
+            # are the only record of what the row was ever about.
+            items = cancellation_log.items_of_shipments(shipments, include_moved=True)
+        if not items:
+            outcomes.append(Outcome(
+                stage="backfill", shipment_order_number=number, outcome="skipped",
+                detail=f"kibo says {settled or 'nothing'} and lists no product for "
+                       f"{len(shipments)} shipment(s); shipment_items stays empty"))
+            continue
+        text = format_items(items)
+        filled.append((number, text))
+        outcomes.append(Outcome(
+            stage="backfill", shipment_order_number=number, shipment_items=text,
+            outcome="dry_run" if args.dry_run else "items",
+            detail=("shipment_items would be set" if args.dry_run
+                    else "shipment_items filled in from Kibo")))
+
+    if args.dry_run or not filled:
+        return outcomes
+    written, write_error = set_items_many(bi_client, schema, filled)
+    if write_error:
+        outcomes.append(Outcome(stage="backfill", outcome="failed",
+                                detail=f"shipment_items could not be written: "
+                                       f"{write_error}"))
+        log(f"[backfill] shipment_items could not be written: {write_error}")
+    else:
+        log(f"[backfill] {written} row(s) given their shipment_items.")
     return outcomes
 
 
@@ -1674,6 +2022,18 @@ def parse_args() -> argparse.Namespace:
                              "keeps the scan to a month: a shipment picked and "
                              "cancelled long ago has been settled by some other "
                              "route by now.")
+    parser.add_argument(
+        "--skip-shipped", action="store_true",
+        help="do not look for SHIPPED events; rows the warehouse has already "
+             "shipped stay in the confirm, resend and Kibo stages.")
+    parser.add_argument(
+        "--backfill", action="store_true",
+        help="bring the rows already in the ledger up to date and stop: "
+             "is_shipped for every row whose shipment has a SHIPPED event, and "
+             "shipment_items, from Kibo, for every row that has none. Nothing "
+             "is sent to the warehouse or cancelled in Kibo. Combine with "
+             "--dry-run to see what it would write, and --limit to do it in "
+             "batches.")
     parser.add_argument("--skip-confirm", action="store_true",
                         help="Do not look for CANCELLED events.")
     parser.add_argument("--skip-resend", action="store_true",
@@ -1736,6 +2096,33 @@ def main() -> int:
     outcomes: List[Outcome] = []
     tenant_map = load_tenant_map(args.tenant_map)
 
+    # --backfill is a run of its own: it repairs what is already in the ledger
+    # and sends nothing. Kept apart from the stages deliberately — it reads
+    # every row rather than the open ones, and a repair pass that could also
+    # fire CANCEL events at the warehouse is not something to run twice by
+    # accident.
+    if args.backfill:
+        backfill_kibo = KiboClient(
+            credentials=kibo_credentials(), auth_url=args.auth_url,
+            host=args.host, timeout=args.timeout, max_retries=args.max_retries)
+        outcomes.extend(run_backfill(bi_client, schema, wlfs_client,
+                                     backfill_kibo, tenant_map, args))
+        for outcome in outcomes:
+            log(f"[{outcome.stage}] {outcome.outcome.upper()} "
+                f"{outcome.shipment_order_number or '-'}"
+                + (f" :: {outcome.detail}" if outcome.detail else ""))
+        log_path, csv_path = write_outputs(args.log_dir, stamp, outcomes, args,
+                                           started_at)
+        marked = sum(1 for o in outcomes if o.outcome == "shipped")
+        items = sum(1 for o in outcomes if o.outcome == "items")
+        failed = sum(1 for o in outcomes if o.failed)
+        log("")
+        log(f"Backfill: {marked} marked is_shipped, {items} given their "
+            f"shipment_items, {failed} failed.")
+        log(f"Log: {log_path}")
+        log(f"Results CSV: {csv_path}")
+        return 0
+
     # 0. The shipments the monitoring table reports: Kibo has settled them and
     #    the warehouse has not been told. They come in here rather than through
     #    the upload queue, and from the next run on they are ordinary ledger
@@ -1765,6 +2152,14 @@ def main() -> int:
             host=args.host, timeout=args.timeout, max_retries=args.max_retries)
         outcomes.extend(run_picked_cancellations(
             bi_client, wlfs_client, picked_kibo, tenant_map, args))
+
+    # 0c. Shipped at the warehouse. Before the three stages below, so a row
+    #     whose goods have left drops out of all of them in this same run:
+    #     both working sets are read after this and both exclude is_shipped.
+    if args.skip_shipped:
+        log("[shipped] skipped (--skip-shipped).")
+    else:
+        outcomes.extend(run_shipped(bi_client, schema, wlfs_client, args))
 
     # 1. Confirm.
     unconfirmed: List[LedgerRow] = []
@@ -1832,10 +2227,12 @@ def main() -> int:
     resent = sum(1 for o in outcomes if o.outcome == "sent" and o.stage == "resend")
     taken = sum(1 for o in outcomes if o.outcome == "sent" and o.stage == "monitoring")
     cancelled = sum(1 for o in outcomes if o.outcome == "cancelled")
+    shipped_count = sum(1 for o in outcomes if o.outcome == "shipped")
     failed = sum(1 for o in outcomes if o.failed)
     log("")
     log(f"Summary: {taken} taken from the monitoring table, {confirmed} confirmed, "
-        f"{resent} resent, {cancelled} cancelled in Kibo, {failed} failed.")
+        f"{resent} resent, {cancelled} cancelled in Kibo, "
+        f"{shipped_count} closed as shipped, {failed} failed.")
     log(f"Log: {log_path}")
     log(f"Results CSV: {csv_path}")
 

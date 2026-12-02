@@ -40,7 +40,9 @@ CREATE TABLE IF NOT EXISTS
   cancelled_on_kibo_date TIMESTAMP
       OPTIONS (description = 'When the shipment was cancelled in Kibo.'),
   reassigned_on_kibo BOOL
-      OPTIONS (description = 'True when Kibo moved this shipment to another location rather than cancelling it. The warehouse is still told to drop it; the reconciler leaves it alone, because there is no Kibo cancellation left to make.')
+      OPTIONS (description = 'True when Kibo moved this shipment to another location rather than cancelling it. The warehouse is still told to drop it; the reconciler leaves it alone, because there is no Kibo cancellation left to make.'),
+  is_shipped BOOL
+      OPTIONS (description = 'True once prd_shipmentStatus carries a SHIPPED event for the shipment. The goods have left, so the cancellation can no longer be confirmed, resent or made in Kibo: the reconciler marks the row and never looks at it again.')
 )
 OPTIONS (
   description = 'Every shipment cancelled at the GXO warehouse by the operational_tools repository, and what became of it afterwards.'
@@ -65,7 +67,21 @@ ALTER TABLE `tlg-business-intelligence-prd.til.warehouse_orders_cancellation_tab
   ADD COLUMN IF NOT EXISTS reassigned_on_kibo BOOL
     OPTIONS (description = 'Kibo moved this shipment to another location rather than cancelling it. The warehouse is still told to drop it.'),
   ADD COLUMN IF NOT EXISTS cancelled_on_kibo BOOL,
-  ADD COLUMN IF NOT EXISTS cancelled_on_kibo_date TIMESTAMP;
+  ADD COLUMN IF NOT EXISTS cancelled_on_kibo_date TIMESTAMP,
+  ADD COLUMN IF NOT EXISTS is_shipped BOOL
+    OPTIONS (description = 'prd_shipmentStatus carries a SHIPPED event for this shipment. The row is closed: nothing can be confirmed, resent or cancelled once the goods have gone.');
+
+-- Rows written before is_shipped existed are NULL, which reads as false
+-- everywhere — so they are checked on the next run like any other open row,
+-- and a row that is already finished is never asked about at all. To settle
+-- the whole ledger at once, including the finished rows, run the reconciler's
+-- backfill instead. It also fills in shipment_items for the rows that have
+-- none, which is what leaves a row stuck for ever: the confirm stage cannot
+-- match a warehouse event without items, and the Kibo stage cannot pick a
+-- shipment of the order without them.
+--
+--   python scripts/reconcile_cancellations.py --backfill --dry-run
+--   python scripts/reconcile_cancellations.py --backfill
 
 -- Optional. NULL already reads as false throughout both workers and the console,
 -- so this is only for making the values explicit on rows written before a column

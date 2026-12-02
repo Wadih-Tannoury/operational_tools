@@ -108,6 +108,7 @@ COLUMN_CANDIDATES: Dict[str, Tuple[str, ...]] = {
     "reassigned_on_kibo": (
         "reassigned_on_kibo", "reassignedOnKibo",
     ),
+    "is_shipped": ("is_shipped", "isShipped", "shipped"),
 }
 
 # The cancellation reasons Kibo accepts, in the order the console offers them.
@@ -668,6 +669,10 @@ class LedgerRow:
     sends: int = 0
     cancelled_on_kibo: bool = False
     reassigned_on_kibo: bool = False
+    # The warehouse shipped it. Whatever was asked of this row, it is moot:
+    # the goods have left, so there is nothing left to confirm, resend or
+    # cancel, and no later run picks the row up again.
+    is_shipped: bool = False
     reason_code: str = ""
     more_info: str = ""
 
@@ -699,6 +704,7 @@ def fetch_rows(client: Any, schema: Schema, where: str,
             {_select(schema, 'number_of_cancellations_sent_to_warehouse', 'INT64', 'sends')},
             {_select(schema, 'cancelled_on_kibo', 'STRING', 'cancelled_on_kibo')},
             {_select(schema, 'reassigned_on_kibo', 'STRING', 'reassigned_on_kibo')},
+            {_select(schema, 'is_shipped', 'STRING', 'is_shipped')},
             {_select(schema, 'reason_code', 'STRING', 'reason_code')},
             {_select(schema, 'more_info', 'STRING', 'more_info')}
         FROM `{BI_PROJECT}.{BI_DATASET}.{CANCELLATION_TABLE}`
@@ -732,14 +738,28 @@ def fetch_rows(client: Any, schema: Schema, where: str,
             sends=int(row["sends"] or 0),
             cancelled_on_kibo=truthy_flag(row["cancelled_on_kibo"]),
             reassigned_on_kibo=truthy_flag(row["reassigned_on_kibo"]),
+            is_shipped=truthy_flag(row["is_shipped"]),
             reason_code=clean(row["reason_code"]),
             more_info=clean(row["more_info"]),
         ))
     return found, ""
 
 
+def not_shipped_sql(schema: Schema) -> str:
+    """
+    The clause that keeps a shipped shipment out of a working set.
+
+    Empty when the ledger has no is_shipped column, so a table that has not
+    had sql/warehouse_orders_cancellation_table.sql run against it behaves
+    exactly as it did before the column existed.
+    """
+    if not schema.has("is_shipped"):
+        return ""
+    return f" AND NOT {schema.is_truthy_sql('is_shipped')}"
+
+
 def rows_awaiting_confirmation(client: Any, schema: Schema) -> Tuple[List[LedgerRow], str]:
-    """sent to the warehouse, not confirmed by it yet."""
+    """sent to the warehouse, not confirmed by it yet, and not shipped."""
     for logical in ("cancellation_sent_to_warehouse",
                     "cancellation_confirmed_by_warehouse"):
         if not schema.has(logical):
@@ -747,7 +767,8 @@ def rows_awaiting_confirmation(client: Any, schema: Schema) -> Tuple[List[Ledger
     return fetch_rows(
         client, schema,
         f"{schema.is_truthy_sql('cancellation_sent_to_warehouse')} "
-        f"AND NOT {schema.is_truthy_sql('cancellation_confirmed_by_warehouse')}",
+        f"AND NOT {schema.is_truthy_sql('cancellation_confirmed_by_warehouse')}"
+        + not_shipped_sql(schema),
     )
 
 
@@ -762,6 +783,9 @@ def rows_confirmed_not_cancelled(client: Any, schema: Schema) -> Tuple[List[Ledg
     # there and never will be, so the reconciler has nothing to do with it.
     if schema.has("reassigned_on_kibo"):
         where += f" AND NOT {schema.is_truthy_sql('reassigned_on_kibo')}"
+    # A shipped shipment is settled by the fact of having left, whatever the
+    # ledger still has open against it.
+    where += not_shipped_sql(schema)
     return fetch_rows(client, schema, where)
 
 
@@ -912,6 +936,74 @@ def mark_cancelled_on_kibo_many(client: Any, schema: Schema,
         client, schema, sets, shipment_order_numbers,
         extra=[bigquery.ScalarQueryParameter("now", "TIMESTAMP", now_utc())],
     )
+
+
+def mark_shipped_many(client: Any, schema: Schema,
+                      shipment_order_numbers: Sequence[str]) -> Tuple[int, str]:
+    """
+    is_shipped = true on every shipment the warehouse has shipped.
+
+    The end of the line for a row. Whatever it was still waiting for — the
+    warehouse's CANCELLED event, a resend, a cancellation in Kibo — the goods
+    have gone, so none of it can happen and no later run asks again. Written
+    in one statement like the other stages, for the same reason.
+    """
+    if not shipment_order_numbers:
+        return 0, ""
+    if not schema.has("is_shipped"):
+        return 0, (f"{CANCELLATION_TABLE} has no is_shipped column; "
+                   "run sql/warehouse_orders_cancellation_table.sql")
+    sets = [f"`{schema.column('is_shipped')}` = "
+            f"{schema.bool_literal('is_shipped', True)}"]
+    if schema.has("row_last_modified_date"):
+        sets.append(f"`{schema.column('row_last_modified_date')}` = @now")
+    return _batch_update(
+        client, schema, sets, shipment_order_numbers,
+        extra=[bigquery.ScalarQueryParameter("now", "TIMESTAMP", now_utc())],
+    )
+
+
+def set_items_many(client: Any, schema: Schema,
+                   items: Sequence[Tuple[str, str]]) -> Tuple[int, str]:
+    """
+    Write shipment_items for rows that have none, one statement for the lot.
+
+    Only ever called by the backfill, and only for a row whose column is
+    empty: shipment_items is what the confirm stage matches a warehouse event
+    against and what the Kibo stage picks a shipment by, so overwriting a
+    value that is already there would quietly change the meaning of both.
+    The guard is in the WHERE clause as well as in the caller, because this
+    is the one write in the ledger that cannot be undone from the outside.
+    """
+    rows = [(clean(number), clean(value)) for number, value in items
+            if clean(number) and clean(value)]
+    if not rows:
+        return 0, ""
+    if not schema.has("shipment_items"):
+        return 0, f"{CANCELLATION_TABLE} has no shipment_items column"
+    son_col = schema.column("shipment_order_number")
+    items_col = schema.column("shipment_items")
+    sets = [f"`{items_col}` = s.items"]
+    if schema.has("row_last_modified_date"):
+        sets.append(f"`{schema.column('row_last_modified_date')}` = @now")
+    sql = f"""
+        UPDATE `{BI_PROJECT}.{BI_DATASET}.{CANCELLATION_TABLE}` AS t
+        SET {", ".join(sets)}
+        FROM (
+            SELECT son, items
+            FROM UNNEST(@sons) AS son WITH OFFSET son_at
+            JOIN UNNEST(@items) AS items WITH OFFSET items_at
+              ON son_at = items_at
+        ) AS s
+        WHERE UPPER(TRIM(CAST(t.`{son_col}` AS STRING))) = UPPER(TRIM(s.son))
+          AND IFNULL(TRIM(CAST(t.`{items_col}` AS STRING)), '') = ''
+    """
+    parameters = [
+        bigquery.ScalarQueryParameter("now", "TIMESTAMP", now_utc()),
+        bigquery.ArrayQueryParameter("sons", "STRING", [number for number, _ in rows]),
+        bigquery.ArrayQueryParameter("items", "STRING", [value for _, value in rows]),
+    ]
+    return _update(client, sql, parameters)
 
 
 def mark_confirmed(client: Any, schema: Schema, shipment_order_number: str,
