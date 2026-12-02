@@ -1,0 +1,183 @@
+Run started   : 2026-12-02T10:30:36+00:00
+Run finished  : 2026-12-02T10:30:54+00:00
+Mode          : LIVE
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Resend after  : 24.0h without a CANCELLED event
+Kibo targets  : READY,BACKORDER,CUSTOMER_CARE
+
+Counts: items=134, shipped=28, skipped=12
+
+[backfill] SHIPPED   BB-EUA00074514 items=42196780218107;42500011880221;42500012290685 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   WL-FF-WST191762469 items=128032397071273;128032397072898 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   OW-FF-OW7190565511 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   PA-EUA00021609 items=538055167729983 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   PA-USA00021711 items=538055167729983 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   LN-CTA1920130128-4 items=098057626213705 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   CA-EUA00860426 items=058053173640414 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   LN-CTA1920192755-4 items=098059915309793;098059915962172 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   HE-EUA00139092 items=338055403475100;338055403479061;338055403483716;338055403570980;338055403608843;338055403628285;338055403664481 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   PA-EUA00021608 items=538055167726371 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   PA-USA00021710 items=538055167729983 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   LN-CTA1920509443-4 items=098059791115082;098059791152193 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   SC-NPA1072684381-000 items=174260461241961;174260461241978 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   SC-EUB01303801 items=174260461342101 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   OW-FF-OW7191765659 items=518055266029618;518055266268895 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   FE-EUB00137341 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   SW-EUD00828053 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   OW-USA00034498 items=518051594721354 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   DJ-USB00035434 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   DG-USA11607626 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   WL-FF-WST189913310 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   DJ-FF-LDJ188803691 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   BB-EUA00067647 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   WL-EUF0188942475 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   DG-EUB01690361 items=- order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   LN-CTA1929231769-4 items=090900112444870;093607935429202 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   DG-FF-DWH191125486 items=158056810409603 order=- :: is_shipped set from a SHIPPED event
+[backfill] SHIPPED   BB-MTAIT07516B3B88C5 items=42500011612075 order=- :: is_shipped set from a SHIPPED event
+[backfill] ITEMS     CV-FF-T9R191508036 items=508052335179618 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7191989560 items=511200190030729 order=- :: shipment_items filled in from Kibo
+[backfill] SKIPPED   PJ-EU-01021091 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   LN-NAA00018513 items=- order=- :: Kibo returned no shipment for LN-NAA00018513 (tried LN-NA-00018513)
+[backfill] SKIPPED   SC-ZL-10604078171170 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   SC-EU-01296800 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   SC-EU-01299203 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   SC-US-00009368 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   SC-US-00009597 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   LN-CTA920455476-4 items=- order=- :: Kibo returned no shipment for LN-CTA920455476-4 (tried LN-CT-920455476-4)
+[backfill] SKIPPED   RC-US-00021107 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] ITEMS     LN-FF-P2N191397633 items=585059107915811 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     HE-EUA00142082 items=338055403498642 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     HE-EUA00142081 items=338055403253999 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7190565511 items=514894917157959 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA1929491598-4 items=094260461427891 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA1920687653-4 items=094260461378032 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUA00592369 items=128008215099217 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-USA00009505 items=174260461375499 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-USA00009527 items=174260461391680 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-MTAUK750201A42EDB items=093611820037571 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUB00137341 items=484070034356882 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SW-EUD00828053 items=040198682847225 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01689168 items=158057996160029;158057996834203 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     RC-USA00021433 items=468051205163221 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     PA-FF-PA7191772179 items=538055167758976 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7191749743 items=511200193246943 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-IMAP26111639216 items=098050889278849 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190288579 items=128003299923021 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-USB00035434 items=118053682387480 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190609741 items=128051275581178 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189513539 items=158056265180997 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SW-FF-SW5190748948 items=040194258804722 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLA1300463059890 items=118053682362456 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-USA11607626 items=158054802372386 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7190536304 items=514894626351334 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0188750394 items=158054797549084 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01675498 items=158056669926139;158057971183920;158057971188161 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189523133 items=514894626351976 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190324412 items=128058990965788 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-EUF2177468950 items=097622792201880 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-MTAPLB95040693C1F items=17 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WF-FF-T3W190601223 items=569010352791281 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-EUA01680037 items=094571633798474 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7190511533 items=518055266125952 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189681836 items=158057576319625 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-EUA00025115 items=511200189769968 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01676184 items=158054754407273;158054754407938;158056669925828;158057971185955 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189812068 items=158056810589213 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUF0189434506 items=128718142004269 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00126452 items=486084016110919 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     PA-FF-PA7190615960 items=536295155389320 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUF0189810822 items=128008215228204;128718142060142 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00068288 items=42500012006774;42500012007573 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189489343 items=518055266367116 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189551176 items=518055266619604 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0187991190 items=158057142397194 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA1926638756-4 items=094260461230156 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189505899 items=514894626350719 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00127057 items=488051525641058;488051525641089 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST189911192 items=125600345011430;128051275491033 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00130566 items=484070034368076 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-EUA00044918 items=514894917157935 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-USB00050519 items=488051525546612 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0188532777 items=158056265109660;158056265180973 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01687270 items=158056810989617 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-EUB00365195 items=118053682311836;118053682448600;118053682449034;118053682449713;118053682450115;118053682450610;118053682451082;118053682457435;118053682457664 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUF0189215344 items=124251501405610;124251501406020;124251501409977;124251501410676;125063081073382;125704444084934;125709262075799;128003299323647;128008215219738;128030118040362;128032397003212;128718142076754;128718591933264 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189507622 items=514894626350726 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00073447 items=42196780083705;42196780107661;42196780893618;42196781792323;42196781792866 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-EUF2177325053 items=098050592046179 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00068868 items=42500012142564 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-EUA00044066 items=518051594699721 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA1929954198-4 items=098142663407 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00120798 items=488051525556451 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190209854 items=128058990113707 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189635299 items=158054797003814 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00068736 items=42500012006156 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-USA11603346 items=158054797549053 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190469548 items=129783754405796;129783836582339;129783836582346;129783836594257;129783836594547;129783836596510;129783836596527 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLA1300463155071 items=118053682355076 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUF0189432590 items=128718142058200 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLA1300463059448 items=118053682356684 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUC01678571 items=158054754407327 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7189538616 items=514894626351976 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190563558 items=128053147555171 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ189583747 items=118053682521204;118053682521259 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00120954 items=484070032316925 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0188444522 items=158054797373702;158054797486334 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0188667541 items=158056265180997 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0188365364 items=158059579034659;158059579034666;158059579891672 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189952773 items=158052145666483;158052145666674 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190337587 items=121200000092794;121200000103995;125056194306447;125056194306454;125063081348350;125063081348459;125063081348589;125425005810914;125425005811607;125425005812949;125425005813489;125425005813564;125425005813663;125714693006465;128050054538570;128050054538860;128050054538952;128050054538983;128050054538990;128050054539041;128050054539065;128050054539577;128050054539782;128053847271531;128053847271555;128718142076327 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ190215366 items=111100000044161;111100000347262;118053682267263;118053682267508;118053682275909;118053682294887;118053682354307;118053682380115;118053682520672 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     PA-FF-PA7190295095 items=538055167676881 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-MTAPL8E3506568BE8 items=17 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUB00126014 items=484070032221953 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLB1300462671527 items=118053682204831 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-FF-NTP190205371 items=09198685064964 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLB1300462608867 items=118053682357902;118053682357926 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00124011 items=484070034022329;488051525641010 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-USA00050519 items=488051525546612 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7190768129 items=511200193242624 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLA1300463101095 items=118053682276883 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     CA-EUC00859181 items=058058614447294 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUB0012TSTGQ2 items=488051525640983 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST189913310 items=12810009648734 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ190100785 items=118053682524472 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189900239 items=158056810888910;158056810981208 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-FF-TGA190379039 items=174260461405783 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ188803691 items=111100000227670 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ190452813 items=111100000370109;118053682337560 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-MTASEA2FFD2D9E6AA items=093700943767370 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SW-FF-SW5190748251 items=040198682608901 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190432073 items=128058990114667 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUB01678772 items=158054754407273;158056669925743 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189393288 items=158056810858760 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-FF-WST190056580 items=125710441295907 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00068872 items=42500012142069 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     SC-MTBFR0D235F14C991 items=17 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-USA00054257 items=484070033826546 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     BB-EUA00067647 items=42196780889352 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     OW-FF-OW7190393889 items=511200193320667 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-FF-LDJ190302544 items=118053682154563 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01677688 items=158057996019518 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WF-FF-T3W190061346 items=569010968045082 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WL-EUF0188942475 items=125710441296324 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DJ-GLB1300462707383 items=118053682278269 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189638635 items=158057576506186 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0189566228 items=158057576371500 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA1924944305-4 items=098051209217982;098051209218002 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     PA-EUF0183380392 items=538055167761730 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00120956 items=488051525449289 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-USC00050519 items=488051525546612 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUB01690361 items=158056266003653 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     FE-EUA00128782 items=484070034368038 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUF0190012649 items=158057996387181 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     DG-EUA01679053 items=158054754401196;158054754407327;158056669925743;158056669925828 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LN-CTA88990903-4 items=098059039069214 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     LA-EUA10000004 items=573612456614068 order=- :: shipment_items filled in from Kibo
+[backfill] SKIPPED   CA-EUC00859254 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   SW-EUE00828053 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] SKIPPED   CV-EUC00084838 items=- order=- :: kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+[backfill] ITEMS     SW-EUG00828299 items=040196034649756 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     CV-USA00044668 items=508059915520709 order=- :: shipment_items filled in from Kibo
+[backfill] ITEMS     WF-MKA032805-3118708 items=569009752964548 order=- :: shipment_items filled in from Kibo

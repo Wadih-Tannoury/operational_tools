@@ -1,0 +1,175 @@
+﻿stage,shipment_order_number,shipment_items,order_number,tenant_id,kibo_shipment_number,event_id,outcome,detail
+backfill,BB-EUA00074514,42196780218107;42500011880221;42500012290685,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,WL-FF-WST191762469,128032397071273;128032397072898,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,OW-FF-OW7190565511,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,PA-EUA00021609,538055167729983,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,PA-USA00021711,538055167729983,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,LN-CTA1920130128-4,098057626213705,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,CA-EUA00860426,058053173640414,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,LN-CTA1920192755-4,098059915309793;098059915962172,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,HE-EUA00139092,338055403475100;338055403479061;338055403483716;338055403570980;338055403608843;338055403628285;338055403664481,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,PA-EUA00021608,538055167726371,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,PA-USA00021710,538055167729983,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,LN-CTA1920509443-4,098059791115082;098059791152193,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,SC-NPA1072684381-000,174260461241961;174260461241978,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,SC-EUB01303801,174260461342101,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,OW-FF-OW7191765659,518055266029618;518055266268895,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,FE-EUB00137341,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,SW-EUD00828053,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,OW-USA00034498,518051594721354,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,DJ-USB00035434,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,DG-USA11607626,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,WL-FF-WST189913310,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,DJ-FF-LDJ188803691,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,BB-EUA00067647,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,WL-EUF0188942475,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,DG-EUB01690361,,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,LN-CTA1929231769-4,090900112444870;093607935429202,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,DG-FF-DWH191125486,158056810409603,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,BB-MTAIT07516B3B88C5,42500011612075,,,,,shipped,is_shipped set from a SHIPPED event
+backfill,CV-FF-T9R191508036,508052335179618,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7191989560,511200190030729,,,,,items,shipment_items filled in from Kibo
+backfill,PJ-EU-01021091,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,LN-NAA00018513,,,,,,skipped,Kibo returned no shipment for LN-NAA00018513 (tried LN-NA-00018513)
+backfill,SC-ZL-10604078171170,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SC-EU-01296800,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SC-EU-01299203,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SC-US-00009368,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SC-US-00009597,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,LN-CTA920455476-4,,,,,,skipped,Kibo returned no shipment for LN-CTA920455476-4 (tried LN-CT-920455476-4)
+backfill,RC-US-00021107,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,LN-FF-P2N191397633,585059107915811,,,,,items,shipment_items filled in from Kibo
+backfill,HE-EUA00142082,338055403498642,,,,,items,shipment_items filled in from Kibo
+backfill,HE-EUA00142081,338055403253999,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7190565511,514894917157959,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA1929491598-4,094260461427891,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA1920687653-4,094260461378032,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUA00592369,128008215099217,,,,,items,shipment_items filled in from Kibo
+backfill,SC-USA00009505,174260461375499,,,,,items,shipment_items filled in from Kibo
+backfill,SC-USA00009527,174260461391680,,,,,items,shipment_items filled in from Kibo
+backfill,LN-MTAUK750201A42EDB,093611820037571,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUB00137341,484070034356882,,,,,items,shipment_items filled in from Kibo
+backfill,SW-EUD00828053,040198682847225,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01689168,158057996160029;158057996834203,,,,,items,shipment_items filled in from Kibo
+backfill,RC-USA00021433,468051205163221,,,,,items,shipment_items filled in from Kibo
+backfill,PA-FF-PA7191772179,538055167758976,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7191749743,511200193246943,,,,,items,shipment_items filled in from Kibo
+backfill,LN-IMAP26111639216,098050889278849,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190288579,128003299923021,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-USB00035434,118053682387480,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190609741,128051275581178,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189513539,158056265180997,,,,,items,shipment_items filled in from Kibo
+backfill,SW-FF-SW5190748948,040194258804722,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLA1300463059890,118053682362456,,,,,items,shipment_items filled in from Kibo
+backfill,DG-USA11607626,158054802372386,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7190536304,514894626351334,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0188750394,158054797549084,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01675498,158056669926139;158057971183920;158057971188161,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189523133,514894626351976,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190324412,128058990965788,,,,,items,shipment_items filled in from Kibo
+backfill,LN-EUF2177468950,097622792201880,,,,,items,shipment_items filled in from Kibo
+backfill,SC-MTAPLB95040693C1F,17,,,,,items,shipment_items filled in from Kibo
+backfill,WF-FF-T3W190601223,569010352791281,,,,,items,shipment_items filled in from Kibo
+backfill,LN-EUA01680037,094571633798474,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7190511533,518055266125952,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189681836,158057576319625,,,,,items,shipment_items filled in from Kibo
+backfill,OW-EUA00025115,511200189769968,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01676184,158054754407273;158054754407938;158056669925828;158057971185955,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189812068,158056810589213,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUF0189434506,128718142004269,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00126452,486084016110919,,,,,items,shipment_items filled in from Kibo
+backfill,PA-FF-PA7190615960,536295155389320,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUF0189810822,128008215228204;128718142060142,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00068288,42500012006774;42500012007573,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189489343,518055266367116,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189551176,518055266619604,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0187991190,158057142397194,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA1926638756-4,094260461230156,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189505899,514894626350719,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00127057,488051525641058;488051525641089,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST189911192,125600345011430;128051275491033,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00130566,484070034368076,,,,,items,shipment_items filled in from Kibo
+backfill,OW-EUA00044918,514894917157935,,,,,items,shipment_items filled in from Kibo
+backfill,FE-USB00050519,488051525546612,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0188532777,158056265109660;158056265180973,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01687270,158056810989617,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-EUB00365195,118053682311836;118053682448600;118053682449034;118053682449713;118053682450115;118053682450610;118053682451082;118053682457435;118053682457664,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUF0189215344,124251501405610;124251501406020;124251501409977;124251501410676;125063081073382;125704444084934;125709262075799;128003299323647;128008215219738;128030118040362;128032397003212;128718142076754;128718591933264,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189507622,514894626350726,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00073447,42196780083705;42196780107661;42196780893618;42196781792323;42196781792866,,,,,items,shipment_items filled in from Kibo
+backfill,LN-EUF2177325053,098050592046179,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00068868,42500012142564,,,,,items,shipment_items filled in from Kibo
+backfill,OW-EUA00044066,518051594699721,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA1929954198-4,098142663407,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00120798,488051525556451,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190209854,128058990113707,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189635299,158054797003814,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00068736,42500012006156,,,,,items,shipment_items filled in from Kibo
+backfill,DG-USA11603346,158054797549053,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190469548,129783754405796;129783836582339;129783836582346;129783836594257;129783836594547;129783836596510;129783836596527,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLA1300463155071,118053682355076,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUF0189432590,128718142058200,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLA1300463059448,118053682356684,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUC01678571,158054754407327,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7189538616,514894626351976,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190563558,128053147555171,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ189583747,118053682521204;118053682521259,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00120954,484070032316925,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0188444522,158054797373702;158054797486334,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0188667541,158056265180997,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0188365364,158059579034659;158059579034666;158059579891672,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189952773,158052145666483;158052145666674,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190337587,121200000092794;121200000103995;125056194306447;125056194306454;125063081348350;125063081348459;125063081348589;125425005810914;125425005811607;125425005812949;125425005813489;125425005813564;125425005813663;125714693006465;128050054538570;128050054538860;128050054538952;128050054538983;128050054538990;128050054539041;128050054539065;128050054539577;128050054539782;128053847271531;128053847271555;128718142076327,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ190215366,111100000044161;111100000347262;118053682267263;118053682267508;118053682275909;118053682294887;118053682354307;118053682380115;118053682520672,,,,,items,shipment_items filled in from Kibo
+backfill,PA-FF-PA7190295095,538055167676881,,,,,items,shipment_items filled in from Kibo
+backfill,SC-MTAPL8E3506568BE8,17,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUB00126014,484070032221953,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLB1300462671527,118053682204831,,,,,items,shipment_items filled in from Kibo
+backfill,LN-FF-NTP190205371,09198685064964,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLB1300462608867,118053682357902;118053682357926,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00124011,484070034022329;488051525641010,,,,,items,shipment_items filled in from Kibo
+backfill,FE-USA00050519,488051525546612,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7190768129,511200193242624,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLA1300463101095,118053682276883,,,,,items,shipment_items filled in from Kibo
+backfill,CA-EUC00859181,058058614447294,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUB0012TSTGQ2,488051525640983,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST189913310,12810009648734,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ190100785,118053682524472,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189900239,158056810888910;158056810981208,,,,,items,shipment_items filled in from Kibo
+backfill,SC-FF-TGA190379039,174260461405783,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ188803691,111100000227670,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ190452813,111100000370109;118053682337560,,,,,items,shipment_items filled in from Kibo
+backfill,LN-MTASEA2FFD2D9E6AA,093700943767370,,,,,items,shipment_items filled in from Kibo
+backfill,SW-FF-SW5190748251,040198682608901,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190432073,128058990114667,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUB01678772,158054754407273;158056669925743,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189393288,158056810858760,,,,,items,shipment_items filled in from Kibo
+backfill,WL-FF-WST190056580,125710441295907,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00068872,42500012142069,,,,,items,shipment_items filled in from Kibo
+backfill,SC-MTBFR0D235F14C991,17,,,,,items,shipment_items filled in from Kibo
+backfill,FE-USA00054257,484070033826546,,,,,items,shipment_items filled in from Kibo
+backfill,BB-EUA00067647,42196780889352,,,,,items,shipment_items filled in from Kibo
+backfill,OW-FF-OW7190393889,511200193320667,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-FF-LDJ190302544,118053682154563,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01677688,158057996019518,,,,,items,shipment_items filled in from Kibo
+backfill,WF-FF-T3W190061346,569010968045082,,,,,items,shipment_items filled in from Kibo
+backfill,WL-EUF0188942475,125710441296324,,,,,items,shipment_items filled in from Kibo
+backfill,DJ-GLB1300462707383,118053682278269,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189638635,158057576506186,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0189566228,158057576371500,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA1924944305-4,098051209217982;098051209218002,,,,,items,shipment_items filled in from Kibo
+backfill,PA-EUF0183380392,538055167761730,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00120956,488051525449289,,,,,items,shipment_items filled in from Kibo
+backfill,FE-USC00050519,488051525546612,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUB01690361,158056266003653,,,,,items,shipment_items filled in from Kibo
+backfill,FE-EUA00128782,484070034368038,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUF0190012649,158057996387181,,,,,items,shipment_items filled in from Kibo
+backfill,DG-EUA01679053,158054754401196;158054754407327;158056669925743;158056669925828,,,,,items,shipment_items filled in from Kibo
+backfill,LN-CTA88990903-4,098059039069214,,,,,items,shipment_items filled in from Kibo
+backfill,LA-EUA10000004,573612456614068,,,,,items,shipment_items filled in from Kibo
+backfill,CA-EUC00859254,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SW-EUE00828053,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,CV-EUC00084838,,,,,,skipped,kibo says nothing and lists no product for 0 shipment(s); shipment_items stays empty
+backfill,SW-EUG00828299,040196034649756,,,,,items,shipment_items filled in from Kibo
+backfill,CV-USA00044668,508059915520709,,,,,items,shipment_items filled in from Kibo
+backfill,WF-MKA032805-3118708,569009752964548,,,,,items,shipment_items filled in from Kibo
