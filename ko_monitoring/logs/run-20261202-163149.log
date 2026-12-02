@@ -1,0 +1,96 @@
+KO monitoring run 20261202-163149
+Batches  : 0 complete, 0 incomplete
+
+  Collecting the workbook from the drop bucket.
+  Reading gs://tlg-ko-backlog-drop as marketplace-app@tlg-business-intelligence-prd.iam.gserviceaccount.com.
+  Nothing to collect in gs://tlg-ko-backlog-drop/gxo-carisio/.
+
+  tlg-wlfs-prd.monitoring.gxo_ko: 294 shipment(s) at the latest import.
+  The pending-shipments query returned 485 shipment(s).
+Batch query-20261202-163149 (CSV only)
+  610 shipment(s) to check (169 on both sides).
+  237 shipment(s) already fixed; they are not asked again.
+  tlg-business-intelligence-prd.til.prd_fulfillment_monitoring_table: 520 of 610 shipment(s) matched.
+  From the monitoring table, before calling: 88 location_provider, 0 initial_fulfillment_status filled in.
+  Kibo: GET https://t<tenant>.tp3.mozu.com/api/commerce/shipments?filter=externalOrderId==<number> for 610 shipment(s) — 610 for a fulfilment status, 125 for a channel.
+    e.g. DG-EUA01683898: 1 shipment(s) from tenant 29916, site 49791 — 'Prepare for Shipment', 'READY'
+  Kibo: 331 ready for documents, 12 FULFILLED, 22 REASSIGNED, 232 in another status, 13 with no status, 120 given a channel, 605 given a logistics order number, 605 carrying a Kibo fulfilment location.
+  248 already fixed, 362 to check.
+  85 shipment(s) are at neither GXO nor MODA ((not known), FIEGE); they are recorded, not called.
+  183 shipment(s) not asked, fulfilment status is (none), CANCELED, REASSIGNED, Validate Items In Stock, Wait for Payment Confirmation.
+  Authenticated against https://integrations.thelevelgroup.com/logistics/v1/oauth2/token
+  92 shipment(s) in 'Prepare For Shipment' go to https://integrations.thelevelgroup.com/logistics/v1/shipments/documents
+  2 MODA shipment(s) go to https://integrations.thelevelgroup.com/warehouse/v1/moda/getlabel
+    e.g. sent     {"shipmentOrderNumber": "DG-EUA01683898", "brand": "DG", "weight": 1.0, "parcelsNumber": 1, "data": {"carrierCode": "", "logisticOrderNumber": "758968"}}
+    e.g. received HTTP 200, top-level keys: additionalDocuments, data, eligibleForPackageClosure, errorMessage, invoiceDocuments, labelDocuments, locationCode, logisticOrderNumber, orderDate, orderNumber, paperless, shipmentAssignedDate, shipmentOrderNumber, shipping
+  25/94 checked, 8 newly fixed.
+  50/94 checked, 9 newly fixed.
+  75/94 checked, 10 newly fixed.
+  94/94 checked, 10 newly fixed.
+      68 × HTTP 404: the response carries no package-closure flag
+      12 × no shipping label
+       4 × not eligible for package closure
+  10 of 94 checked shipment(s) were fixed; 258 of 610 now carry a ko_fix_date.
+  tlg-business-intelligence-prd.bi.wh_document_api_response: 4779 row(s) read, 315 shipment(s) matched.
+  315 shipment(s) have a warehouse attempt on record, 64 of them after the fix.
+  tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table: 164 shipment(s) sent to the warehouse and not confirmed yet.
+  action_needed_from_gxo: 52 to cancel, 235 to print, 0 printed and waiting to ship.
+  ko_reason: 590 of 610 filled, 207 from the monitoring table.
+  location_provider: 526 of 610 known.
+  oerodp: 513 built from brand, channel and logistics order.
+
+  Every shipment in the latest gxo_ko import is already known.
+  tlg-business-intelligence-prd.til.ko_operational_table: 1783 shipment(s) not resolved yet.
+Re-checking 1226 shipment(s) the table still holds open, leaving out 610 already covered by this run's uploads.
+  tlg-business-intelligence-prd.til.prd_fulfillment_monitoring_table: 1203 of 1226 shipment(s) matched.
+  56 shipment(s) are already REASSIGNED or CANCELED and are not asked again; Kibo will not move them on from there.
+  Kibo: GET https://t<tenant>.tp3.mozu.com/api/commerce/shipments?filter=externalOrderId==<number> for 1170 shipment(s) — 1170 for a fulfilment status, 0 for a channel.
+    e.g. CA-FF-TGC192168084: 1 shipment(s) from tenant 29993, site 53602 — 'Prepare for Shipment', 'READY'
+  Kibo: 983 ready for documents, 138 FULFILLED, 49 in another status, 1170 carrying a Kibo fulfilment location.
+  1088 already fixed, 138 to check.
+  57 shipment(s) are at neither GXO nor MODA ((not known), CAPACITY, FIEGE, GEODIS, INTERMODE); they are recorded, not called.
+  68 shipment(s) not asked, fulfilment status is CANCELED, REASSIGNED, Validate Items In Stock, Wait for Payment Confirmation.
+  Authenticated against https://integrations.thelevelgroup.com/logistics/v1/oauth2/token
+  13 shipment(s) in 'Prepare For Shipment' go to https://integrations.thelevelgroup.com/logistics/v1/shipments/documents
+    e.g. sent     {"shipmentOrderNumber": "WL-FF-WST192196167", "brand": "WL", "weight": 1.0, "parcelsNumber": 1, "data": {"carrierCode": "", "logisticOrderNumber": "188740"}}
+    e.g. received HTTP 200, top-level keys: additionalDocuments, data, eligibleForPackageClosure, errorMessage, invoiceDocuments, labelDocuments, locationCode, logisticOrderNumber, orderDate, orderNumber, paperless, shipmentAssignedDate, shipmentOrderNumber, shipping
+  13/13 checked, 3 newly fixed.
+       7 × HTTP 404: the response carries no package-closure flag
+       2 × no shipping label
+       1 × not eligible for package closure
+  3 of 13 checked shipment(s) were fixed; 1091 of 1226 now carry a ko_fix_date.
+  tlg-business-intelligence-prd.bi.wh_document_api_response: 2308 row(s) read, 433 shipment(s) matched.
+  433 shipment(s) have a warehouse attempt on record, 244 of them after the fix.
+  tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table: 164 shipment(s) sent to the warehouse and not confirmed yet.
+  action_needed_from_gxo: 61 to cancel, 843 to print, 244 printed and waiting to ship.
+  ko_reason: 1138 of 1226 filled, 315 from the monitoring table.
+  location_provider: 1202 of 1226 known.
+  oerodp: 1168 built from brand, channel and logistics order.
+  oerodp: 1168 built from brand, channel and logistics order.
+
+  tlg-business-intelligence-prd.til.prd_fulfillment_monitoring_table: 0 blocked shipment(s) not in the table yet.
+  11 shipment(s) Kibo calls FULFILLED are new to the table and are not logged: they have left the warehouse, so there is no KO to record.
+Checking which fixes the warehouse has acted on.
+  308 of 1825 shipment(s) have a documents call after their fix date; checking for a PACKED event behind it.
+  tlg-wlfs-prd.til.prd_shipmentStatus: the logistics order number is read from the request payload.
+  tlg-wlfs-prd.til.prd_shipmentStatus: of 308 shipment(s), 111 have a SHIPPED event, 0 a CANCELLED one and 258 a PACKED one.
+  tried_by_gxo_after_the_fix: 258 shipment(s) were packed and had their documents called after the fix; 50 had the documents call but no PACKED event, so they are not counted as a retry.
+
+  tlg-business-intelligence-prd.til.ko_operational_table: 1825 row(s) merged.
+  tlg-business-intelligence-prd.til.ko_operational_table: 1825 shipment(s) not resolved yet.
+  tlg-business-intelligence-prd.til.prd_fulfillment_monitoring_table: 288 shipment(s) still reported as blocked.
+  tlg-wlfs-prd.til.prd_shipmentStatus: the logistics order number is read from the request payload.
+  tlg-wlfs-prd.til.prd_shipmentStatus: of 1825 shipment(s), 187 have a SHIPPED event, 39 a CANCELLED one and 799 a PACKED one.
+  91 shipment(s) GXO was asked to cancel have no CANCELLED event yet; they stay open whatever the inputs say.
+  56 shipment(s) Kibo calls CANCELED or REASSIGNED have no CANCELLED event at the warehouse yet; they stay open, to be cancelled.
+  No workbook this run, so no GXO shipment is archived for absence.
+  257 shipment(s) resolved — 22 cancelled by GXO, 8 shipped, 139 fulfilled in Kibo, 10 cancelled at the warehouse, 78 gone from the monitoring table.
+  257 resolved shipment(s) archived to ko_operational_history_table and removed from ko_operational_table.
+  tlg-business-intelligence-prd.til.ko_operational_table: 1568 shipment(s) still open.
+
+Dataset  : ko_monitoring/output/ko_monitoring-20261202-163149.csv (1825 row(s)), and output/latest.csv
+
+Records  : 1825 shipment(s) over 2 batch(es), 0 batch(es) failed
+Fixed    : 1338
+Table    : 1825 merged, 257 resolved, 257 archived
+Finished : 2026-12-02T16:46:26Z
