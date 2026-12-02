@@ -1,0 +1,88 @@
+Run started   : 2026-12-02T11:10:23+00:00
+Run finished  : 2026-12-02T11:11:28+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 2
+Records       : 26 (26 applied, 0 skipped, 0 failed)
+              : 26 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261202-110906__backoffice__CloseOrder.csv
+  records: 13
+
+  APPLIED (13)
+    [warehouse] row 2: shipmentOrderNumber=WF-EUA00007909 productId=-
+      -> logisticOrderNumber=WF12328 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=FE-EUA00130861 productId=-
+      -> logisticOrderNumber=FE181467 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=DJ-USC00036394 productId=-
+      -> logisticOrderNumber=DJ144770 location=TLITGX0011 brand=DJ/11 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=LA-EUA10000004 productId=-
+      -> logisticOrderNumber=LA11533 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=FE-EUA00133818 productId=-
+      -> logisticOrderNumber=FE184738 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WF-EUA00013763 productId=-
+      -> logisticOrderNumber=WF23176 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=HE-EUD00137568 productId=-
+      -> logisticOrderNumber=HE110330 location=TLITGX0033 brand=HE/33 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WF-EUA00016820 productId=-
+      -> logisticOrderNumber=WF29200 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 10: shipmentOrderNumber=WF-EUA00016834 productId=-
+      -> logisticOrderNumber=WF29262 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 11: shipmentOrderNumber=FE-EUA00136399 productId=-
+      -> logisticOrderNumber=FE186997 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 12: shipmentOrderNumber=FE-EUA00136519 productId=-
+      -> logisticOrderNumber=FE187053 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 13: shipmentOrderNumber=HE-EUA00139093 productId=-
+      -> logisticOrderNumber=HE111207 location=TLITGX0033 brand=HE/33 outcome=success HTTP 200
+    [warehouse] row 14: shipmentOrderNumber=PJ-EUA01023082 productId=-
+      -> logisticOrderNumber=PJ154787 location=TLITGX0035 brand=PJ/35 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
+==============================================================================
+FILE 20261202-110917__backoffice__CloseOrder.csv
+  records: 13
+
+  APPLIED (13)
+    [warehouse] row 2: shipmentOrderNumber=WF-EUA00007909 productId=-
+      -> logisticOrderNumber=WF12328 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=FE-EUA00130861 productId=-
+      -> logisticOrderNumber=FE181467 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=DJ-USC00036394 productId=-
+      -> logisticOrderNumber=DJ144770 location=TLITGX0011 brand=DJ/11 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=LA-EUA10000004 productId=-
+      -> logisticOrderNumber=LA11533 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=FE-EUA00133818 productId=-
+      -> logisticOrderNumber=FE184738 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=WF-EUA00013763 productId=-
+      -> logisticOrderNumber=WF23176 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=HE-EUD00137568 productId=-
+      -> logisticOrderNumber=HE110330 location=TLITGX0033 brand=HE/33 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=WF-EUA00016820 productId=-
+      -> logisticOrderNumber=WF29200 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 10: shipmentOrderNumber=WF-EUA00016834 productId=-
+      -> logisticOrderNumber=WF29262 location=TLITGX0056 brand=WF/56 outcome=success HTTP 200
+    [warehouse] row 11: shipmentOrderNumber=FE-EUA00136399 productId=-
+      -> logisticOrderNumber=FE186997 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 12: shipmentOrderNumber=FE-EUA00136519 productId=-
+      -> logisticOrderNumber=FE187053 location=TLITGX0048 brand=FE/48 outcome=success HTTP 200
+    [warehouse] row 13: shipmentOrderNumber=HE-EUA00139093 productId=-
+      -> logisticOrderNumber=HE111207 location=TLITGX0033 brand=HE/33 outcome=success HTTP 200
+    [warehouse] row 14: shipmentOrderNumber=PJ-EUA01023082 productId=-
+      -> logisticOrderNumber=PJ154787 location=TLITGX0035 brand=PJ/35 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
