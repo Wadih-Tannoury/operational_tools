@@ -758,6 +758,30 @@ def not_shipped_sql(schema: Schema) -> str:
     return f" AND NOT {schema.is_truthy_sql('is_shipped')}"
 
 
+def rows_by_numbers(client: Any, schema: Schema, numbers: Sequence[str]
+                    ) -> Tuple[Dict[str, LedgerRow], str]:
+    """
+    The ledger rows for these shipment numbers, keyed on the normalised number.
+
+    For a stage that starts somewhere other than the ledger and needs what the
+    ledger knows — the cancellation reason somebody chose in the console, in
+    particular, which is a property of the shipment and not of the run that
+    happens to be closing it.
+    """
+    wanted = sorted({clean(number).upper() for number in numbers if clean(number)})
+    if not wanted:
+        return {}, ""
+    son_col = schema.column("shipment_order_number")
+    rows, error = fetch_rows(
+        client, schema,
+        f"UPPER(TRIM(CAST(`{son_col}` AS STRING))) IN UNNEST(@wanted)",
+        parameters=[bigquery.ArrayQueryParameter("wanted", "STRING", wanted)],
+    )
+    if error:
+        return {}, error
+    return {normalize_id(row.shipment_order_number): row for row in rows}, ""
+
+
 def rows_awaiting_confirmation(client: Any, schema: Schema) -> Tuple[List[LedgerRow], str]:
     """sent to the warehouse, not confirmed by it yet, and not shipped."""
     for logical in ("cancellation_sent_to_warehouse",

@@ -13,6 +13,12 @@ name: Reconcile cancellations
 #   3. kibo     a confirmed row is cancelled in Kibo, in the shipment of its
 #               order that is READY, BACKORDER or CUSTOMER_CARE
 #
+# Before all three, a row whose shipment has a SHIPPED event in
+# prd_shipmentStatus is marked is_shipped and dropped: the goods have left, so
+# there is nothing to confirm, resend or cancel. Run it with "backfill" to
+# settle is_shipped and shipment_items on the rows that are already in the
+# ledger; that run sends nothing.
+#
 # Writes a log in warehouse/logs/reconcile-*. Runs hourly and on demand.
 
 on:
@@ -38,6 +44,14 @@ on:
         description: "Cancel every shipment of the order in a target status, not only the ones carrying the row's items"
         type: boolean
         default: false
+      backfill:
+        description: "Backfill only: set is_shipped from SHIPPED events and fill empty shipment_items from Kibo, over every row in the ledger. Sends nothing, cancels nothing."
+        type: boolean
+        default: false
+      skip_shipped:
+        description: "Skip the shipped check (rows the warehouse has shipped stay in the other stages)"
+        type: boolean
+        default: false
       skip_confirm:
         description: "Skip stage 1 (look for CANCELLED events)"
         type: boolean
@@ -51,7 +65,7 @@ on:
         type: boolean
         default: false
       kibo_reason_code:
-        description: "canceledReason.reasonCode on the Kibo cancellation"
+        description: "Fallback canceledReason.reasonCode, used only for a shipment whose ledger row has no reason_code of its own"
         type: string
         default: "CustomerChangedTheirMind"
       kibo_host:
@@ -105,6 +119,8 @@ jobs:
           INPUT_RESEND_AFTER_HOURS: ${{ inputs.resend_after_hours }}
           INPUT_CANCEL_TARGET_STATUSES: ${{ inputs.cancel_target_statuses }}
           INPUT_NO_ITEM_MATCH: ${{ inputs.no_item_match }}
+          INPUT_BACKFILL: ${{ inputs.backfill }}
+          INPUT_SKIP_SHIPPED: ${{ inputs.skip_shipped }}
           INPUT_SKIP_CONFIRM: ${{ inputs.skip_confirm }}
           INPUT_SKIP_RESEND: ${{ inputs.skip_resend }}
           INPUT_SKIP_KIBO: ${{ inputs.skip_kibo }}
@@ -115,6 +131,8 @@ jobs:
           FLAGS=""
           if [ "$INPUT_DRY_RUN" = "true" ];       then FLAGS="$FLAGS --dry-run"; fi
           if [ "$INPUT_NO_ITEM_MATCH" = "true" ]; then FLAGS="$FLAGS --no-item-match"; fi
+          if [ "$INPUT_BACKFILL" = "true" ];      then FLAGS="$FLAGS --backfill"; fi
+          if [ "$INPUT_SKIP_SHIPPED" = "true" ];  then FLAGS="$FLAGS --skip-shipped"; fi
           if [ "$INPUT_SKIP_CONFIRM" = "true" ];  then FLAGS="$FLAGS --skip-confirm"; fi
           if [ "$INPUT_SKIP_RESEND" = "true" ];   then FLAGS="$FLAGS --skip-resend"; fi
           if [ "$INPUT_SKIP_KIBO" = "true" ];     then FLAGS="$FLAGS --skip-kibo"; fi

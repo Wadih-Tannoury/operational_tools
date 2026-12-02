@@ -119,6 +119,13 @@ the row's own number.
 
     PUT /api/commerce/shipments/{shipmentNumber}/canceled
 
+canceledReason.reasonCode and canceledReason.moreInfo come from the row's own
+reason_code and more_info — what somebody chose in the console when the
+cancellation was raised. --kibo-reason-code and --kibo-more-info are the
+fallback for a shipment that has neither, and nothing more than that. Stage 0b
+starts from the warehouse's events rather than from the ledger, so it looks
+the row up to get the same pair.
+
 and on success:
 
     cancelled_on_kibo       = true
@@ -177,7 +184,7 @@ from cancellation_log import (  # noqa: E402
     load_schema, mark_cancelled_on_kibo_many, mark_confirmed_many,
     mark_shipped_many, normalize_id,
     now_utc, parse_items, record_resend_many, rows_awaiting_confirmation,
-    rows_confirmed_not_cancelled, same_items, set_items_many,
+    rows_by_numbers, rows_confirmed_not_cancelled, same_items, set_items_many,
 )
 
 # The warehouse worker owns the GXO client, the Kibo client and the brand/tenant
@@ -671,7 +678,7 @@ def fetch_active_shipments(bi_client: Any) -> Tuple[Optional[Set[str]], str]:
     return {normalize_id(row["shipment_order_number"]) for row in rows}, ""
 
 
-def run_picked_cancellations(bi_client: Any, wlfs_client: Any,
+def run_picked_cancellations(bi_client: Any, schema: Schema, wlfs_client: Any,
                              kibo: Optional[KiboClient],
                              tenant_map: Dict[str, str],
                              args: argparse.Namespace) -> List[Outcome]:
@@ -685,6 +692,13 @@ def run_picked_cancellations(bi_client: Any, wlfs_client: Any,
     CUSTOMER_CARE while nobody is working on it. Kibo is asked first: a
     shipment it has already cancelled or reassigned is reported as such and
     left alone.
+
+    The cancellation reason comes from the shipment's own ledger row when it
+    has one — reason_code and more_info, as chosen in the console — and from
+    --kibo-reason-code only when it does not. This stage starts from the
+    warehouse's events rather than from the ledger, so the row has to be
+    looked up; without that, every shipment closed here would carry the
+    run-wide default whatever anybody chose for it.
     """
     outcomes: List[Outcome] = []
     if wlfs_client is None:
@@ -726,6 +740,21 @@ def run_picked_cancellations(bi_client: Any, wlfs_client: Any,
 
     wanted_statuses = [clean(status) for status
                        in args.cancel_target_statuses.split(",") if clean(status)]
+
+    # What the ledger knows about these shipments, in one read: the reason
+    # somebody chose when the cancellation was raised. A shipment with no
+    # ledger row — the warehouse cancelled it without anyone asking — simply
+    # has none, and falls back to the run's default.
+    ledger_rows, ledger_error = rows_by_numbers(
+        bi_client, schema, [item.shipment_order_number for item in found])
+    if ledger_error:
+        log(f"[picked] the ledger's reasons could not be read ({ledger_error}); "
+            f"every cancellation uses --kibo-reason-code "
+            f"'{args.kibo_reason_code}'.")
+    else:
+        with_reason = sum(1 for row in ledger_rows.values() if clean(row.reason_code))
+        log(f"[picked] {with_reason} of {len(found)} have a reason on their "
+            "ledger row; the rest use the run's default.")
 
     for item in found:
         base = dict(stage="picked", shipment_order_number=item.shipment_order_number,
@@ -816,11 +845,21 @@ def run_picked_cancellations(bi_client: Any, wlfs_client: Any,
             # answers 404 for a shipment the search had just returned.
             shipment_tenant = clean(str(shipment.get("tenantId") or "")) or tenant
             shipment_site = clean(str(shipment.get("siteId") or "")) or site
+            # The row's own reason, and the run's default only as a
+            # fallback. moreInfo keeps the event reference when the ledger
+            # has nothing to say, because that sentence is what makes the
+            # cancellation traceable back to the warehouse event behind it.
+            ledger_row = ledger_rows.get(normalize_id(item.shipment_order_number))
+            reason_code, more_info = resolve_reason(
+                (clean(ledger_row.reason_code) if ledger_row else "")
+                or args.kibo_reason_code,
+                (clean(ledger_row.more_info) if ledger_row else "")
+                or f"Picked and cancelled at the warehouse "
+                   f"(event {item.cancelled_event_id})",
+            )
             ok, send_error, excerpt = kibo.cancel_shipment(
-                shipment_tenant, shipment_site, number, args.kibo_reason_code,
-                f"Picked and cancelled at the warehouse "
-                f"(event {item.cancelled_event_id})"[:200],
-                args.kibo_send_notifications,
+                shipment_tenant, shipment_site, number, reason_code,
+                more_info[:200], args.kibo_send_notifications,
             )
             if ok:
                 done.append(f"{number}[{clean(shipment_status_of(shipment))}]")
@@ -2049,8 +2088,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--default-tenant-id",
                         default=os.environ.get("KIBO_TENANT_ID") or "")
     parser.add_argument("--default-site-id", default=os.environ.get("KIBO_SITE_ID") or "")
-    parser.add_argument("--kibo-reason-code", default=DEFAULT_KIBO_REASON_CODE)
-    parser.add_argument("--kibo-more-info", default=DEFAULT_KIBO_MORE_INFO)
+    parser.add_argument(
+        "--kibo-reason-code", default=DEFAULT_KIBO_REASON_CODE,
+        help="canceledReason.reasonCode for a shipment whose ledger row has no "
+             "reason_code of its own. The row's own reason always wins: this "
+             "is the fallback, not the value.")
+    parser.add_argument(
+        "--kibo-more-info", default=DEFAULT_KIBO_MORE_INFO,
+        help="canceledReason.moreInfo for a shipment whose ledger row has no "
+             "more_info of its own. The row's own text always wins.")
     parser.add_argument("--no-kibo-send-notifications", dest="kibo_send_notifications",
                         action="store_false")
     parser.set_defaults(kibo_send_notifications=True)
@@ -2151,7 +2197,7 @@ def main() -> int:
             credentials=kibo_credentials(), auth_url=args.auth_url,
             host=args.host, timeout=args.timeout, max_retries=args.max_retries)
         outcomes.extend(run_picked_cancellations(
-            bi_client, wlfs_client, picked_kibo, tenant_map, args))
+            bi_client, schema, wlfs_client, picked_kibo, tenant_map, args))
 
     # 0c. Shipped at the warehouse. Before the three stages below, so a row
     #     whose goods have left drops out of all of them in this same run:

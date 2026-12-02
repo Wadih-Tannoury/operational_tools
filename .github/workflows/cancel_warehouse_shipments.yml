@@ -46,7 +46,7 @@ on:
         type: boolean
         default: false
       kibo_reason_code:
-        description: "canceledReason.reasonCode on the Kibo cancellation"
+        description: "Fallback canceledReason.reasonCode, used only for a shipment with no reason_code of its own"
         type: string
         default: "CustomerChangedTheirMind"
       kibo_host:
