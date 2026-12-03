@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261203-154945__backoffice__shipment.csv,2,warehouse,PA-USA00020990,,,,,PA83801,TLITGX0053,PA,53,4DD2B10C-8156-4E9C-B839-D71801137636,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
