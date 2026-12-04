@@ -1,0 +1,7 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261204-162707__Wadih__Book1---Copia.csv,2,warehouse,BB-MTAIT26C215382C80,,,,,BB90583,TLITGX0042,BB,42,AC3FD0CE-72DD-42A3-908E-FB1A7DEE1D8D,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261204-162707__Wadih__Book1---Copia.csv,3,warehouse,BB-MTASEA21BE048A01D,,,,,BB90630,TLITGX0042,BB,42,3DBC0597-5F06-4E3D-BC40-65077926B02C,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261204-162707__Wadih__Book1---Copia.csv,4,warehouse,LA-FF-D8B191847639,,,,,LA12115,TLITGX0057,LA,57,A9DFC852-F060-4213-9EBB-95925BB64A24,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261204-162707__Wadih__Book1---Copia.csv,5,warehouse,LA-FF-D8B191851585,,,,,LA12121,TLITGX0057,LA,57,834B0B35-A5CA-4A8F-9DC2-97DAF19BBD1B,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261204-162707__Wadih__Book1---Copia.csv,6,warehouse,LA-FF-D8B191892043,,,,,LA12150,TLITGX0057,LA,57,7BE7234E-2A0B-4CE9-BBF1-81889BF12936,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261204-162707__Wadih__Book1---Copia.csv,7,warehouse,LA-FF-D8B192017964,,,,,LA12293,TLITGX0057,LA,57,0B6A88EA-73BC-41E1-8123-316C8DB84B61,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"

@@ -1,0 +1,36 @@
+Run started   : 2026-12-04T16:27:25+00:00
+Run finished  : 2026-12-04T16:27:42+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 6 (6 applied, 0 skipped, 0 failed)
+              : 6 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261204-162707__Wadih__Book1---Copia.csv
+  records: 6
+
+  APPLIED (6)
+    [warehouse] row 2: shipmentOrderNumber=BB-MTAIT26C215382C80 productId=-
+      -> logisticOrderNumber=BB90583 location=TLITGX0042 brand=BB/42 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=BB-MTASEA21BE048A01D productId=-
+      -> logisticOrderNumber=BB90630 location=TLITGX0042 brand=BB/42 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=LA-FF-D8B191847639 productId=-
+      -> logisticOrderNumber=LA12115 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=LA-FF-D8B191851585 productId=-
+      -> logisticOrderNumber=LA12121 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=LA-FF-D8B191892043 productId=-
+      -> logisticOrderNumber=LA12150 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=LA-FF-D8B192017964 productId=-
+      -> logisticOrderNumber=LA12293 location=TLITGX0057 brand=LA/57 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
