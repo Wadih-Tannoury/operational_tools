@@ -22,10 +22,6 @@ name: Reconcile cancellations
 # Writes a log in warehouse/logs/reconcile-*. Runs hourly and on demand.
 
 on:
-  schedule:
-    # Every hour at :17, away from the top of the hour so it does not queue
-    # behind everything else that runs on the hour.
-    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
