@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261204-160153__backoffice__shipment.csv,2,warehouse,DG-FF-DWH192087496,,,,,DG779424,TLITGX0015,DG,15,D418610A-F89D-4C14-A510-C37754D56B08,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
