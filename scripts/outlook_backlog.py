@@ -534,9 +534,9 @@ def rows_from_workbook(blob: bytes, name: str, log: Any) -> List[Dict[str, str]]
         log("  openpyxl is not installed, so the workbook cannot be read.")
         return []
     try:
-        from build_ko_monitoring import (ALLOWED_IMKO, SHEET_NAME, XLSX_OERODP_COLUMN,
-                                         XLSX_SHIPMENT_COLUMN, XLSX_UB_COLUMN,
-                                         cell_text, normalise_heading, normalise_imko)
+        from build_ko_monitoring import (ALLOWED_IMKO, SHEET_NAME, XLSX_SHIPMENT_COLUMN,
+                                         XLSX_UB_COLUMN, cell_text, locate_columns,
+                                         normalise_imko)
     except ImportError as exc:
         log(f"  the workbook rules could not be loaded: {exc}")
         return []
@@ -564,14 +564,11 @@ def rows_from_workbook(blob: bytes, name: str, log: Any) -> List[Dict[str, str]]
         book.close()
         return []
 
-    wanted = {XLSX_SHIPMENT_COLUMN: "shipment",
-              XLSX_UB_COLUMN: "ub_imko",
-              XLSX_OERODP_COLUMN: "oerodp"}
-    index: Dict[str, int] = {}
-    for position, heading in enumerate(header):
-        for column, key in wanted.items():
-            if normalise_heading(heading) == normalise_heading(column):
-                index.setdefault(key, position)
+    # The same resolver the uploaded-file path uses, so a workbook is read
+    # the same way whether it arrived by email or by hand. It finds the
+    # location column by the 'imko' fragment when the heading is not exactly
+    # ub_imko, which is how a sheet that says 'un_imko' is still read.
+    index = locate_columns(header)
 
     # oerodp is taken where the sheet has it and done without where it does
     # not: gxo_ko has no column for it, and the run rebuilds it anyway.

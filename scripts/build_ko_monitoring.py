@@ -163,6 +163,13 @@ CHANNEL_LETTERS = {
 # The workbook columns that are read. Everything else on the sheet is ignored.
 XLSX_SHIPMENT_COLUMN = "VCVAIC"
 XLSX_UB_COLUMN = "ub_imko"
+# The location column is found by this fragment rather than by its full name.
+# The workbook has arrived with the heading spelled 'ub_imko' and 'un_imko',
+# and that is a typo at the warehouse's end, not a different column: anything
+# whose heading carries 'imko' is the one meant. An exact 'ub_imko' still
+# wins when the sheet has both, so a workbook that is spelled correctly is
+# read exactly as before.
+XLSX_UB_COLUMN_MARKER = "imko"
 XLSX_OERODP_COLUMN = "oerodp"
 
 # How a CSV heading is recognised. Case, spaces, underscores, dots and hyphens
@@ -287,6 +294,43 @@ def normalise_heading(value: Any) -> str:
     and 'oms_shipment_number'.
     """
     return re.sub(r"[\s_\-.#()\[\]/]+", "", str(value or "").strip().lower())
+
+
+XLSX_WANTED_COLUMNS = {
+    XLSX_SHIPMENT_COLUMN: "shipment",
+    XLSX_UB_COLUMN: "ub_imko",
+    XLSX_OERODP_COLUMN: "oerodp",
+}
+
+
+def locate_columns(header: Sequence[Any]) -> Dict[str, int]:
+    """
+    Where each column the workbook is read for sits, by position.
+
+    Two passes, and the order is the point. Exact headings are taken first,
+    so a sheet spelled the way it is supposed to be is read exactly as it
+    always was. Only then is the location column looked for by the 'imko'
+    fragment, which is how 'un_imko' — the same column, mistyped at the
+    warehouse — is still found. The fragment never overrides an exact match,
+    and the first column carrying it wins, so a sheet that grows a second
+    imko-ish heading does not quietly change which column is read.
+
+    Shared with outlook_backlog, deliberately: the drop-bucket path and the
+    uploaded-file path read the same workbook, and a rule that lived in only
+    one of them would mean a file parsed differently depending on how it
+    arrived.
+    """
+    index: Dict[str, int] = {}
+    for position, name in enumerate(header):
+        for column, key in XLSX_WANTED_COLUMNS.items():
+            if normalise_heading(name) == normalise_heading(column):
+                index.setdefault(key, position)
+    if "ub_imko" not in index:
+        for position, name in enumerate(header):
+            if XLSX_UB_COLUMN_MARKER in normalise_heading(name):
+                index["ub_imko"] = position
+                break
+    return index
 
 
 def normalise_shipment(value: Any) -> str:
@@ -572,16 +616,8 @@ def read_workbook(path: Path, log: Log) -> List[Dict[str, str]]:
     except StopIteration:
         raise ValueError(f"the '{SHEET_NAME}' sheet is empty")
 
-    wanted = {
-        XLSX_SHIPMENT_COLUMN: "shipment",
-        XLSX_UB_COLUMN: "ub_imko",
-        XLSX_OERODP_COLUMN: "oerodp",
-    }
-    index: Dict[str, int] = {}
-    for position, name in enumerate(header):
-        for column, key in wanted.items():
-            if normalise_heading(name) == normalise_heading(column):
-                index.setdefault(key, position)
+    wanted = XLSX_WANTED_COLUMNS
+    index = locate_columns(header)
 
     missing = [column for column, key in wanted.items() if key not in index]
     if missing:
