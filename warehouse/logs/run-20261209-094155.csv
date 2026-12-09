@@ -1,0 +1,8 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261209-094129__backoffice__Cancellazioni-1.csv,2,warehouse,LN-CTA1926562033-4,,,,,LN673339,TLITGX0009,LN,09,324AF3D0-E507-4D60-A70F-455CAEB84139,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,3,warehouse,WL-CTA1929080288-4,,,,,WL185064,TLITGX0012,WL,12,424BA091-47B7-49B6-99AE-A65841CD3369,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,4,warehouse,WL-FF-WST192090060,,,,,WL188271,TLITGX0012,WL,12,EC51F686-E0A5-4ED4-B4FE-3EA3CC2487CF,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,5,warehouse,LN-CTA1928222072-4,,,,,LN697455,TLITGX0009,LN,09,572B799D-1CF5-48FA-86D1-F97999A2796C,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,6,warehouse,LN-CTA1928402083-4,,,,,LN697432,TLITGX0009,LN,09,8A75D70E-B20C-4DA5-BAC8-DEE825699572,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,7,warehouse,LN-CTA1928412949-4,,,,,LN697138,TLITGX0009,LN,09,5E09DD5D-C3E6-4E34-947C-2E918594AC9F,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
+20261209-094129__backoffice__Cancellazioni-1.csv,8,warehouse,LN-CTA1928542347-4,,,,,LN697008,TLITGX0009,LN,09,4B2496AF-A0FB-4833-B154-B349545DB1A7,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"

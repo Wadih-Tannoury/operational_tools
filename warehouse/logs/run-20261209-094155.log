@@ -1,0 +1,38 @@
+Run started   : 2026-12-09T09:41:55+00:00
+Run finished  : 2026-12-09T09:42:19+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 7 (7 applied, 0 skipped, 0 failed)
+              : 7 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261209-094129__backoffice__Cancellazioni-1.csv
+  records: 7
+
+  APPLIED (7)
+    [warehouse] row 2: shipmentOrderNumber=LN-CTA1926562033-4 productId=-
+      -> logisticOrderNumber=LN673339 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=WL-CTA1929080288-4 productId=-
+      -> logisticOrderNumber=WL185064 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=WL-FF-WST192090060 productId=-
+      -> logisticOrderNumber=WL188271 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=LN-CTA1928222072-4 productId=-
+      -> logisticOrderNumber=LN697455 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=LN-CTA1928402083-4 productId=-
+      -> logisticOrderNumber=LN697432 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=LN-CTA1928412949-4 productId=-
+      -> logisticOrderNumber=LN697138 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=LN-CTA1928542347-4 productId=-
+      -> logisticOrderNumber=LN697008 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
