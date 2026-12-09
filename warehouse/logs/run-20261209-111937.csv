@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261209-111917__backoffice__shipment.csv,2,warehouse,SC-EUB01297235,,,,,SC314854,TLITGX0017,SC,17,E185B8CB-BC31-4576-A7CB-F7EF32697890,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
