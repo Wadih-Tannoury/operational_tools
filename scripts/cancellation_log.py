@@ -2,15 +2,20 @@
 """
 The cancellation ledger: `tlg-business-intelligence-prd`.til.warehouse_orders_cancellation_table.
 
-Every shipment this repository cancels at the warehouse gets a row here, and that
-row is the only record of what happened to it afterwards. Two workers write to it:
+Every shipment cancelled at the warehouse gets a row here, and that row is the
+only record of what happened to it afterwards. Two workers write to it, and they
+now live in two repositories:
 
-    scripts/process_warehouse_cancellations.py
+    this repository, scripts/process_warehouse_cancellations.py
         writes the row when the CANCEL event is sent (or fails to send)
 
-    scripts/reconcile_cancellations.py
+    shipments_resolver, reconcile_cancellations.py
         confirms it against the warehouse events, resends the ones the warehouse
         never acknowledged, and cancels the confirmed ones in Kibo
+
+The reconciler runs on a copy of this file. The two must stay identical: they
+write the same columns of the same table, so a change to the schema, to a column
+name or to how an item list is written has to be made in both.
 
 Columns
 -------

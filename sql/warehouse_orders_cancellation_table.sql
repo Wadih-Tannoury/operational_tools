@@ -1,7 +1,10 @@
--- The warehouse cancellation ledger, as the two workers of this repository need it.
+-- The warehouse cancellation ledger, as its two workers need it. They live in
+-- two repositories:
 --
 --   scripts/process_warehouse_cancellations.py  writes a row per shipment cancelled
---   scripts/reconcile_cancellations.py          confirms, resends and closes it in Kibo
+--   shipments_resolver, reconcile_cancellations.py
+--                                               confirms, resends and closes it in Kibo
+--                                               (it carries a copy of this file)
 --   the Cancellation ledger page of the applications repository reads it
 --
 -- Run this once, in the tlg-business-intelligence-prd project, before any of
@@ -80,8 +83,10 @@ ALTER TABLE `tlg-business-intelligence-prd.til.warehouse_orders_cancellation_tab
 -- match a warehouse event without items, and the Kibo stage cannot pick a
 -- shipment of the order without them.
 --
---   python scripts/reconcile_cancellations.py --backfill --dry-run
---   python scripts/reconcile_cancellations.py --backfill
+--   python reconcile_cancellations.py --backfill --dry-run
+--   python reconcile_cancellations.py --backfill
+--
+-- both run from the shipments_resolver repository.
 
 -- Optional. NULL already reads as false throughout both workers and the console,
 -- so this is only for making the values explicit on rows written before a column

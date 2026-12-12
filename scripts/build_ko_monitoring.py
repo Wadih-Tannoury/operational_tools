@@ -1631,8 +1631,10 @@ try:
         KiboClient, kibo_credentials, load_tenant_map,
         shipment_status_of, shipment_order_number_of,
     )
-    # tenant_and_site lives with the brand-to-site map, in the reconciler.
-    from reconcile_cancellations import tenant_and_site  # noqa: E402
+    # tenant_and_site lives with the brand-to-site map. That used to be in
+    # reconcile_cancellations.py; the reconciler moved to the shipments_resolver
+    # repository, so the map stayed behind here, in kibo_sites.py.
+    from kibo_sites import tenant_and_site  # noqa: E402
     KIBO_AVAILABLE = True
 except Exception as exc:  # noqa: BLE001 - the rest of the run does not need Kibo
     KIBO_AVAILABLE = False
