@@ -41,8 +41,8 @@ The Kibo step is:
     PUT /api/commerce/shipments/{shipmentNumber}/canceled
 
 for every shipment of that shipmentOrderNumber, skipping the ones Kibo already
-reports in a terminal state. It cancels whole shipments only: cancelling a
-single item is process_cancellations.py's job.
+reports in a terminal state. It cancels whole shipments only; the worker that
+cancelled a single item has been retired, so that is now done in Kibo by hand.
 
 When nothing is cancelled
 -------------------------
@@ -215,8 +215,10 @@ GX_LOCATION_MARK = "GX"
 DEFAULT_TENANT_ID = ""
 DEFAULT_SITE_ID = ""
 
-# Kept in step with BRAND_TENANTS in scripts/process_cancellations.py and in
-# shared/console.py of the applications repository.
+# Kept in step with shared/console.py in the applications repository, and with
+# the vendored copy in shipments_resolver's warehouse_cancellation_api.py.
+# (scripts/process_cancellations.py used to carry a third copy; that worker has
+# been retired.)
 BRAND_TENANTS = {
     "DG": "29916", "LN": "29917", "MO": "29988", "SC": "29989",
     "CO": "29990", "RC": "29990", "WL": "29991", "SW": "29992",

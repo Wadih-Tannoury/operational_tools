@@ -12,36 +12,37 @@ repository, one page per tool. Nothing in this repository serves a web page.
 ```
   applications (Streamlit)        this repo                    GitHub Actions
  ┌──────────────────────┐   ┌──────────────────────┐   ┌──────────────────────────┐
- │ Kibo page            │──▶│ input/*.csv          │──▶│ process_cancellations    │
- │                      │   │ archive/ error/ logs/│◀──│  BigQuery + Kibo         │
  │ Warehouse page       │──▶│ warehouse/input/*.csv│──▶│ process_warehouse_       │
  │                      │   │ warehouse/archive/ … │◀──│  cancellations           │
  │ log viewer           │◀──│                      │   │  Kibo check + GXO event  │
  └──────────────────────┘   └──────────────────────┘   └──────────────────────────┘
 ```
 
-The two queues share nothing, so both workflows can run at the same time.
-
 | Tool | Queue | Workflow | Worker |
 |---|---|---|---|
-| Kibo cancellations | `input/` `archive/` `error/` `logs/` | `cancel_shipments.yml` | `scripts/process_cancellations.py` |
 | Warehouse cancellations | `warehouse/input/` `warehouse/archive/` `warehouse/error/` `warehouse/logs/` | `cancel_warehouse_shipments.yml` | `scripts/process_warehouse_cancellations.py` |
+
+**The Kibo-only cancellation tool has been retired.** It had its own queue at
+the repository root — `input/`, `archive/`, `error/`, `logs/` — a worker
+(`process_cancellations.py`), a workflow (`cancel_shipments.yml`) and a console
+page, and it cancelled in Kibo without telling the warehouse. All of it is
+gone. With it goes the only way this repository had to cancel a **single item**
+of a shipment: the GXO event has no item granularity, so the warehouse worker
+cancels whole shipments only. An item-level cancellation now has to be done in
+Kibo by hand.
 
 ---
 
 ## Repository layout
 
 ```
-.github/workflows/cancel_shipments.yml             push + manual trigger (Kibo)
 .github/workflows/cancel_warehouse_shipments.yml   push + manual trigger (warehouse)
-scripts/process_cancellations.py                   the Kibo worker
+.github/workflows/ko_monitoring.yml                KO monitoring
 scripts/process_warehouse_cancellations.py         the warehouse worker
-scripts/cancellation_log.py                        the cancellation ledger, shared
+scripts/cancellation_log.py                        the cancellation ledger
 scripts/kibo_sites.py                              the brand -> Kibo site map
 sql/warehouse_orders_cancellation_table.sql                  the ledger's columns; run once
-input/ archive/ error/ logs/                       the Kibo queue
 warehouse/input/ warehouse/archive/ …              the warehouse queue
-examples/cancellations_example.csv
 examples/warehouse_cancellations_example.csv
 requirements.txt                                   worker dependencies, all workers
 ```
@@ -66,8 +67,8 @@ of that; see *Costs and limits* below.
 
 | Secret | Used by | Value |
 |---|---|---|
-| `KIBO_API_CREDS` | both workers | `{"client_id": "...", "client_secret": "..."}` |
-| `BI_BIGQUERY_CREDS` | both workers | The full service-account JSON for `tlg-business-intelligence-prd` |
+| `KIBO_API_CREDS` | warehouse | `{"client_id": "...", "client_secret": "..."}` |
+| `BI_BIGQUERY_CREDS` | warehouse | The full service-account JSON for `tlg-business-intelligence-prd` |
 | `WLFS_BIGQUERY_CREDS` | warehouse | The full service-account JSON for `tlg-wlfs-prd` |
 | `GXO_API_KEY` | warehouse | The endpoint key: the raw key, or the whole `GXO_endpoint_key.json` |
 
@@ -79,13 +80,15 @@ same table from the **shipments_resolver** repository, needs the same grant on
 whichever service account that repository's secret carries.
 
 Optional repository variables: `KIBO_TENANT_MAP` (merged over the built-in brand
-map, used by both workers) and `GXO_URL` (to point the warehouse worker at a
+map, used by the warehouse worker) and `GXO_URL` (to point the warehouse worker at a
 test endpoint).
 
 Paste the JSON exactly as it is, newlines and all. Without `BI_BIGQUERY_CREDS`
-the worker still runs: it skips the BigQuery lookup and sends every record
-through the Kibo fallback, which only works for rows that carry an
-`orderNumber` (or a `shipmentOrderNumber` it can derive one from).
+the worker still cancels: it simply cannot write the cancellation ledger, says
+so once per record in its log, and ends green. A shipment stopped at the
+warehouse is stopped whether or not it was written down — but the
+reconciliation in **shipments_resolver** works from that ledger, so a
+cancellation missing from it is never confirmed, resent or closed in Kibo.
 
 ### 3. The web app
 
@@ -93,167 +96,11 @@ The consoles live in the **applications** repository and are deployed once, on
 Streamlit Community Cloud, from `streamlit_app.py` at its root. Its README has
 the steps. The only thing it needs from here is a **fine-grained personal
 access token** scoped to this repository with `Contents: Read and write`: it
-commits CSVs to the queues and reads the logs, nothing else.
+commits CSVs to `warehouse/input/` and reads the logs, nothing else.
 
 ---
 
-# 1. Kibo cancellations
-
-A CSV with `shipmentOrderNumber`, `productId` and `orderNumber` lands in `input/`.
-The workflow reads it and, for each row:
-
-| Row | What happens |
-|---|---|
-| `shipmentOrderNumber` + `productId` | Looks the shipment order number up in `tlg-business-intelligence-prd.til.oms_active_shipments`. When several rows match, keeps the one whose `shipment_json` carries that product. Cancels **only that item** with `PUT /api/commerce/shipments/{n}/canceledItems`. |
-| `shipmentOrderNumber`, no `productId` | Same lookup, then cancels **every** matching `oms_shipment_number` with `PUT /api/commerce/shipments/{n}/canceled`. |
-| `orderNumber` only | Looks it up on `external_order_number`, then cancels every matching shipment. |
-| Nothing found in BigQuery | Falls back to `GET /api/commerce/shipments?filter=externalOrderId=={orderNumber}` and works from that response. |
-
-Then it writes `logs/run-<stamp>.log` and `logs/run-<stamp>.csv`, and moves the
-input file to `archive/` (everything succeeded or had nothing to do) or
-`error/` (the file was unreadable, or a record failed).
-
-## Using it
-
-These sections describe the *Kibo cancellations* page of the applications app.
-
-**Upload a CSV.** Drop in a file with any of these column names (case, spaces
-and underscores are ignored): `shipmentOrderNumber`, `productId`, `orderNumber`,
-`quantity`, `reasonCode`, `moreInfo`, `tenantId`, `siteId`. The app shows what
-it parsed before anything is committed.
-
-**One-off cancellation.** The *Single cancellation* tab turns one item, one
-shipment or one order into the same one-row CSV and drops it in `input/`.
-
-**Logs.** The *Logs* tab lists every `logs/run-*.log`, newest first. Each log
-opens with a count and then lists, per file, what succeeded, what was skipped
-and what failed, with the reason.
-
-**Folders.** Shows how many files are waiting, archived or in error.
-
-### Running the workflow by hand
-
-`Actions → Cancellations → Run workflow`. The useful input is **dry run**: it
-resolves every record, reads each shipment from Kibo and reports exactly what it
-would cancel, without sending a single write. Worth doing the first time, and
-any time a file looks unusual.
-
-## How a record is judged
-
-| Outcome | Meaning | File goes to |
-|---|---|---|
-| `success` | Kibo accepted the cancellation | archive |
-| `already_terminal` | The shipment was already CANCELED, FULFILLED, SHIPPED… | archive |
-| `item_already_canceled` | The product is already in `canceledItems` | archive |
-| `dry_run` | Nothing was sent | input (nothing moves on a dry run) |
-| `failed` | Not found, no `lineId`, an HTTP error, a malformed row | error |
-
-A failed record does **not** fail the workflow run. The job stays green, the log
-says what went wrong, and the file lands in `error/` for someone to look at. If
-you would rather have a red run, change the final `return 0` in
-`process_cancellations.py` to `return 2 if failed else 0`.
-
-## Things worth knowing before you rely on it
-
-**The item endpoint is the right one.** `PUT …/canceledItems` takes
-`{blockAssignment, holdBlockAssignment, isUserAction, items[], sendNotifications}`
-where each item is `{lineId, quantity, canceledReason}`. `PUT …/canceled`
-cancels the whole shipment. The worker always reads the shipment from Kibo first
-to get the real `lineId` and the available quantity, because `shipment_json` in
-BigQuery is a snapshot and can be stale.
-
-**`productId` matching is deliberately broad.** It is compared against
-`productCode`, `upc`, `sku`, `variationProductCode`, `partNumber`,
-`originalOrderItemId` and the `options` values, case-insensitively and ignoring
-spaces and hyphens. In your sample shipment that means `518055266024613` and
-`OMIE00BC99MAT0011001` both resolve to the same line. If a product matches more
-than one line on a shipment, every matching line is cancelled.
-
-**The tenant comes from the brand prefix.** Every number opens with a
-two-letter brand code — `OW-USA00037769` and `OW-US-00037769` are both `OW` —
-and that code picks the Kibo tenant. The map lives in `BRAND_TENANTS` at the top
-of `scripts/process_cancellations.py` (and, for the upload preview only, in
-`shared/console.py` in the applications repo). Resolution order per record:
-
-1. a `tenantId` column on the CSV row
-2. `tenant_id` from `oms_active_shipments`
-3. the brand prefix, through the map
-4. `--default-tenant-id`, which is **empty** by default
-
-An unknown prefix with no default fails the record rather than cancelling
-against the wrong brand. To add a brand without editing code, set a repository
-variable `KIBO_TENANT_MAP` to something like `{"XY": "40001"}`; the workflow
-passes it through and it is merged over the built-in map. The app flags an
-unknown prefix in the upload preview and refuses it on the single-cancellation
-form, so a typo is caught before anything is queued.
-
-The current map:
-
-| | | | | | | |
-|---|---|---|---|---|---|---|
-| DG 29916 | LN 29917 | MO 29988 | SC 29989 | CO 29990 | RC 29990 | WL 29991 |
-| SW 29992 | CA 29993 | CV 30014 | HB 30014 | BA 30014 | RL 30016 | OW 30016 |
-| FA 30017 | VW 30017 | DJ 30018 | AT 30019 | LA 30019 | PL 30020 | CL 30020 |
-| HE 30021 | FE 30022 | CR 30022 | FO 30023 | EF 30023 | PJ 30475 | FU 32145 |
-| WF 32147 | ZH 32147 | VE 32147 | BO 33692 | AL 33693 | MA 33693 | PA 33693 |
-| FL 33693 | BB 33694 | TM 54516 | | | | |
-
-**Site id is optional.** BigQuery supplies `site_id` when it has one, and the
-Kibo fallback reads it off the shipment. When nothing supplies one, the
-`x-vol-site` header is simply omitted rather than guessed. Set it per row with a
-`siteId` column, or globally with `--default-site-id` / `KIBO_SITE_ID`, if a
-call ever needs it.
-
-**The derived `externalOrderId` is an assumption.** When a row has only a
-`shipmentOrderNumber` and BigQuery has nothing, the worker derives the
-externalOrderId by replacing the 6th character with a hyphen:
-`OW-USA00037769` → `OW-US-00037769`, which is how the two line up in your sample.
-Verify this holds for every brand before trusting it, and pass
-`--no-derive-external-order-id` if it does not.
-
-**Concurrency.** The workflow uses a `concurrency` group so two runs never
-process `input/` at once, and the commit step rebases and retries up to five
-times if someone pushes in between.
-
-**`[skip ci]`** is in the bot's commit message so the workflow's own commit to
-`input/`, `archive/` and `logs/` does not trigger another run. Pushes made with
-`GITHUB_TOKEN` do not trigger workflows anyway, but the marker makes it explicit.
-
-**Repository growth.** Git keeps every version of every archived CSV and log
-forever. At a few files a day this is fine for years. If the volume grows, add a
-scheduled job that deletes `archive/` and `logs/` entries older than, say, 90
-days.
-
-**Scheduled runs drift.** GitHub's cron is best effort and `*/15` can arrive
-several minutes late under load. The `push` trigger on `input/**` means an
-upload from the app usually starts a run within seconds anyway.
-
-**The app sleeps.** Streamlit Community Cloud hibernates an app after a long
-idle period; the first visitor wakes it, which takes about half a minute. The
-workflow is unaffected.
-
-**Password security.** The logins are a shared secret checked against PBKDF2
-hashes — good enough to keep the page off the open internet, not a substitute
-for real accounts. Anyone with a login can cancel anything the Kibo credentials
-can reach, from any IP. Keep the list short and rotate it when people leave.
-
-## Local run of the Kibo worker
-
-```bash
-pip install -r requirements.txt
-export KIBO_API_CREDS='{"client_id":"...","client_secret":"..."}'
-export BI_BIGQUERY_CREDS="$(cat service-account.json)"
-cp examples/cancellations_example.csv input/
-python scripts/process_cancellations.py --dry-run
-```
-
-Useful flags: `--limit N`, `--reason-code`, `--more-info`,
-`--no-send-notifications`, `--host`, `--max-retries`, `--sleep-between-requests`,
-`--tenant-map`, `--default-tenant-id`, `--default-site-id`.
-
----
-
-# 2. Warehouse cancellations
+# 1. Warehouse cancellations
 
 The warehouse counterpart. Its queue is `warehouse/input/`, and everything
 it writes stays under `warehouse/`.
@@ -345,8 +192,9 @@ row, else `--kibo-reason-code`, default `CustomerChangedTheirMind`) and
 `moreInfo` (from the row's `moreInfo`, else its `reasonMessage`, else
 `--kibo-more-info`). The *Warehouse cancellations* page asks for both, and only
 when *Warehouse, then Kibo* is chosen — there is nothing for them to record
-otherwise. It cancels whole shipments only; a single item is
-`process_cancellations.py`'s job.
+otherwise. It cancels whole shipments only. There is no
+item-level cancellation in this repository any more — the Kibo-only worker that
+did it has been retired — so a single item has to be cancelled in Kibo by hand.
 
 ### Why a product splits the two paths
 
@@ -490,7 +338,7 @@ Useful flags: `--limit N`, `--dry-run`, `--no-product-check`,
 
 ---
 
-# 3. The cancellation ledger
+# 2. The cancellation ledger
 
 Everything the warehouse worker cancels is written down in
 
