@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261214-160220__backoffice__shipment.csv,2,warehouse,PJ-EUA01030658,,,,,PJ162239,TLITGX0035,PJ,35,E11DE0CD-972C-469F-851F-08EF7A1E8DB5,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
