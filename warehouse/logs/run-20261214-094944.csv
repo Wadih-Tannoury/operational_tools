@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261214-094926__backoffice__shipment.csv,2,warehouse,OW-EUA00053550,,,,,OW115700,TLITGX0051,OW,51,6322DB44-4CDE-47A0-98F2-72FD74CA8E00,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
