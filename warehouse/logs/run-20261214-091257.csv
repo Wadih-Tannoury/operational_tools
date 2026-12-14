@@ -1,0 +1,2 @@
+﻿source_file,row_number,stage,shipment_order_number,product_id,order_number,tenant_id,gate,logistic_order_number,location_name,brand,brand_code,event_id,kibo_shipment_number,outcome,status_code,error,response_excerpt
+20261214-091239__backoffice__shipment.csv,2,warehouse,HE-EUA00140718,,,,,HE112347,TLITGX0033,HE,33,70649692-5B57-4BE6-BA52-FE41EDE28A47,,success,200,,"{""success"": true,""data"": {""errorMessage"": """"}}"
