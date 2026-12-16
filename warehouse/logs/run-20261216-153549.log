@@ -1,0 +1,54 @@
+Run started   : 2026-12-16T15:35:49+00:00
+Run finished  : 2026-12-16T15:36:25+00:00
+Mode          : LIVE
+GXO endpoint  : https://prdedi.gxo.com:4084/sync/mft/tlg_it/shipmentStatusUpdate
+Product check : on (Kibo getShipments)
+Duplicate check: on — a shipmentOrderNumber carrying more than one shipment still in play cancels nothing, anywhere
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Kibo step     : switched off for this run (--allow-kibo); rows that asked for it were cancelled at the warehouse only
+Files read    : 1
+Records       : 15 (15 applied, 0 skipped, 0 failed)
+              : 15 sent to the warehouse, 0 cancelled in Kibo
+
+==============================================================================
+FILE 20261216-153523__backoffice__Cancellazioni-16-12.csv
+  records: 15
+
+  APPLIED (15)
+    [warehouse] row 2: shipmentOrderNumber=HE-FF-TH5192704281 productId=-
+      -> logisticOrderNumber=HE116029 location=TLITGX0033 brand=HE/33 outcome=success HTTP 200
+    [warehouse] row 3: shipmentOrderNumber=LN-CTA1928669459-4 productId=-
+      -> logisticOrderNumber=LN701512 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 4: shipmentOrderNumber=DG-FF-DWH192720598 productId=-
+      -> logisticOrderNumber=DG788139 location=TLITGX0015 brand=DG/15 outcome=success HTTP 200
+    [warehouse] row 5: shipmentOrderNumber=LN-CTA1928489897-4 productId=-
+      -> logisticOrderNumber=LN701862 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 6: shipmentOrderNumber=LN-CTA1928499809-4 productId=-
+      -> logisticOrderNumber=LN701879 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 7: shipmentOrderNumber=LN-CTA1928889970-4 productId=-
+      -> logisticOrderNumber=LN701835 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 8: shipmentOrderNumber=LN-CTA1928909164-4 productId=-
+      -> logisticOrderNumber=LN702015 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 9: shipmentOrderNumber=LN-FF-NTP192731309 productId=-
+      -> logisticOrderNumber=LN701812 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 10: shipmentOrderNumber=LN-FF-NTP192741416 productId=-
+      -> logisticOrderNumber=LN701948 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 11: shipmentOrderNumber=LN-FF-NTP192760781 productId=-
+      -> logisticOrderNumber=LN702218 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 12: shipmentOrderNumber=LN-IMAP26121573172 productId=-
+      -> logisticOrderNumber=LN701939 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+    [warehouse] row 13: shipmentOrderNumber=WL-CTA1928369423-4 productId=-
+      -> logisticOrderNumber=WL191783 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 14: shipmentOrderNumber=WL-FF-WST192678547 productId=-
+      -> logisticOrderNumber=WL191786 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 14: shipmentOrderNumber=WL-FF-WST192678547 productId=-
+      -> logisticOrderNumber=WL191566 location=TLITGX0012 brand=WL/12 outcome=success HTTP 200
+    [warehouse] row 15: shipmentOrderNumber=LN-CTA1928689765-4 productId=-
+      -> logisticOrderNumber=LN702373 location=TLITGX0009 brand=LN/09 outcome=success HTTP 200
+
+  SKIPPED (nothing was sent) (0)
+    -
+
+  FAILED (0)
+    -
+
