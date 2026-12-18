@@ -371,6 +371,7 @@ the `shipments_resolver` repository, carries its own `reason_code` and
 | `number_of_cancellations_sent_to_warehouse` | both | `1` on the first successful send, `+1` on every resend |
 | `cancelled_on_kibo` | reconciliation | `true` once the Kibo shipment is cancelled |
 | `cancelled_on_kibo_date` | reconciliation | when that happened |
+| `is_shipped` | reconciliation, KO monitoring | `true` once the warehouse shipped it instead of cancelling it: the end of the line for the row — nothing left to confirm, resend or cancel, and the KO dashboard stops asking GXO to cancel it |
 
 The key is `shipment_order_number`. A shipment cancelled a second time does not
 get a second row; it gets its counter raised, which is what the counter is for.
