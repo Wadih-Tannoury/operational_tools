@@ -164,6 +164,18 @@ as something to chase GXO about:
 The cancellation comes first: a shipment Kibo has cancelled is to be cancelled
 whether or not its documents would now print.
 
+The cancel action also comes from the ledger, and outlives the blocking
+reason: `fetch_awaiting_cancellation` reads
+`til.warehouse_orders_cancellation_table` for rows with
+`cancellation_sent_to_warehouse` true, `cancellation_confirmed_by_warehouse`
+not true **and `is_shipped` not true**. The last of those is the answer that
+is not a confirmation — the warehouse shipped the parcel instead of
+cancelling it, so the `CANCELLED` event can never arrive. Without it the row
+stayed in the set for ever and the dashboard kept asking GXO to cancel goods
+already with the customer. A ledger without the column behaves as it did
+before and the run says so once; `sql/warehouse_orders_cancellation_table.sql`
+adds it.
+
 `ko_source` and `blocking_reason` are taken from
 `til.prd_fulfillment_monitoring_table` as they stand there, and overwritten on
 every run — they describe the shipment now, not when it was first seen.
@@ -256,7 +268,7 @@ is archived only when **its own source has stopped reporting it**:
 
 | | archived when |
 |---|---|
-| **GXO, asked to cancel** | `til.prd_shipmentStatus` has a `CANCELLED` event for the shipment number **and** the logistics order number together |
+| **GXO, asked to cancel** | `til.prd_shipmentStatus` has a `CANCELLED` event for the shipment number **and** the logistics order number together, or a `SHIPPED` one for the same pair |
 | **GXO, everything else** | `til.prd_shipmentStatus` has a `SHIPPED` event for the pair, **or** the run carried a workbook and the shipment is in neither that workbook nor the latest `monitoring.gxo_ko` import |
 | **everything else** | the shipment is no longer in the filtered view of `til.prd_fulfillment_monitoring_table` — the same filters the intake applies |
 
@@ -271,12 +283,27 @@ If `prd_shipmentStatus` cannot be read, no GXO shipment is archived on an
 event that run — not knowing is not the same as nothing having happened.
 
 A shipment carrying `action_needed_from_gxo = To cancel the shipment` answers
-to the cancellation event and to nothing else: not the workbook, not gxo_ko.
-We asked the warehouse to cancel it, and the event is the warehouse saying it
-did — dropping off a listing is not an answer to that. It is also the one case
+to the warehouse's own events and to nothing else: not the workbook, not
+gxo_ko. We asked the warehouse to cancel it, and only an event is the
+warehouse answering — dropping off a listing is not. It is also the one case
 where a GXO shipment can be archived on a run with no workbook. The event has
-to match **both** numbers, so a `CANCELLED` belonging to a different logistics
-order on the same shipment number does not count.
+to match **both** numbers, so one belonging to a different logistics order on
+the same shipment number does not count.
+
+There are two such answers:
+
+- `CANCELLED` — the warehouse did it. Archived, and marked `ko_fixed`.
+- `SHIPPED` — the cancellation lost the race and the parcel left anyway.
+  Archived as *shipped despite the cancellation* and **not** marked
+  `ko_fixed`: nothing was put right, and what is left is a return rather than
+  a KO. The ledger row is marked `is_shipped` in the same pass, which is what
+  keeps the action from being rebuilt on the next run and stops the
+  reconciliation in **shipments_resolver** resending the CANCEL event for a
+  parcel in transit. The ledger write failing does not undo the archiving;
+  the next run tries it again.
+
+`CANCELLED` is checked first, so a shipment carrying both — shipped, then
+cancelled on its way back — is archived as cancelled.
 
 Two things follow from the GXO rule, both deliberate:
 
