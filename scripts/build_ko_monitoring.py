@@ -2564,10 +2564,21 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
 
       GXO, to cancel
              prd_shipmentStatus has a CANCELLED event for the shipment number
-             and the logistics order number together. Nothing else archives
-             one of these — not the workbook, not gxo_ko. We asked GXO to
-             cancel the shipment, and the cancellation event is the warehouse
-             saying it did; dropping off a listing is not an answer to that.
+             and the logistics order number together, or a SHIPPED one for
+             the same pair. Nothing else archives one of these — not the
+             workbook, not gxo_ko. We asked GXO to cancel the shipment, and
+             only the warehouse's own event is an answer to that; dropping
+             off a listing is not.
+
+             SHIPPED is an answer too, and the one the dashboard had no rule
+             for: the warehouse shipped the parcel instead of cancelling it,
+             so the CANCELLED event can never arrive and the goods are with
+             the carrier. The row is archived as 'shipped despite the
+             cancellation' and is **not** marked ko_fixed — nothing was put
+             right, and what is left is a return, not a KO. The ledger row is
+             marked is_shipped at the same time, which is what stops the
+             action being rebuilt on the next run and stops the reconciler in
+             shipments_resolver resending the CANCEL event.
 
       GXO, the rest
              prd_shipmentStatus has a SHIPPED event for the pair — the
@@ -2652,7 +2663,12 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
     reasons = {"cancelled by GXO": 0, "shipped": 0, "fulfilled in Kibo": 0,
                "reassigned in Kibo": 0,
                "cancelled at the warehouse": 0,
+               "shipped despite the cancellation": 0,
                "gone from the GXO inputs": 0, "gone from the monitoring table": 0}
+    # Archived because the warehouse shipped them instead of cancelling them.
+    # Kept apart from `resolved` because each one also needs its ledger row
+    # closing, below.
+    shipped_despite_cancel: List[str] = []
 
     # Kibo called these FULFILLED earlier in this run. They were written a
     # moment ago, so they are in the table and can be archived now.
@@ -2674,8 +2690,26 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
                 continue
             if table_module.has_event(events, "cancelled", shipment, logistic):
                 resolved.append(shipment)
+                settled.add(shipment)
                 reasons["cancelled by GXO"] += 1
-        waiting = len(to_cancel) - reasons["cancelled by GXO"]
+                continue
+            # The cancellation lost the race. A SHIPPED event for the pair
+            # says the parcel left the warehouse, so the CANCELLED event is
+            # never coming and there is nothing left to ask GXO for. Checked
+            # after the cancellation, so a shipment that has both — shipped
+            # first, cancelled after, which a return can produce — is still
+            # archived as cancelled.
+            if table_module.has_event(events, "shipped", shipment, logistic):
+                resolved.append(shipment)
+                settled.add(shipment)
+                shipped_despite_cancel.append(shipment)
+                reasons["shipped despite the cancellation"] += 1
+        if reasons["shipped despite the cancellation"]:
+            log(f"  {reasons['shipped despite the cancellation']} shipment(s) GXO "
+                "was asked to cancel have a SHIPPED event instead; they are "
+                "archived, not fixed, and left to the returns process.")
+        waiting = (len(to_cancel) - reasons["cancelled by GXO"]
+                   - reasons["shipped despite the cancellation"])
         if waiting:
             log(f"  {waiting} shipment(s) GXO was asked to cancel have no CANCELLED "
                 "event yet; they stay open whatever the inputs say.")
@@ -2768,6 +2802,21 @@ def run_resolve(client: Any, wlfs_client: Any, gxo_present: Optional[set],
     written, error = table_module.resolve_many(client, resolved, run, log)
     if error:
         return 0
+    # The ledger half of 'shipped despite the cancellation'. Archiving the row
+    # clears the dashboard once; this is what keeps it clear, because the
+    # action is rebuilt from the ledger on every run and the reconciler in
+    # shipments_resolver resends anything the ledger still has as unanswered.
+    # A failure here is logged and nothing more: the shipment is archived
+    # either way, and the next run tries the same write again.
+    if shipped_despite_cancel:
+        marked, mark_error = table_module.mark_shipped_in_ledger(
+            client, shipped_despite_cancel, log)
+        if mark_error:
+            log(f"  {len(shipped_despite_cancel)} shipment(s) shipped despite "
+                f"their cancellation could not be marked in the ledger: {mark_error}.")
+        else:
+            log(f"  {marked} ledger row(s) marked is_shipped; the warehouse is no "
+                "longer asked to cancel them.")
     log(f"  {written} shipment(s) resolved — "
         + ", ".join(f"{count} {why}" for why, count in reasons.items() if count) + ".")
     return written
