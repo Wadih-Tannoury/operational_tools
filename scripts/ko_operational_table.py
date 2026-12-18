@@ -1405,16 +1405,35 @@ CANCELLATION_FIELDS: Dict[str, Tuple[str, ...]] = {
                   "cancellationConfirmedByWarehouse"),
 }
 
+# Read when the ledger has them, ignored when it does not: a table that has
+# not had sql/warehouse_orders_cancellation_table.sql run against it behaves
+# exactly as it did before these columns existed, rather than failing.
+CANCELLATION_OPTIONAL_FIELDS: Dict[str, Tuple[str, ...]] = {
+    "shipped": ("is_shipped", "isShipped", "shipped"),
+    "modified": ("row_last_modified_date", "rowLastModifiedDate",
+                 "last_modified_date"),
+}
+
 
 def fetch_awaiting_cancellation(client: Any, log: Any) -> Optional[Set[str]]:
     """
     The shipments GXO has been asked to cancel and has not confirmed.
 
-    sent_to_warehouse true, confirmed_by_warehouse false. These are shipments
-    the warehouse owes an answer on, so they carry the cancel action whatever
-    the monitoring table says about them — a shipment can drop out of
-    'Shipment cancelled on Kibo but still pending for GXO' while the request
-    is still unanswered, and the action has to outlive the reason.
+    sent_to_warehouse true, confirmed_by_warehouse false, is_shipped not true.
+    These are shipments the warehouse owes an answer on, so they carry the
+    cancel action whatever the monitoring table says about them — a shipment
+    can drop out of 'Shipment cancelled on Kibo but still pending for GXO'
+    while the request is still unanswered, and the action has to outlive the
+    reason.
+
+    is_shipped is the one answer that is not a confirmation. The warehouse
+    shipped it instead of cancelling it, so the CANCELLED event this row was
+    waiting for can never arrive and the goods are already gone: there is
+    nothing left to ask of GXO, and leaving the row in this set kept the
+    dashboard telling them to cancel a parcel in transit for ever. A ledger
+    without the column answers exactly as it did before, so this is safe on a
+    table that has not had sql/warehouse_orders_cancellation_table.sql run
+    against it.
 
     Returns None rather than an empty set when the ledger cannot be read:
     empty means nobody is waiting, None means we do not know, and the caller
@@ -1423,12 +1442,23 @@ def fetch_awaiting_cancellation(client: Any, log: Any) -> Optional[Set[str]]:
     if bigquery is None or client is None:
         return None
     columns = _columns_of(client, PROJECT, DATASET, CANCELLATION_TABLE,
-                          CANCELLATION_FIELDS, log)
+                          {**CANCELLATION_FIELDS, **CANCELLATION_OPTIONAL_FIELDS},
+                          log)
     missing = [name for name in CANCELLATION_FIELDS if name not in columns]
     if missing:
         log(f"  {CANCELLATION_TABLE}: no {', '.join(missing)} column; "
             "no cancel actions from the ledger.")
         return None
+    if "shipped" in columns:
+        shipped_clause = (
+            f"\n          AND LOWER(IFNULL(CAST(`{columns['shipped']}` AS STRING), 'false'))"
+            "\n              NOT IN ('true', 'yes', '1')"
+        )
+    else:
+        shipped_clause = ""
+        log(f"  {CANCELLATION_TABLE}: no is_shipped column, so a shipment the "
+            "warehouse shipped instead of cancelling still carries the cancel "
+            "action; run sql/warehouse_orders_cancellation_table.sql.")
 
     # Both flags go through CAST(... AS STRING) so a column typed BOOL and one
     # typed STRING answer the same way; this ledger has been both. A null
@@ -1440,7 +1470,7 @@ def fetch_awaiting_cancellation(client: Any, log: Any) -> Optional[Set[str]]:
         FROM `{PROJECT}.{DATASET}.{CANCELLATION_TABLE}`
         WHERE LOWER(IFNULL(CAST(`{columns['sent']}` AS STRING), '')) IN ('true', 'yes', '1')
           AND LOWER(IFNULL(CAST(`{columns['confirmed']}` AS STRING), 'false'))
-              NOT IN ('true', 'yes', '1')
+              NOT IN ('true', 'yes', '1'){shipped_clause}
           AND `{columns['shipment']}` IS NOT NULL
     """
     try:
@@ -1450,8 +1480,90 @@ def fetch_awaiting_cancellation(client: Any, log: Any) -> Optional[Set[str]]:
         return None
     found = {str(row["shipment"]) for row in rows if row["shipment"]}
     log(f"  {PROJECT}.{DATASET}.{CANCELLATION_TABLE}: {len(found)} shipment(s) "
-        "sent to the warehouse and not confirmed yet.")
+        "sent to the warehouse, not confirmed yet and not shipped.")
     return found
+
+
+def _column_type(client: Any, project: str, dataset: str, table: str,
+                 column: str, log: Any) -> str:
+    """The declared type of one column, upper case, or '' when unreadable."""
+    sql = f"""
+        SELECT data_type
+        FROM `{project}.{dataset}`.INFORMATION_SCHEMA.COLUMNS
+        WHERE table_name = @table AND column_name = @column
+    """
+    try:
+        job = client.query(sql, job_config=bigquery.QueryJobConfig(query_parameters=[
+            bigquery.ScalarQueryParameter("table", "STRING", table),
+            bigquery.ScalarQueryParameter("column", "STRING", column),
+        ]))
+        rows = list(job.result())
+    except Exception as exc:  # noqa: BLE001
+        log(f"  Could not read the type of {table}.{column}: {exc}")
+        return ""
+    return str(rows[0]["data_type"]).strip().upper() if rows else ""
+
+
+def mark_shipped_in_ledger(client: Any, shipments: Sequence[str],
+                           log: Any) -> Tuple[int, str]:
+    """
+    is_shipped = true on these ledger rows, in one statement.
+
+    The end of the line for a cancellation. The warehouse shipped the parcel
+    instead of cancelling it, so the CANCELLED event will never come: the row
+    must stop being resent by the reconciler in shipments_resolver and stop
+    feeding fetch_awaiting_cancellation above, or the dashboard asks GXO for
+    ever to cancel goods that are already with the customer.
+
+    The ledger is the same project and dataset as the operational table, so
+    this needs no credentials the run does not already have. It writes the
+    same column cancellation_log.mark_shipped_many writes, with the same
+    meaning, so whichever repository gets there first settles the row.
+
+    Nothing here is allowed to break a run: every failure is logged and
+    returned, and the resolve pass goes on. A row that was archived but not
+    marked is picked up by the next run, because the ledger read is by
+    shipment number and does not care what the operational table holds.
+    """
+    if bigquery is None or client is None:
+        return 0, "no BigQuery client"
+    numbers = sorted({str(number).strip().upper() for number in shipments if number})
+    if not numbers:
+        return 0, ""
+    columns = _columns_of(client, PROJECT, DATASET, CANCELLATION_TABLE,
+                          {**CANCELLATION_FIELDS, **CANCELLATION_OPTIONAL_FIELDS},
+                          log)
+    if "shipment" not in columns or "shipped" not in columns:
+        message = (f"{CANCELLATION_TABLE} has no is_shipped column; "
+                   "run sql/warehouse_orders_cancellation_table.sql")
+        log(f"  {message}.")
+        return 0, message
+    # The column has been typed BOOL in one deployment and STRING in another,
+    # exactly as the sent and confirmed flags have, so the literal follows the
+    # declared type rather than assuming one.
+    kind = _column_type(client, PROJECT, DATASET, CANCELLATION_TABLE,
+                        columns["shipped"], log)
+    literal = "'true'" if kind == "STRING" else "TRUE"
+    sets = [f"`{columns['shipped']}` = {literal}"]
+    if "modified" in columns:
+        sets.append(f"`{columns['modified']}` = @now")
+    sql = f"""
+        UPDATE `{PROJECT}.{DATASET}.{CANCELLATION_TABLE}`
+        SET {', '.join(sets)}
+        WHERE UPPER(TRIM(CAST(`{columns['shipment']}` AS STRING))) IN UNNEST(@shipped)
+          AND LOWER(IFNULL(CAST(`{columns['shipped']}` AS STRING), 'false'))
+              NOT IN ('true', 'yes', '1')
+    """
+    try:
+        job = client.query(sql, job_config=bigquery.QueryJobConfig(query_parameters=[
+            bigquery.ScalarQueryParameter("now", "TIMESTAMP", datetime.now(timezone.utc)),
+            bigquery.ArrayQueryParameter("shipped", "STRING", numbers),
+        ]))
+        job.result()
+        return job.num_dml_affected_rows or 0, ""
+    except Exception as exc:  # noqa: BLE001 - one write, not the run
+        log(f"  Could not mark shipments shipped in {CANCELLATION_TABLE}: {exc}")
+        return 0, str(exc)
 
 
 def ensure_history(client: Any, log: Any) -> str:
